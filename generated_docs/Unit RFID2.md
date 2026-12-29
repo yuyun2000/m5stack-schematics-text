@@ -11,7 +11,7 @@
 
 ## 概述
 
-Unit RFID2 产品页提供一张 U031-B-Sch_Unit-RFID_v1.3 图面。该页以 U1 MFRC522 为 RFID 前端：J1 IIC_Socket_4P 输入 +5V，经 U2 HT7533 生成 +3.3V；RC522_SCL/RC522_SDA 各以 4.7KΩ 上拉，U1 的 I2C/EA 配置脚分别接 +3.3V/GND；NRSTPD 使用 10KΩ/100nF RC；Y1 27.12MHz 连接 OSCIN/OSCOUT；TX1/TX2/RX 接由 1uH、pF 电容和 1.2Ω 电阻组成的射频匹配网络。正文则称 U031-B 已把前代 RC522 替换为 WS1850S，而图面 U1 仍明确标 MFRC522，且未画出具名天线。因此实际量产 IC、图面版本归属、0x28 地址、13.56MHz/ISO A/B/MIFARE/NTAG、读距、天线实现、代际兼容与机械参数均需另行确认。
+Unit RFID2 产品页提供一张 U031-B-Sch_Unit-RFID_v1.3 图面。该页以 U1 MFRC522 为 RFID 前端：J1 IIC_Socket_4P 输入 +5V，经 U2 HT7533 生成 +3.3V；RC522_SCL/RC522_SDA 各以 4.7KΩ 上拉，U1 的 I2C/EA 配置脚分别接 +3.3V/GND；NRSTPD 使用 10KΩ/100nF RC；Y1 27.12MHz 连接 OSCIN/OSCOUT；TX1/TX2/RX 接由 1uH、pF 电容和 1.2Ω 电阻组成的射频匹配网络。U031-B 产品页的 ECN 说明量产 BOM 已改用 WS1850S，图上仍保留旧的器件名与网络名。图纸未画出具名天线，仅凭此图无法核实地址、协议、读距、天线实现、代际兼容性和机械参数。
 
 ## 检索关键词
 
@@ -47,6 +47,13 @@ U1 器件值明确标为 MFRC522，数字侧包含 I2C、EA、NRSTPD、SDA/NSS/R
 
 - 参数与网络：`reference=U1`；`schematic_part_number=MFRC522`；`digital=I2C,EA,NRSTPD,SDA/NSS/RX,D7/SCL/MISO/TX`；`analog=OSCIN,OSCOUT,VMID,RX,TX1,TX2`
 - 证据：图 8f4d9db180d4 / 第 1 页 / 第 1 页网格 1A-2B，U1 MFRC522 pins1-32
+
+### U031-B 实际 RFID IC 与图面版本
+
+U031-B-Sch_Unit-RFID_v1.3 图中的 U1 仍标为 MFRC522，网络名为 RC522_SDA 和 RC522_SCL。U031-B 产品页已说明图纸未随 ECN 更新，量产 BOM 中的读写 IC 已变更为 WS1850S。图中的旧标注不能用于判定实物批次。
+
+- 参数与网络：`schematic_name=U031-B-Sch_Unit-RFID_v1.3`；`schematic_ic=MFRC522`；`documented_bom_after_ecn=WS1850S`；`ecn=https://docs.m5stack.com/zh_CN/unit/Unit_RFID2`
+- 证据：图 8f4d9db180d4 / 第 1 页 / 第 1 页 U1 器件值 MFRC522
 
 ## 电源
 
@@ -166,7 +173,7 @@ U1 VMID pin16 由 C1 100nF 对地，并经 R2 1KΩ 接 RX 取样节点；U1 RX p
 | 射频 | U1 RX/VMID 耦合网络 | `vmid=U1.VMID16 -> C1 100nF GND`；`bias_resistor=R2 1KΩ`；`rx_pin=U1.RX17`；`coupling=C4 1nF + R3 1.5KΩ` |
 | 内存与 Flash | 外部存储器 | `mcu_shown=false`；`flash_shown=false`；`eeprom_shown=false`；`ram_shown=false`；`sd_card_shown=false` |
 | 保护电路 | 外部接口保护 | `fuse_shown=false`；`esd_tvs_shown=false`；`reverse_protection_shown=false`；`i2c_series_resistors_shown=false`；`i2c_pullups=R6,R7` |
-| 核心器件 | U031-B 实际 RFID IC 与图面版本 | `documented_product=Unit RFID2 U031-B`；`documented_ic=WS1850S`；`schematic_ic=MFRC522`；`schematic_name=U031-B-Sch_Unit-RFID_v1.3`；`production_ic_confirmed=false` |
+| 核心器件 | U031-B 实际 RFID IC 与图面版本 | `schematic_name=U031-B-Sch_Unit-RFID_v1.3`；`schematic_ic=MFRC522`；`documented_bom_after_ecn=WS1850S`；`ecn=https://docs.m5stack.com/zh_CN/unit/Unit_RFID2` |
 | 总线地址 | I2C 默认地址 | `documented_address_7bit=0x28`；`address_text_shown=false`；`address_adjustment_shown=false`；`schematic_ic=MFRC522` |
 | 射频 | 13.56MHz、ISO/IEC 14443 A/B 与卡型 | `documented_frequency=13.56MHz`；`documented_protocols=ISO/IEC 14443 Type A,Type B`；`documented_cards=MIFARE,NTAG`；`schematic_reference_clock=27.12MHz`；`schematic_protocol_text=false` |
 | 射频 | RFID 读写距离 | `documented_read_write_distance=<20mm`；`antenna_geometry_shown=false`；`card_type_tested=null`；`orientation=null`；`measurement_conditions=null` |
@@ -176,14 +183,12 @@ U1 VMID pin16 由 C1 100nF 对地，并经 R2 1KΩ 接 RX 取样节点；U1 RX p
 
 ## 待确认事项
 
-- `component.documented-ws1850s-version`：正文称 Unit RFID2 使用 WS1850S，并说明相对前代仅把 RC522 替换为 WS1850S；当前 U031-B-Sch_Unit-RFID_v1.3 图面 U1 却明确标 MFRC522，无法据此确认 U031-B 量产 IC 或该页是否仍为前代电路。（证据：图 8f4d9db180d4 / 第 1 页 / 第 1 页 U1 器件值 MFRC522）
 - `address.documented-i2c-0x28`：正文规格表给出 I2C 地址 0x28，图面只显示 I2C/EA 绑带、RC522_SDA/RC522_SCL 和上拉，没有 0x28 文本或可调地址器件。（证据：图 8f4d9db180d4 / 第 1 页 / 第 1 页 U1 I2C/EA、RC522_SDA/SCL 与 J1，无数值地址）
 - `rf.documented-frequency-protocols-cards`：正文称工作频率 13.56MHz，兼容 ISO/IEC 14443 Type A/B，并支持 MIFARE、NTAG 等卡；图面只确认 27.12MHz 晶体与 MFRC522 匹配网络，没有载波、协议或卡型文字。（证据：图 8f4d9db180d4 / 第 1 页 / 第 1 页 Y1 27.12MHz 与 U1/RF 网络，无 13.56MHz/协议/卡型标注）
 - `rf.documented-read-distance`：正文称读写距离小于 20mm，图面没有天线尺寸、卡片类型、场强、供电条件、方向或距离测试标注。（证据：图 8f4d9db180d4 / 第 1 页 / 第 1 页 RF 匹配网络无距离或测试条件）
 - `rf.antenna-implementation`：图面绘制 TX1/TX2/RX 匹配网络并在 R4/R5 右端闭合，但没有天线位号、线圈型号、PCB 几何尺寸或外接天线连接器，无法确定 U031-B 的实际天线实现。（证据：图 8f4d9db180d4 / 第 1 页 / 第 1 页网格 2B-3B，匹配网络止于 R4/R5，无 ANT 位号）
 - `other.documented-predecessor-compatibility`：正文称 RFID2 相对前代只进行 RC522 到 WS1850S 的 IC 替换且功能无区别；当前图面仍标 MFRC522，无法确认固件 API、寄存器、时序、协议覆盖和电气兼容是否完全一致。（证据：图 8f4d9db180d4 / 第 1 页 / 第 1 页 U1 MFRC522 与 RC522_SDA/RC522_SCL）
 - `other.documented-mechanics`：正文列出两个 LEGO 兼容孔、产品尺寸 48.0 x 24.0 x 8.0mm、重量 5.9g、包装尺寸 138.0 x 93.0 x 16.0mm 和毛重 11.3g；当前电气图没有板框、孔位、尺寸或质量信息。（证据：图 8f4d9db180d4 / 第 1 页 / 第 1 页电气图无板框、孔位或机械参数）
-- `review.ws1850s-version`：请依据 U031-B 正式原理图、量产 BOM 或 U1 丝印确认 RFID2 使用 WS1850S，并确认当前 v1.3 图是否仍是前代 MFRC522 图面。；原因：正文与图面 U1 型号直接冲突，不能把旧 RC522 拓扑当作 WS1850S 量产事实。
 - `review.i2c-address`：请通过 U031-B 当前 WS1850S 料号资料和固件确认 7-bit I2C 地址是否固定为 0x28，以及是否可配置。；原因：图面未打印地址，且图面 IC 与正文 IC 不一致。
 - `review.frequency-protocols-cards`：请依据 U031-B 实际 IC datasheet、认证资料和实测确认 13.56MHz、ISO/IEC 14443 Type A/B 及 MIFARE/NTAG 支持范围。；原因：图面只显示 MFRC522 与 27.12MHz 晶体，未给协议和卡型。
 - `review.read-distance`：请在指定卡型、供电、姿态和外壳条件下实测 U031-B 读写距离，并确认 `<20mm` 的验收定义。；原因：距离取决于天线、卡片、匹配、功率和测试条件，电气图没有这些参数。
@@ -201,6 +206,6 @@ U1 VMID pin16 由 C1 100nF 对地，并经 R2 1KΩ 接 RX 取样节点；U1 RX p
 
 源文档：`zh_CN/unit/rfid2.md`
 
-源文档 SHA-256：`e9d90dd506d2ab3d8b2c2bd483683b5c372828ea9f754b7c7be28b93e8432327`
+源文档 SHA-256：`c029fbee4ef7671a7f2bf934be65a81399c5cce8d03b5ad04ea182ddfdac6c0f`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*

@@ -8,13 +8,13 @@
       "draft_action": "unchanged",
       "dry_run": false,
       "errors": [],
-      "needs_review": 7,
+      "needs_review": 6,
       "product_id": "unit-rfid2-f87703264348",
       "product_name": "Unit RFID2",
       "publish_action": "unchanged",
-      "sha256": "9b14b2a5be89e8657d9246e7b8cad59b447bc29c40166b50cefdce27c44f8d4e",
+      "sha256": "c36e221a8f565c06b7e753d6b29eb6c15003f0b4d4b746aa19ebfa59dec52eb8",
       "status": "valid",
-      "uncertain_facts": 7
+      "uncertain_facts": 6
     }
   ],
   "schema_version": 1

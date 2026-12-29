@@ -75,6 +75,13 @@ CN3 与 CN4 pinout 相同：pin 1=SCL/RX，pin 2=SDA/TX，pin 3=VDD/+5V，pin 4=
 - 参数与网络：`CN3=pin1 SCL/RX,pin2 SDA/TX,pin3 +5V,pin4 GND`；`CN4=pin1 SCL/RX,pin2 SDA/TX,pin3 +5V,pin4 GND`
 - 证据：图 35f784d7f629 / 第 1 页 / 原理图 CN3/CN4 pins1-4 及 SCL/RX、SDA/TX、VDD、GND
 
+### INPUT CH GND
+
+输入端 CN2 的 pin 4 接公共 GND，和输出端 CN3、CN4 的 pin 4 相通。现行 U151 产品页的 INPUT CH 表同样把黑线标为 GND，未连接的是红线对应的 CN2 pin 3。
+
+- 参数与网络：`schematic_mapping=CN2 pin4=CN3 pin4=CN4 pin4=GND`；`input_nc=CN2 pin3`；`pin_table=https://docs.m5stack.com/zh_CN/unit/Unit_TypeC_to_Grove`
+- 证据：图 35f784d7f629 / 第 1 页 / 原理图 CN2 pin4 绿色连线接 GND 并延伸到 CN3/CN4 pin4
+
 ## 保护电路
 
 ### USB/Grove 保护边界
@@ -113,21 +120,19 @@ CN1 GND1/GND2/FG、CN2 pin 4、CN3 pin 4 和 CN4 pin 4 均连接公共 GND。
 | 关键网络 | SCL/RX 与 SDA/TX | `signal_1=CN2.1=CN3.1=CN4.1 SCL/RX`；`signal_2=CN2.2=CN3.2=CN4.2 SDA/TX`；`buffer=null`；`mux=null`；`series_resistor=null`；`direction=passive bidirectional` |
 | 关键网络 | GND | `usb_ground=CN1 GND1,GND2,FG`；`input_ground=CN2 pin4`；`output_grounds=CN3 pin4,CN4 pin4`；`net=GND` |
 | 保护电路 | USB/Grove 保护边界 | `tv_esd=null`；`fuse=null`；`current_limit=null`；`reverse_polarity=null`；`overvoltage=null`；`surge=null`；`only_resistors=R1/R2 CC pulldowns` |
-| 接口 | INPUT CH GND | `document_mapping=INPUT CH Black=NC`；`schematic_mapping=CN2 pin4=GND`；`confirmed_hardware=null` |
+| 接口 | INPUT CH GND | `schematic_mapping=CN2 pin4=CN3 pin4=CN4 pin4=GND`；`input_nc=CN2 pin3`；`pin_table=https://docs.m5stack.com/zh_CN/unit/Unit_TypeC_to_Grove` |
 | 总线 | S1/S2 与 SCL/RX/SDA/TX | `document_names=S1,S2`；`schematic_names=SCL/RX,SDA/TX`；`i2c_controller=null`；`uart_controller=null`；`confirmed_protocol=null` |
 | 电源 | MAX 5V@3A | `documented_rating=MAX 5V@3A`；`schematic_voltage=+5V`；`current_rating_label=null`；`fuse=null`；`thermal_data=null`；`copper_width=null` |
 | 接口 | Grove 线色映射 | `schematic_pinout=pin1 SCL/RX,pin2 SDA/TX,pin3 VDD,pin4 GND`；`color_labels=null`；`document_colors=Black,Red,Yellow,White` |
 
 ## 待确认事项
 
-- `interface.input-ground-conflict`：正文表将 INPUT CH 的 Black/GND 标为 NC，但原理图明确把 CN2 pin 4 接到公共 GND；实际产品输入端地线是否连接存在资料冲突。（证据：图 35f784d7f629 / 第 1 页 / 原理图 CN2 pin4 绿色连线接 GND 并延伸到 CN3/CN4 pin4）
-- `bus.signal-function`：正文把两条透传信号称为 S1/S2，原理图将其标为 SCL/RX 与 SDA/TX；没有控制器或协议器件，无法仅凭本页确定应按 I2C、UART 还是通用信号使用。（证据：图 35f784d7f629 / 第 1 页 / 原理图 CN2-CN4 信号标签 SCL/RX 与 SDA/TX，无协议 IC）
+- `bus.signal-function`：对照 U151 产品页引脚表，CN2、CN3 和 CN4 的 pin 1 为 S1（SCL/RX），pin 2 为 S2（SDA/TX）。同号信号引脚直接并联，板上没有协议转换器。可用的协议和速率还取决于主机与所接外设。（证据：图 35f784d7f629 / 第 1 页 / 原理图 CN2-CN4 信号标签 SCL/RX 与 SDA/TX，无协议 IC）
 - `power.documented-current-rating`：正文标称 MAX 5V@3A；原理图只显示直接铜网连接，没有连接器额定值、铜宽、温升、保险丝或限流器件，不能由本页确认连续 3A 能力。（证据：图 35f784d7f629 / 第 1 页 / 原理图 VBUS-to-CN3/CN4 +5V 直连，无电流或热参数）
-- `interface.grove-color-mapping`：原理图给出连接器 pin 1-4 与网络，但未标注 Black/Red/Yellow/White 线色，无法仅凭本页验证输出线色和输入线色。（证据：图 35f784d7f629 / 第 1 页 / 原理图 CN2/CN3/CN4 无颜色文字）
-- `review.input-ground`：请用 PCB 连通性或实物测量确认 INPUT CH 的 GND 是否连接输出公共 GND。；原因：正文标 NC，而原理图明确接 GND。
-- `review.signal-function`：请确认 S1/S2 与 SCL/RX/SDA/TX 的命名对应及支持的总线/信号用途。；原因：正文和原理图命名不同，板上无协议控制器。
+- `interface.grove-color-mapping`：U151 产品页按白、黄、红、黑分别列出 S1、S2、电源位、GND，电源位在输入端未连接，在两个输出端为 +5V。原理图给出 pin 1 至 4 的网络，不标注所配线缆的实际颜色。（证据：图 35f784d7f629 / 第 1 页 / 原理图 CN2/CN3/CN4 无颜色文字）
+- `review.signal-function`：对于共用 S1/S2 的两个输出端，所接主机和外设允许哪些协议、速率和总线负载？；原因：图中给出信号直通关系，未给出主机或外设的接口限制。
 - `review.current-rating`：请用连接器额定值、PCB 铜厚/线宽和温升测试确认 5V@3A 连续供电能力。；原因：原理图没有电流或热设计参数。
-- `review.grove-colors`：请结合 Grove 连接器方向和线缆规范确认 Black/Red/Yellow/White 与各 pin 的对应。；原因：原理图不含线色。
+- `review.grove-colors`：对于替换线缆，请按实际插头方向核对线色与引脚顺序。；原因：原理图不含线色。
 
 ## 原理图来源
 
@@ -140,6 +145,6 @@ CN1 GND1/GND2/FG、CN2 pin 4、CN3 pin 4 和 CN4 pin 4 均连接公共 GND。
 
 源文档：`zh_CN/unit/typec2grove.md`
 
-源文档 SHA-256：`df4d047486dbb7a99e675930e23389c0365b634e9c282bfe657c9cd1f7ee83ef`
+源文档 SHA-256：`ee3e4359c96f9497192a563fc2588a5bc3e45baade43a7ff575f8154dc8bc6fe`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*

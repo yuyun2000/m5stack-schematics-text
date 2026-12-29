@@ -6,8 +6,8 @@
     "product_name": "Unit TypeC to Grove",
     "sku": "U151",
     "source_path": "unit/typec2grove.md",
-    "source_sha256": "df4d047486dbb7a99e675930e23389c0365b634e9c282bfe657c9cd1f7ee83ef",
-    "input_sha256": "ff36da4c41527b99e07475f6df72459874a9ec2c7e2a7b55c69b8cc74f471d0c"
+    "source_sha256": "ee3e4359c96f9497192a563fc2588a5bc3e45baade43a7ff575f8154dc8bc6fe",
+    "input_sha256": "55da2e24fe950d7ef9ce51379416b15a52e5f0ba551f61473c306f7a2a98c056"
   },
   "schematic_assets": [
     {
@@ -140,19 +140,19 @@
       "evidence": [{"asset_sha256": "35f784d7f629f505add1f9d2281910cc2ab08d52a00ed298e0d34d3990d551fb", "page": 1, "locator": "完整原理图仅含连接器与 CC 下拉，无保护器件"}]
     },
     {
-      "id": "interface.input-ground-conflict",
+      "id": "interface.input-ground",
       "category": "interface",
       "subject": "INPUT CH GND",
-      "statement": "正文表将 INPUT CH 的 Black/GND 标为 NC，但原理图明确把 CN2 pin 4 接到公共 GND；实际产品输入端地线是否连接存在资料冲突。",
-      "confidence": "uncertain",
-      "attributes": {"document_mapping": "INPUT CH Black=NC", "schematic_mapping": "CN2 pin4=GND", "confirmed_hardware": null},
+      "statement": "输入端 CN2 的 pin 4 接公共 GND，和输出端 CN3、CN4 的 pin 4 相通。现行 U151 产品页的 INPUT CH 表同样把黑线标为 GND，未连接的是红线对应的 CN2 pin 3。",
+      "confidence": "confirmed",
+      "attributes": {"schematic_mapping": "CN2 pin4=CN3 pin4=CN4 pin4=GND", "input_nc": "CN2 pin3", "pin_table": "https://docs.m5stack.com/zh_CN/unit/Unit_TypeC_to_Grove"},
       "evidence": [{"asset_sha256": "35f784d7f629f505add1f9d2281910cc2ab08d52a00ed298e0d34d3990d551fb", "page": 1, "locator": "原理图 CN2 pin4 绿色连线接 GND 并延伸到 CN3/CN4 pin4"}]
     },
     {
       "id": "bus.signal-function",
       "category": "bus",
       "subject": "S1/S2 与 SCL/RX/SDA/TX",
-      "statement": "正文把两条透传信号称为 S1/S2，原理图将其标为 SCL/RX 与 SDA/TX；没有控制器或协议器件，无法仅凭本页确定应按 I2C、UART 还是通用信号使用。",
+      "statement": "对照 U151 产品页引脚表，CN2、CN3 和 CN4 的 pin 1 为 S1（SCL/RX），pin 2 为 S2（SDA/TX）。同号信号引脚直接并联，板上没有协议转换器。可用的协议和速率还取决于主机与所接外设。",
       "confidence": "uncertain",
       "attributes": {"document_names": "S1,S2", "schematic_names": "SCL/RX,SDA/TX", "i2c_controller": null, "uart_controller": null, "confirmed_protocol": null},
       "evidence": [{"asset_sha256": "35f784d7f629f505add1f9d2281910cc2ab08d52a00ed298e0d34d3990d551fb", "page": 1, "locator": "原理图 CN2-CN4 信号标签 SCL/RX 与 SDA/TX，无协议 IC"}]
@@ -170,16 +170,15 @@
       "id": "interface.grove-color-mapping",
       "category": "interface",
       "subject": "Grove 线色映射",
-      "statement": "原理图给出连接器 pin 1-4 与网络，但未标注 Black/Red/Yellow/White 线色，无法仅凭本页验证输出线色和输入线色。",
+      "statement": "U151 产品页按白、黄、红、黑分别列出 S1、S2、电源位、GND，电源位在输入端未连接，在两个输出端为 +5V。原理图给出 pin 1 至 4 的网络，不标注所配线缆的实际颜色。",
       "confidence": "uncertain",
       "attributes": {"schematic_pinout": "pin1 SCL/RX,pin2 SDA/TX,pin3 VDD,pin4 GND", "color_labels": null, "document_colors": "Black,Red,Yellow,White"},
       "evidence": [{"asset_sha256": "35f784d7f629f505add1f9d2281910cc2ab08d52a00ed298e0d34d3990d551fb", "page": 1, "locator": "原理图 CN2/CN3/CN4 无颜色文字"}]
     }
   ],
   "needs_review": [
-    {"id": "review.input-ground", "fact_id": "interface.input-ground-conflict", "question": "请用 PCB 连通性或实物测量确认 INPUT CH 的 GND 是否连接输出公共 GND。", "reason": "正文标 NC，而原理图明确接 GND。", "evidence": [{"asset_sha256": "35f784d7f629f505add1f9d2281910cc2ab08d52a00ed298e0d34d3990d551fb", "page": 1, "locator": "CN2 pin4-GND 连线"}]},
-    {"id": "review.signal-function", "fact_id": "bus.signal-function", "question": "请确认 S1/S2 与 SCL/RX/SDA/TX 的命名对应及支持的总线/信号用途。", "reason": "正文和原理图命名不同，板上无协议控制器。", "evidence": [{"asset_sha256": "35f784d7f629f505add1f9d2281910cc2ab08d52a00ed298e0d34d3990d551fb", "page": 1, "locator": "CN2-CN4 两条透传信号"}]},
+    {"id": "review.signal-function", "fact_id": "bus.signal-function", "question": "对于共用 S1/S2 的两个输出端，所接主机和外设允许哪些协议、速率和总线负载？", "reason": "图中给出信号直通关系，未给出主机或外设的接口限制。", "evidence": [{"asset_sha256": "35f784d7f629f505add1f9d2281910cc2ab08d52a00ed298e0d34d3990d551fb", "page": 1, "locator": "CN2-CN4 两条透传信号"}]},
     {"id": "review.current-rating", "fact_id": "power.documented-current-rating", "question": "请用连接器额定值、PCB 铜厚/线宽和温升测试确认 5V@3A 连续供电能力。", "reason": "原理图没有电流或热设计参数。", "evidence": [{"asset_sha256": "35f784d7f629f505add1f9d2281910cc2ab08d52a00ed298e0d34d3990d551fb", "page": 1, "locator": "CN1 VBUS 到 CN3/CN4 VDD 直连"}]},
-    {"id": "review.grove-colors", "fact_id": "interface.grove-color-mapping", "question": "请结合 Grove 连接器方向和线缆规范确认 Black/Red/Yellow/White 与各 pin 的对应。", "reason": "原理图不含线色。", "evidence": [{"asset_sha256": "35f784d7f629f505add1f9d2281910cc2ab08d52a00ed298e0d34d3990d551fb", "page": 1, "locator": "CN2/CN3/CN4 pinout"}]}
+    {"id": "review.grove-colors", "fact_id": "interface.grove-color-mapping", "question": "对于替换线缆，请按实际插头方向核对线色与引脚顺序。", "reason": "原理图不含线色。", "evidence": [{"asset_sha256": "35f784d7f629f505add1f9d2281910cc2ab08d52a00ed298e0d34d3990d551fb", "page": 1, "locator": "CN2/CN3/CN4 pinout"}]}
   ]
 }
