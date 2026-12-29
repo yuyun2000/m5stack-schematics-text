@@ -79,11 +79,18 @@ J7 GH2.0-4P 的 pin1=GPIO1、pin2=GPIO2、pin3=VIN_5V、pin4=GND；GPIO1/GPIO2 �
 - 参数与网络：`pin1=GPIO1`；`pin2=GPIO2`；`pin3=VIN_5V`；`pin4=GND`；`protection=D5/D6 ESD5Z3V3`；`series=R17/R18 PRG15BC330MM1RC`
 - 证据：图 f49bdafb26fd / 第 1 页 / 第 1 张第 1 页网格 B5-C6 J7/D5/D6/R17/R18
 
-### 底部 GPIO 与电源接口
+### J5 底部五针接口
 
-J5 1x5 引出 VDD_3V3、GPIO6、GPIO5、GPIO7、GPIO8；J6 1x4 引出 GPIO39、GPIO38、VIN_5V、GND。
+J5 pin1=VDD_3V3、pin2=GPIO5、pin3=GPIO6、pin4=GPIO7、pin5=GPIO8。
 
-- 参数与网络：`J5=pin1 VDD_3V3,pin2 GPIO6,pin3 GPIO5,pin4 GPIO7,pin5 GPIO8`；`J6=pin1 GPIO39,pin2 GPIO38,pin3 VIN_5V,pin4 GND`
+- 参数与网络：`reference=J5`；`pin1=VDD_3V3`；`pin2=GPIO5`；`pin3=GPIO6`；`pin4=GPIO7`；`pin5=GPIO8`
+- 证据：图 f49bdafb26fd / 第 1 页 / 第 1 张第 1 页网格 B6 J5/J6
+
+### J6 底部四针接口
+
+J6 pin1=GPIO39、pin2=GPIO38、pin3=VIN_5V、pin4=GND。
+
+- 参数与网络：`reference=J6`；`pin1=GPIO39`；`pin2=GPIO38`；`pin3=VIN_5V`；`pin4=GND`
 - 证据：图 f49bdafb26fd / 第 1 页 / 第 1 张第 1 页网格 B6 J5/J6
 
 ## 总线
@@ -162,7 +169,8 @@ U1 LNA_IN 通过 ESP_LNA 网络连接 ANT1 ESP-H0920-PIFA；串联 R1 2.4nH，C1
 | 总线 | BMI270 辅助 I2C 与 BMM150 | `hub=U6 BMI270`；`magnetometer=U9 BMM150`；`sda=ASDx/A_SDA`；`scl=ASCx/A_SCL`；`pullup=R12 2.2KΩ on A_SDA`；`bmm150_csb=GND` |
 | GPIO 与控制信号 | 红外 LED 驱动 | `gpio=GPIO47`；`net=IR_LED_DRV`；`gate_resistor=R3 100KΩ`；`fet=FET2 CJ3134K KF`；`led=D2 XMEIHUA/MHS153IRCT`；`series_resistor=R2 15Ω` |
 | 接口 | J7 Grove 接口 | `pin1=GPIO1`；`pin2=GPIO2`；`pin3=VIN_5V`；`pin4=GND`；`protection=D5/D6 ESD5Z3V3`；`series=R17/R18 PRG15BC330MM1RC` |
-| 接口 | 底部 GPIO 与电源接口 | `J5=pin1 VDD_3V3,pin2 GPIO6,pin3 GPIO5,pin4 GPIO7,pin5 GPIO8`；`J6=pin1 GPIO39,pin2 GPIO38,pin3 VIN_5V,pin4 GND` |
+| 接口 | J5 底部五针接口 | `reference=J5`；`pin1=VDD_3V3`；`pin2=GPIO5`；`pin3=GPIO6`；`pin4=GPIO7`；`pin5=GPIO8` |
+| 接口 | J6 底部四针接口 | `reference=J6`；`pin1=GPIO39`；`pin2=GPIO38`；`pin3=VIN_5V`；`pin4=GND` |
 | 复位 | ESP_EN 复位与监控 | `button=S2`；`net=ESP_EN`；`pullup=R14 10KΩ`；`caps=C17 1nF,C24 1uF`；`supervisor_mcu=U7 PMS150G-U6`；`indicator=D1 GREEN` |
 | 总线 | GC0308 摄像头控制与并行数据映射 | `control=SIO_D GPIO12,SIO_C GPIO9,CAM_RST`；`sync=VSYNC GPIO10,HREF GPIO14`；`clocks=XCLK GPIO21,PCLK GPIO40`；`data=Y9 G13,Y8 G11,Y7 G17,Y6 G4,Y5 G48,Y4 G46,Y3 G42,Y2 G3` |
 | 电源 | GPIO18 摄像头 3.3V 电源开关 | `input=VDD_3V3_IN`；`switch=Q1 CJ2301`；`control=GPIO18`；`pullup=R4 10KΩ`；`output=VDD_3V3` |
@@ -198,6 +206,6 @@ U1 LNA_IN 通过 ESP_LNA 网络连接 ANT1 ESP-H0920-PIFA；串联 R1 2.4nH，C1
 
 源文档：`zh_CN/core/AtomS3R Cam.md`
 
-源文档 SHA-256：`9f1739490c88a1aa9031fe7bf328f01c9712c1a021406401087a343aba3c8bff`
+源文档 SHA-256：`59175314ad72c73e64ca4cc4019d643e4ce414713c0dc6f3524b94274df003b3`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*

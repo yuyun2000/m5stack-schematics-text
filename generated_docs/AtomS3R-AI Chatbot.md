@@ -57,11 +57,25 @@ U2 JW5712 的 VIN 接 VIN_5V，SW 经 L1 MWTC201608S2R2 输出 VDD_3V3，输入 
 
 ## 接口
 
-### Grove 与底部 GPIO
+### J7 Grove 接口
 
-J7 GH2.0-4P 引出 GPIO1、GPIO2、VIN_5V、GND，GPIO1/2 带 D5/D6 ESD 和 R17/R18 串联器件；J5 引出 3.3V/GPIO6/GPIO5/GPIO7/GPIO8，J6 引出 GPIO39/GPIO38/VIN_5V/GND。
+J7 GH2.0-4P 引出 GPIO1、GPIO2、VIN_5V、GND，GPIO1/2 带 D5/D6 ESD 和 R17/R18 串联器件。
 
-- 参数与网络：`grove=GPIO1,GPIO2,VIN_5V,GND`；`J5=VDD_3V3,G6,G5,G7,G8`；`J6=G39,G38,VIN_5V,GND`；`protection=D5/D6 ESD5Z3V3`
+- 参数与网络：`grove=GPIO1,GPIO2,VIN_5V,GND`；`protection=D5/D6 ESD5Z3V3`
+- 证据：图 f6814e0cd0e8 / 第 1 页 / 第 1 张第 1 页网格 B5-C6 J5/J6/J7
+
+### J5 底部五针接口
+
+J5 pin1=VDD_3V3、pin2=GPIO5、pin3=GPIO6、pin4=GPIO7、pin5=GPIO8。
+
+- 参数与网络：`reference=J5`；`pin1=VDD_3V3`；`pin2=GPIO5`；`pin3=GPIO6`；`pin4=GPIO7`；`pin5=GPIO8`
+- 证据：图 f6814e0cd0e8 / 第 1 页 / 第 1 张第 1 页网格 B5-C6 J5/J6/J7
+
+### J6 底部四针接口
+
+J6 pin1=GPIO39、pin2=GPIO38、pin3=VIN_5V、pin4=GND。
+
+- 参数与网络：`reference=J6`；`pin1=GPIO39`；`pin2=GPIO38`；`pin3=VIN_5V`；`pin4=GND`
 - 证据：图 f6814e0cd0e8 / 第 1 页 / 第 1 张第 1 页网格 B5-C6 J5/J6/J7
 
 ## 总线
@@ -161,7 +175,9 @@ ES8311 OUTN/OUTP 经 C16/C17 100nF 与 R7/R8 150KΩ 连接 NS4150B INN/INP；U3 
 | GPIO 与控制信号 | 用户与复位按键 | `user=GPIO42 USER_BUT,S1,R6 10KΩ,C11 1nF`；`reset=ESP_EN,S2,R14 10KΩ,C24 1uF` |
 | GPIO 与控制信号 | 红外 LED 驱动 | `gpio=GPIO47`；`fet=CJ3134K KF`；`led=XMEIHUA/MHS153IRCT`；`series=R2 15Ω`；`gate=R3 100KΩ` |
 | 总线 | IPS 显示 SPI/控制 | `backlight=LED_BL via LP5562/FET1`；`reset=GPIO48`；`dc=GPIO42`；`mosi=GPIO21`；`sck=GPIO15`；`cs=GPIO14`；`supply=VDD_3V3` |
-| 接口 | Grove 与底部 GPIO | `grove=GPIO1,GPIO2,VIN_5V,GND`；`J5=VDD_3V3,G6,G5,G7,G8`；`J6=G39,G38,VIN_5V,GND`；`protection=D5/D6 ESD5Z3V3` |
+| 接口 | J7 Grove 接口 | `grove=GPIO1,GPIO2,VIN_5V,GND`；`protection=D5/D6 ESD5Z3V3` |
+| 接口 | J5 底部五针接口 | `reference=J5`；`pin1=VDD_3V3`；`pin2=GPIO5`；`pin3=GPIO6`；`pin4=GPIO7`；`pin5=GPIO8` |
+| 接口 | J6 底部四针接口 | `reference=J6`；`pin1=GPIO39`；`pin2=GPIO38`；`pin3=VIN_5V`；`pin4=GND` |
 | 总线 | Atomic Voice Base I2S | `codec=ES8311`；`host_map=G5 DSDIN,G6 LRCK,G7 ASDOUT,G8 SCLK`；`connector=J1 Atom_5P`；`signals=DSDIN,LRCK,ASDOUT,SCLK,MCLK` |
 | 总线 | Atomic Voice Base I2C | `host_map=G39 SCL,G38 SDA`；`codec=ES8311`；`expander=PI4IOE5V6408ZTAEX`；`pullups=R1/R2 4.7KΩ`；`power=5V,GND` |
 | 总线地址 | ES8311 I2C 地址 | `device=U2 ES8311`；`ce_low=0x18`；`ce_high=0x19`；`ce_connection=GND`；`configured_address=0x18` |
@@ -197,6 +213,6 @@ ES8311 OUTN/OUTP 经 C16/C17 100nF 与 R7/R8 150KΩ 连接 NS4150B INN/INP；U3 
 
 源文档：`zh_CN/core/AtomS3R-AI Chatbot.md`
 
-源文档 SHA-256：`16592dfa648e2b72e1913286f1dc4f2717a9465446b4e0b13b1bba4c43acc53e`
+源文档 SHA-256：`76e42d6349e85fbd7f8324ce509a103230be3bd9cdaa00565b88d64e32319c93`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*

@@ -73,11 +73,18 @@ J7 GH2.0-4P pin1=GPIO1、pin2=GPIO2、pin3=VIN_5V、pin4=GND；GPIO1/GPIO2 各�
 - 参数与网络：`pin1=GPIO1, bidirectional VDD_3V3 domain`；`pin2=GPIO2, bidirectional VDD_3V3 domain`；`pin3=VIN_5V power`；`pin4=GND`；`series=R17/R18 PRG15BC330MM1RC`；`protection=D5/D6 ESD5Z3V3`
 - 证据：图 f6814e0cd0e8 / 第 1 页 / 网格 B5-C6，J7 pin1-pin4、R17/R18、D5/D6
 
-### 底部 GPIO 与电源接口
+### J5 底部五针接口
 
-J5 pin1=VDD_3V3、pin2=GPIO6、pin3=GPIO5、pin4=GPIO7、pin5=GPIO8；J6 pin1=GPIO39、pin2=GPIO38、pin3=VIN_5V、pin4=GND。
+J5 pin1=VDD_3V3、pin2=GPIO5、pin3=GPIO6、pin4=GPIO7、pin5=GPIO8。
 
-- 参数与网络：`J5=pin1 VDD_3V3,pin2 GPIO6,pin3 GPIO5,pin4 GPIO7,pin5 GPIO8`；`J6=pin1 GPIO39,pin2 GPIO38,pin3 VIN_5V,pin4 GND`；`gpio_direction=bidirectional`；`gpio_level=VDD_3V3 domain`
+- 参数与网络：`reference=J5`；`pin1=VDD_3V3`；`pin2=GPIO5`；`pin3=GPIO6`；`pin4=GPIO7`；`pin5=GPIO8`；`gpio_direction=bidirectional`；`gpio_level=VDD_3V3 domain`
+- 证据：图 f6814e0cd0e8 / 第 1 页 / 网格 B6，J5/J6 各针脚网络
+
+### J6 底部四针接口
+
+J6 pin1=GPIO39、pin2=GPIO38、pin3=VIN_5V、pin4=GND。
+
+- 参数与网络：`reference=J6`；`pin1=GPIO39`；`pin2=GPIO38`；`pin3=VIN_5V`；`pin4=GND`；`gpio_direction=bidirectional`；`gpio_level=VDD_3V3 domain`
 - 证据：图 f6814e0cd0e8 / 第 1 页 / 网格 B6，J5/J6 各针脚网络
 
 ## 总线
@@ -179,7 +186,8 @@ U1 LNA_IN 通过 ESP_LNA 网络连接 ANT1 ESP-H0920-PIFA；串联 R1 2.4nH，C1
 | 复位 | ESP_EN 复位与辅助控制 | `reset_button=S2 SMT_SW_TS_015`；`net=ESP_EN`；`active_level=low`；`pullup=R14 10KΩ`；`caps=C17 1nF,C24 1uF`；`aux_controller=U7 PMS150G-U6`；`aux_signals=SYS_SCL,GPIO_LED,ESP_EN` |
 | GPIO 与控制信号 | 红外 LED 驱动 | `gpio=GPIO47`；`net=IR_LED_DRV`；`gate_resistor=R3 100KΩ`；`fet=FET2 CJ3134K KF`；`led=D2 XMEIHUA/MHS153IRCT`；`series_resistor=R2 15Ω` |
 | 接口 | J7 Grove/HY2.0-4P 接口 | `pin1=GPIO1, bidirectional VDD_3V3 domain`；`pin2=GPIO2, bidirectional VDD_3V3 domain`；`pin3=VIN_5V power`；`pin4=GND`；`series=R17/R18 PRG15BC330MM1RC`；`protection=D5/D6 ESD5Z3V3` |
-| 接口 | 底部 GPIO 与电源接口 | `J5=pin1 VDD_3V3,pin2 GPIO6,pin3 GPIO5,pin4 GPIO7,pin5 GPIO8`；`J6=pin1 GPIO39,pin2 GPIO38,pin3 VIN_5V,pin4 GND`；`gpio_direction=bidirectional`；`gpio_level=VDD_3V3 domain` |
+| 接口 | J5 底部五针接口 | `reference=J5`；`pin1=VDD_3V3`；`pin2=GPIO5`；`pin3=GPIO6`；`pin4=GPIO7`；`pin5=GPIO8`；`gpio_direction=bidirectional`；`gpio_level=VDD_3V3 domain` |
+| 接口 | J6 底部四针接口 | `reference=J6`；`pin1=GPIO39`；`pin2=GPIO38`；`pin3=VIN_5V`；`pin4=GND`；`gpio_direction=bidirectional`；`gpio_level=VDD_3V3 domain` |
 | 时钟 | 主控外部晶振引脚 | `main_xtal=U1 XTAL_P/XTAL_N not connected`；`rtc_xtal=U1 XTAL_32K_P/XTAL_32K_N not connected`；`external_crystal=false`；`internal_clock_frequency=null` |
 | 核心器件 | 显示驱动 IC、尺寸与分辨率 | `documented_size=0.85 inch`；`documented_resolution=128x128`；`documented_current_driver=ST7735`；`documented_previous_driver=GC9107`；`documented_change_date=2026-05-14`；`schematic_driver=null`；`schematic_resolution=null` |
 | 总线地址 | BMI270 与 BMM150 I2C 地址 | `documented_bmi270=0x68`；`bmm150=null`；`topology=ESP32 SYS I2C -> BMI270 -> auxiliary I2C -> BMM150`；`schematic_addresses=null` |
@@ -213,6 +221,6 @@ U1 LNA_IN 通过 ESP_LNA 网络连接 ANT1 ESP-H0920-PIFA；串联 R1 2.4nH，C1
 
 源文档：`zh_CN/core/AtomS3R.md`
 
-源文档 SHA-256：`d2f630a422f47d67e5545a9ec6ecc0d2359a18cf84f4c9a67324cdd84148e43b`
+源文档 SHA-256：`f802359338e6d440939499cbe8d6b3f892b7c3b656046eb408995aad15c20d98`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*
