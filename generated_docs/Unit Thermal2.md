@@ -15,7 +15,7 @@ Unit Thermal2 以 ESP32-PICO-D4（U2）为处理核心：外部 J2 Grove I2C 使
 
 ## 检索关键词
 
-`Unit Thermal2`、`U149`、`ESP32-PICO-D4`、`MLX90640`、`SY8089`、`SK6812`、`GPIO32`、`GPIO33`、`GPIO22`、`GPIO21`、`GPIO39`、`GPIO27`、`GPIO25`、`IIC_SCL`、`IIC_SDA`、`0x33`、`HY-2.0_IIC`、`DownloadSocket`、`UTX`、`URX`、`EN`、`GPIO0`、`+5V`、`+3.3V`、`L1 C3015 4.7uH`、`SS8050 Y1`、`Buzzer`、`1N4007WS`、`RLSD52A031V`、`LESD3Z5.0CMT1G`、`32x24`、`110x75`、`-40~300C`
+`Unit Thermal2`、`U149`、`ESP32-PICO-D4`、`MLX90640`、`SY8089`、`SK6812`、`GPIO32`、`GPIO33`、`GPIO22`、`GPIO21`、`GPIO39`、`GPIO27`、`GPIO25`、`IIC_SCL`、`IIC_SDA`、`0x32`、`HY-2.0_IIC`、`DownloadSocket`、`UTX`、`URX`、`EN`、`GPIO0`、`+5V`、`+3.3V`、`L1 C3015 4.7uH`、`SS8050 Y1`、`Buzzer`、`1N4007WS`、`RLSD52A031V`、`LESD3Z5.0CMT1G`、`32x24`、`110x75`、`-40~300C`
 
 ## 主要器件
 
@@ -93,6 +93,15 @@ MLX90640 的 SCL/GPIO22 经 R8（4.7KΩ）上拉至 +3.3V，SDA/GPIO21 经 R10�
 - 参数与网络：`SCL=U3.4 GPIO22; R8 4.7KΩ to +3.3V`；`SDA=U3.1 GPIO21; R10 4.7KΩ to +3.3V`；`separate_from_external=external bus uses GPIO32/GPIO33`
 - 证据：图 3fe925cd9795 / 第 1 页 / C1-C2：U3 GPIO22/GPIO21 与 R8/R10；B3-B4 外部总线为 GPIO32/GPIO33
 
+## 总线地址
+
+### J2 外部 I2C 与内部传感器总线
+
+外部 J2 的 GPIO32/GPIO33 和内部 MLX90640 的 GPIO22/GPIO21 分属两条 I2C 总线。U149 通信协议规定外部 7 位默认地址为 0x32，配置范围为 0x08 至 0x77。图面没有地址标注，旧版产品页的 0x33 不能作为主机访问地址。
+
+- 参数与网络：`external_bus=GPIO32/GPIO33`；`sensor_bus=GPIO22/GPIO21`；`schematic_address=未标注`；`documented_default_7bit=0x32`；`protocol=https://docs.m5stack.com/zh_CN/protocol/U149/I2C`
+- 证据：图 3fe925cd9795 / 第 1 页 / B2-B4 与 C1-C2：两组 I2C 网络及器件引脚，均无地址文字或绑带
+
 ## GPIO 与控制信号
 
 ### S2 / GPIO39
@@ -104,9 +113,9 @@ GPIO39 由 R4（10KΩ）上拉至 +3.3V，S2 按下时接 GND，D1（RLSD52A031V
 
 ### LED1 SK6812
 
-LED1.VDD.4 接 +3.3V、VSS.2 接 GND、DIN.3 接 GPIO27，DOUT.1 未连接；R12（4.7KΩ）从 GPIO27/DIN 节点连接 +3.3V。
+LED1.VDD.4 接 +3.3V、VSS.2 接 GND、DIN.3 接 GPIO27，DOUT.1 未连接；R12（4.7KΩ）从 GPIO27/DIN 节点连接 +3.3V。U149 的 I2C 协议规定主机向外部接口寄存器 0x15 至 0x17 顺序写入 RGB 三个分量，每个分量取值 0 至 255。
 
-- 参数与网络：`data=GPIO27 -> DIN.3`；`supply=+3.3V`；`ground=VSS.2`；`dout=pin 1 NC`；`pullup=R12 4.7KΩ to +3.3V`；`decoupling=C14 100nF`
+- 参数与网络：`data=GPIO27 -> DIN.3`；`supply=+3.3V`；`ground=VSS.2`；`dout=pin 1 NC`；`pullup=R12 4.7KΩ to +3.3V`；`decoupling=C14 100nF`；`protocol=https://docs.m5stack.com/zh_CN/protocol/U149/I2C`
 - 证据：图 3fe925cd9795 / 第 1 页 / D1-D2：LED1 SK6812、GPIO27、R12、C14 与 DOUT 未连接标记
 
 ## 时钟
@@ -181,7 +190,7 @@ J1.1 接 +3.3V，J1.2 TXD 接 UTX/U2.U0TXD.41，J1.3 RXD 接 URX/U2.U0RXD.40，J
 | 总线 | J2 与 U2 | `SCL=J2.1 -> GPIO32 / U2.12; R5 4.7KΩ to +3.3V`；`SDA=J2.2 -> GPIO33 / U2.13; R6 4.7KΩ to +3.3V`；`controller_role=U2 firmware-facing external I2C` |
 | 传感器 | U3 MLX90640 | `VDD=pin 2 +3.3V`；`GND=pin 3`；`SCL=pin 4 GPIO22`；`SDA=pin 1 GPIO21` |
 | 总线 | U2 与 U3 MLX90640 | `SCL=U3.4 GPIO22; R8 4.7KΩ to +3.3V`；`SDA=U3.1 GPIO21; R10 4.7KΩ to +3.3V`；`separate_from_external=external bus uses GPIO32/GPIO33` |
-| 总线地址 | Unit Thermal2 / MLX90640 地址 | `documented_address=0x33`；`external_bus=GPIO32/GPIO33`；`sensor_bus=GPIO22/GPIO21`；`schematic_address=未标注` |
+| 总线地址 | J2 外部 I2C 与内部传感器总线 | `external_bus=GPIO32/GPIO33`；`sensor_bus=GPIO22/GPIO21`；`schematic_address=未标注`；`documented_default_7bit=0x32`；`protocol=https://docs.m5stack.com/zh_CN/protocol/U149/I2C` |
 | 传感器 | MLX90640 热成像性能 | `documented_resolution=32x24`；`documented_fov=110°x75°`；`documented_measurement_range=-40~300°C`；`documented_refresh_rate=0.5~64Hz`；`schematic_values=未标注` |
 | 电源 | U1 SY8089 | `input=+5V to VIN.4 and EN.1`；`output=+3.3V`；`inductor=L1 C3015 4.7uH`；`feedback=R1 68KΩ, R2 15KΩ`；`input_caps=C4 22uF, C5 100nF`；`output_caps=C2 100nF, C3 22uF` |
 | 电源 | +3.3V 与 VDD_SDIO | `main_rail=+3.3V`；`bulk_caps=C9 22uF, C10 22uF`；`logic_decoupling=C11/C12/C14/C1/C7/C8 100nF`；`sdio_rail=VDD_SDIO with C13 1uF` |
@@ -190,7 +199,7 @@ J1.1 接 +3.3V，J1.2 TXD 接 UTX/U2.U0TXD.41，J1.3 RXD 接 URX/U2.U0RXD.40，J
 | 接口 | P1 | `connector=Header 4`；`pin_1=GPIO32`；`pin_2=GPIO33`；`pin_3=+5V`；`pin_4=GND` |
 | 复位 | U2 EN / S1 | `reset_net=EN / U2.9`；`pullup=R3 10KΩ`；`capacitor=C6 100nF`；`button=S1 SW-PB to GND`；`protection=D2 RLSD52A031V` |
 | GPIO 与控制信号 | S2 / GPIO39 | `gpio=GPIO39`；`pullup=R4 10KΩ`；`button=S2 SMT_SW_PTS_820 to GND`；`protection=D1 RLSD52A031V` |
-| GPIO 与控制信号 | LED1 SK6812 | `data=GPIO27 -> DIN.3`；`supply=+3.3V`；`ground=VSS.2`；`dout=pin 1 NC`；`pullup=R12 4.7KΩ to +3.3V`；`decoupling=C14 100nF` |
+| GPIO 与控制信号 | LED1 SK6812 | `data=GPIO27 -> DIN.3`；`supply=+3.3V`；`ground=VSS.2`；`dout=pin 1 NC`；`pullup=R12 4.7KΩ to +3.3V`；`decoupling=C14 100nF`；`protocol=https://docs.m5stack.com/zh_CN/protocol/U149/I2C` |
 | 音频 | LS1 蜂鸣器 | `gpio=GPIO25`；`base_resistor=R11 1KΩ`；`base_pulldown=R13 4.7KΩ`；`transistor=Q1 SS8050 Y1`；`series_supply=+3.3V via R9 10Ω`；`load=LS1 Buzzer`；`flyback=D7 1N4007WS` |
 | 保护电路 | J2、U3、S1、S2 | `external_scl_sda=D4/D5 RLSD52A031V`；`external_5v=D3 LESD3Z5.0CMT1G`；`reset_button=D2 RLSD52A031V`；`function_button=D1 RLSD52A031V`；`sensor_supply=D6 RLSD52A031V` |
 | 时钟 | U2 ESP32-PICO-D4 | `external_crystal=none shown`；`external_oscillator=none shown`；`controller_module=ESP32-PICO-D4` |
@@ -198,10 +207,8 @@ J1.1 接 +3.3V，J1.2 TXD 接 UTX/U2.U0TXD.41，J1.3 RXD 接 URX/U2.U0RXD.40，J
 
 ## 待确认事项
 
-- `address.i2c-0x33-unconfirmed`：产品正文标注 I2C 地址 0x33，但原理图未在外部 GPIO32/33 总线或内部 MLX90640 GPIO22/21 总线上标注地址，不能由本页确定该地址属于固件从机、传感器或两者。（证据：图 3fe925cd9795 / 第 1 页 / B2-B4 与 C1-C2：两组 I2C 网络及器件引脚，均无地址文字或绑带）
 - `sensor.performance-unconfirmed`：正文列出的 32x24 分辨率、110°x75° FOV、-40~300°C 测量范围和 0.5~64Hz 刷新率未在原理图中标注。（证据：图 3fe925cd9795 / 第 1 页 / C1-C2：U3 仅标 MLX90640 和四个电气引脚，无光学/测温参数）
 - `power.input-current-unconfirmed`：原理图确认 J2/P1 的 +5V 供电网络，但没有标注正文所列 5V@0.5A 电源要求或电流保护。（证据：图 3fe925cd9795 / 第 1 页 / A3 P1、B3-B4 J2 与 A1 U1 的 +5V 网络，无 0.5A 或保险丝标注）
-- `review.i2c-address`：正文所列 0x33 是外部 Unit Thermal2 固件从机地址、内部 MLX90640 地址，还是二者均使用该值？；原因：原理图显示两条分离的 I2C 总线但没有地址文字或固件协议，需用通信协议、固件或总线扫描确认。
 - `review.sensor-performance`：量产 MLX90640 模组的分辨率、FOV、测温范围和刷新率是否为正文所列值？；原因：原理图只确认 MLX90640 型号及四线电气连接，光学版本和性能需以具体传感器订货号/数据手册或实测确认。
 - `review.input-current`：Unit Thermal2 的外部 +5V 供电是否要求或限制为 0.5A？；原因：原理图没有电流标注、保险丝或功耗边界，需由 BOM、热设计或负载实测确认。
 
@@ -215,6 +222,6 @@ J1.1 接 +3.3V，J1.2 TXD 接 UTX/U2.U0TXD.41，J1.3 RXD 接 URX/U2.U0RXD.40，J
 
 源文档：`zh_CN/unit/Thermal2.md`
 
-源文档 SHA-256：`77b9e04d9691b6419fb384c76901711bee0942656d49f692e1059dbf15c133bd`
+源文档 SHA-256：`3222d6090c7a0df0263362acb27c33ed6a7efb13d0457ff2b0fe4717db2d31b5`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*

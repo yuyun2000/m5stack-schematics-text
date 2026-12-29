@@ -8,13 +8,13 @@
       "draft_action": "unchanged",
       "dry_run": false,
       "errors": [],
-      "needs_review": 4,
+      "needs_review": 3,
       "product_id": "unit-typec-to-grove-7849605a2401",
       "product_name": "Unit TypeC to Grove",
       "publish_action": "unchanged",
-      "sha256": "750e372a37b356533c6d299fd151c5746e97cac7c44d0f1198a266fef5b3af35",
+      "sha256": "34646a953cb5483839a9280f002f2b9489850daeb9a8abd5307b25f7d2bca49e",
       "status": "valid",
-      "uncertain_facts": 4
+      "uncertain_facts": 3
     }
   ],
   "schema_version": 1

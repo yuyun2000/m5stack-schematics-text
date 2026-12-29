@@ -6,8 +6,8 @@
     "product_name": "Unit RFID2",
     "sku": "U031-B",
     "source_path": "unit/rfid2.md",
-    "source_sha256": "e9d90dd506d2ab3d8b2c2bd483683b5c372828ea9f754b7c7be28b93e8432327",
-    "input_sha256": "9ca6f2124c1c1ef96ec1400d6363ca1e3632398ef5fd75247f624951193cb80a"
+    "source_sha256": "c029fbee4ef7671a7f2bf934be65a81399c5cce8d03b5ad04ea182ddfdac6c0f",
+    "input_sha256": "4b41828b551807c5fd10d4e3acbbfb5d052bb0d5130116c7f028d57ef80e56cd"
   },
   "schematic_assets": [
     {
@@ -16,7 +16,7 @@
       "pages": [1]
     }
   ],
-  "summary": "Unit RFID2 产品页提供一张 U031-B-Sch_Unit-RFID_v1.3 图面。该页以 U1 MFRC522 为 RFID 前端：J1 IIC_Socket_4P 输入 +5V，经 U2 HT7533 生成 +3.3V；RC522_SCL/RC522_SDA 各以 4.7KΩ 上拉，U1 的 I2C/EA 配置脚分别接 +3.3V/GND；NRSTPD 使用 10KΩ/100nF RC；Y1 27.12MHz 连接 OSCIN/OSCOUT；TX1/TX2/RX 接由 1uH、pF 电容和 1.2Ω 电阻组成的射频匹配网络。正文则称 U031-B 已把前代 RC522 替换为 WS1850S，而图面 U1 仍明确标 MFRC522，且未画出具名天线。因此实际量产 IC、图面版本归属、0x28 地址、13.56MHz/ISO A/B/MIFARE/NTAG、读距、天线实现、代际兼容与机械参数均需另行确认。",
+  "summary": "Unit RFID2 产品页提供一张 U031-B-Sch_Unit-RFID_v1.3 图面。该页以 U1 MFRC522 为 RFID 前端：J1 IIC_Socket_4P 输入 +5V，经 U2 HT7533 生成 +3.3V；RC522_SCL/RC522_SDA 各以 4.7KΩ 上拉，U1 的 I2C/EA 配置脚分别接 +3.3V/GND；NRSTPD 使用 10KΩ/100nF RC；Y1 27.12MHz 连接 OSCIN/OSCOUT；TX1/TX2/RX 接由 1uH、pF 电容和 1.2Ω 电阻组成的射频匹配网络。U031-B 产品页的 ECN 说明量产 BOM 已改用 WS1850S，图上仍保留旧的器件名与网络名。图纸未画出具名天线，仅凭此图无法核实地址、协议、读距、天线实现、代际兼容性和机械参数。",
   "keywords": [
     "Unit RFID2",
     "U031-B",
@@ -229,9 +229,9 @@
       "id": "component.documented-ws1850s-version",
       "category": "component",
       "subject": "U031-B 实际 RFID IC 与图面版本",
-      "statement": "正文称 Unit RFID2 使用 WS1850S，并说明相对前代仅把 RC522 替换为 WS1850S；当前 U031-B-Sch_Unit-RFID_v1.3 图面 U1 却明确标 MFRC522，无法据此确认 U031-B 量产 IC 或该页是否仍为前代电路。",
-      "confidence": "uncertain",
-      "attributes": {"documented_product": "Unit RFID2 U031-B", "documented_ic": "WS1850S", "schematic_ic": "MFRC522", "schematic_name": "U031-B-Sch_Unit-RFID_v1.3", "production_ic_confirmed": false},
+      "statement": "U031-B-Sch_Unit-RFID_v1.3 图中的 U1 仍标为 MFRC522，网络名为 RC522_SDA 和 RC522_SCL。U031-B 产品页已说明图纸未随 ECN 更新，量产 BOM 中的读写 IC 已变更为 WS1850S。图中的旧标注不能用于判定实物批次。",
+      "confidence": "confirmed",
+      "attributes": {"schematic_name": "U031-B-Sch_Unit-RFID_v1.3", "schematic_ic": "MFRC522", "documented_bom_after_ecn": "WS1850S", "ecn": "https://docs.m5stack.com/zh_CN/unit/Unit_RFID2"},
       "evidence": [{"asset_sha256": "8f4d9db180d4f5fb0e29f59e908bc6e6c8b55c3a83de4a98fe6e48412f7e22f8", "page": 1, "locator": "第 1 页 U1 器件值 MFRC522"}]
     },
     {
@@ -290,13 +290,6 @@
     }
   ],
   "needs_review": [
-    {
-      "id": "review.ws1850s-version",
-      "fact_id": "component.documented-ws1850s-version",
-      "question": "请依据 U031-B 正式原理图、量产 BOM 或 U1 丝印确认 RFID2 使用 WS1850S，并确认当前 v1.3 图是否仍是前代 MFRC522 图面。",
-      "reason": "正文与图面 U1 型号直接冲突，不能把旧 RC522 拓扑当作 WS1850S 量产事实。",
-      "evidence": [{"asset_sha256": "8f4d9db180d4f5fb0e29f59e908bc6e6c8b55c3a83de4a98fe6e48412f7e22f8", "page": 1, "locator": "第 1 页 U1 MFRC522"}]
-    },
     {
       "id": "review.i2c-address",
       "fact_id": "address.documented-i2c-0x28",
