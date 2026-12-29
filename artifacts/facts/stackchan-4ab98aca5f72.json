@@ -6,8 +6,8 @@
     "product_name": "StackChan",
     "sku": "K151",
     "source_path": "StackChan.md",
-    "source_sha256": "8dab8ac7c818457e5d8b3f3528692defff8a0bdbb73bf655360a1a2a0e1863c3",
-    "input_sha256": "8b69cd484caf4c6e688abc660c6a7551fbe48ef034cf4ba943b3550f974601bd"
+    "source_sha256": "f98add723ca7007e76a1311474668bbcb22e67e434e47a4c70354b182d6a57bc",
+    "input_sha256": "92ecc01e1f3022f0df97d0a35aaa24410e85f6f610610c4e3b2e48c300fe5b87"
   },
   "schematic_assets": [
     {"sha256": "de85c198f6340569fcb9880840cb6d621959f85ca828bac072b6027148c6dbc7", "source_url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/490/Sch_M5_CoreS3_v1.0_page_01.png", "pages": [1]},
@@ -284,11 +284,11 @@
       "id": "interface.body-ports-fpc",
       "category": "interface",
       "subject": "身体 Grove、主连接器与 Touch FPC",
-      "statement": "Power J1 GROVE_C 为 UART_RX/UART_TX/BUS_5V/GND，J2 GROVE_B 为 GPIO8/GPIO9/BUS_5V/GND；CON1 为 USB_DP/USB_DM/GND/USB_5V。Touch FPC1 pins1-8 为 BUS_5V、VCC_3V3、GND、RGB、I2C_SCL、I2C_SDA、Touch_IRQ、IR_REC。",
+      "statement": "Power 板 J1 GROVE_C（PORT.C）从主机看，pin1=UART_RX/G18，pin2=UART_TX/G17，pin3=BUS_5V，pin4=GND。BUS1 的 15 脚标为 GPIO18/PC_RX，16 脚标为 PC_TX/GPIO17。J2 GROVE_B 为 GPIO8/GPIO9/BUS_5V/GND；CON1 为 USB_DP/USB_DM/GND/USB_5V。Touch FPC1 pins1-8 为 BUS_5V、VCC_3V3、GND、RGB、I2C_SCL、I2C_SDA、Touch_IRQ、IR_REC。",
       "confidence": "confirmed",
-      "attributes": {"grove_c": "UART_RX; UART_TX; BUS_5V; GND", "grove_b": "GPIO8; GPIO9; BUS_5V; GND", "usb_header": "USB_DP; USB_DM; GND; USB_5V", "touch_fpc": "BUS_5V; VCC_3V3; GND; RGB; I2C_SCL; I2C_SDA; Touch_IRQ; IR_REC"},
+      "attributes": {"reference": "J1", "grove_c": "UART_RX/G18; UART_TX/G17; BUS_5V; GND", "grove_b": "GPIO8; GPIO9; BUS_5V; GND", "usb_header": "USB_DP; USB_DM; GND; USB_5V", "touch_fpc": "BUS_5V; VCC_3V3; GND; RGB; I2C_SCL; I2C_SDA; Touch_IRQ; IR_REC", "pin1": "UART_RX/G18", "pin2": "UART_TX/G17", "pin3": "BUS_5V", "pin4": "GND"},
       "evidence": [
-        {"asset_sha256": "a3c6b35ef1aadbec775fdc0a0241130b374efa8b2d59cb5dd2b48eb063b4ebf6", "page": 1, "locator": "Power 第9资源页 Grove/Onboard Interface"},
+        {"asset_sha256": "a3c6b35ef1aadbec775fdc0a0241130b374efa8b2d59cb5dd2b48eb063b4ebf6", "page": 1, "locator": "Power A1、A4，J1、J2、CON1 与 BUS1 的 15/16 脚"},
         {"asset_sha256": "4599f61bb443685aa5844104a12c968188342db6a6f71fe4b4da9c428890638f", "page": 1, "locator": "Touch 第11资源页 FPC1"}
       ]
     },
@@ -320,10 +320,10 @@
       "id": "analog.body-battery-monitor",
       "category": "analog",
       "subject": "INA226 电池电流与电压监测",
-      "statement": "BAT+ 与 BAT_IN 之间串联 R18 10mΩ/0805 分流器；INA226 IN+/IN- 经 R22/R21 各 10Ω接 BAT+/BAT_IN，VBUS 经 R23 4.7KΩ接 BUS_3V3 监测网络，ALERT 引出。",
+      "statement": "Power 板 U2 INA226AIDGSR 的 VBUS（8 脚）与 IN+（10 脚）同网，经 R21（10 Ω）接 BAT_IN。IN-（9 脚）经 R22（10 Ω）接 BAT+。R18（10 mΩ，0805）串在 BAT_IN 与 BAT+ 之间，C13（100 nF）跨接两个采样输入。VS（6 脚）由 BUS_3V3 供电，ALERT（3 脚）经 R23（4.7 kΩ）上拉到 BUS_3V3。按 TI INA226 数据手册，0x02 总线电压寄存器反映 VBUS 对 GND（7 脚）的电压，图中对应 BAT_IN 经 R21 后的采样点。",
       "confidence": "confirmed",
-      "attributes": {"shunt": "R18 10mΩ/0805", "in_plus": "R22 10Ω -> BAT+", "in_minus": "R21 10Ω -> BAT_IN", "vbus": "R23 4.7KΩ -> BUS_3V3", "alert": "ALERT"},
-      "evidence": [{"asset_sha256": "a3c6b35ef1aadbec775fdc0a0241130b374efa8b2d59cb5dd2b48eb063b4ebf6", "page": 1, "locator": "Power 第9资源页 Battery Current and Voltage Monitor"}]
+      "attributes": {"reference": "U2", "monitor": "U2 INA226AIDGSR", "pin8": "VBUS/R21 10R/BAT_IN", "pin10": "IN+/R21 10R/BAT_IN", "pin9": "IN-/R22 10R/BAT+", "pin6": "VS/BUS_3V3", "pin3": "ALERT/R23 4.7K/BUS_3V3", "pin7": "GND", "shunt": "R18 10mΩ/0805", "filter": "C13 100nF", "in_plus": "R21 10Ω -> BAT_IN", "in_minus": "R22 10Ω -> BAT+", "vbus": "R21 10Ω -> BAT_IN", "alert": "R23 4.7kΩ -> BUS_3V3"},
+      "evidence": [{"asset_sha256": "a3c6b35ef1aadbec775fdc0a0241130b374efa8b2d59cb5dd2b48eb063b4ebf6", "page": 1, "locator": "Power A2 与 C3–D4，R18、U2 的 3/6/7/8/9/10 脚、R21–R23 与 C13"}]
     },
     {
       "id": "gpio.body-infrared",
