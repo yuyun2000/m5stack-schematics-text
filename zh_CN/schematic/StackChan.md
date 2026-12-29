@@ -125,10 +125,10 @@ Adapter CON4 pins1-7 为 USB_5V、USB_DM、USB_DP、GND、Servo_SIG、VM、BAT+�
 
 ### 身体 Grove、主连接器与 Touch FPC
 
-Power J1 GROVE_C 为 UART_RX/UART_TX/BUS_5V/GND，J2 GROVE_B 为 GPIO8/GPIO9/BUS_5V/GND；CON1 为 USB_DP/USB_DM/GND/USB_5V。Touch FPC1 pins1-8 为 BUS_5V、VCC_3V3、GND、RGB、I2C_SCL、I2C_SDA、Touch_IRQ、IR_REC。
+Power 板 J1 GROVE_C（PORT.C）从主机看，pin1=UART_RX/G18，pin2=UART_TX/G17，pin3=BUS_5V，pin4=GND。BUS1 的 15 脚标为 GPIO18/PC_RX，16 脚标为 PC_TX/GPIO17。J2 GROVE_B 为 GPIO8/GPIO9/BUS_5V/GND；CON1 为 USB_DP/USB_DM/GND/USB_5V。Touch FPC1 pins1-8 为 BUS_5V、VCC_3V3、GND、RGB、I2C_SCL、I2C_SDA、Touch_IRQ、IR_REC。
 
-- 参数与网络：`grove_c=UART_RX; UART_TX; BUS_5V; GND`；`grove_b=GPIO8; GPIO9; BUS_5V; GND`；`usb_header=USB_DP; USB_DM; GND; USB_5V`；`touch_fpc=BUS_5V; VCC_3V3; GND; RGB; I2C_SCL; I2C_SDA; Touch_IRQ; IR_REC`
-- 证据：图 a3c6b35ef1aa / 第 1 页 / Power 第9资源页 Grove/Onboard Interface; 图 4599f61bb443 / 第 1 页 / Touch 第11资源页 FPC1
+- 参数与网络：`reference=J1`；`grove_c=UART_RX/G18; UART_TX/G17; BUS_5V; GND`；`grove_b=GPIO8; GPIO9; BUS_5V; GND`；`usb_header=USB_DP; USB_DM; GND; USB_5V`；`touch_fpc=BUS_5V; VCC_3V3; GND; RGB; I2C_SCL; I2C_SDA; Touch_IRQ; IR_REC`；`pin1=UART_RX/G18`；`pin2=UART_TX/G17`；`pin3=BUS_5V`；`pin4=GND`
+- 证据：图 a3c6b35ef1aa / 第 1 页 / Power A1、A4，J1、J2、CON1 与 BUS1 的 15/16 脚; 图 4599f61bb443 / 第 1 页 / Touch 第11资源页 FPC1
 
 ### 底座 Ring USB-C
 
@@ -287,10 +287,10 @@ U13 ST25R3916-AQWT 使用地址 0x50，Y1 27.12MHz 晶体连接 XTO/XTI；RFO1/R
 
 ### INA226 电池电流与电压监测
 
-BAT+ 与 BAT_IN 之间串联 R18 10mΩ/0805 分流器；INA226 IN+/IN- 经 R22/R21 各 10Ω接 BAT+/BAT_IN，VBUS 经 R23 4.7KΩ接 BUS_3V3 监测网络，ALERT 引出。
+Power 板 U2 INA226AIDGSR 的 VBUS（8 脚）与 IN+（10 脚）同网，经 R21（10 Ω）接 BAT_IN。IN-（9 脚）经 R22（10 Ω）接 BAT+。R18（10 mΩ，0805）串在 BAT_IN 与 BAT+ 之间，C13（100 nF）跨接两个采样输入。VS（6 脚）由 BUS_3V3 供电，ALERT（3 脚）经 R23（4.7 kΩ）上拉到 BUS_3V3。按 TI INA226 数据手册，0x02 总线电压寄存器反映 VBUS 对 GND（7 脚）的电压，图中对应 BAT_IN 经 R21 后的采样点。
 
-- 参数与网络：`shunt=R18 10mΩ/0805`；`in_plus=R22 10Ω -> BAT+`；`in_minus=R21 10Ω -> BAT_IN`；`vbus=R23 4.7KΩ -> BUS_3V3`；`alert=ALERT`
-- 证据：图 a3c6b35ef1aa / 第 1 页 / Power 第9资源页 Battery Current and Voltage Monitor
+- 参数与网络：`reference=U2`；`monitor=U2 INA226AIDGSR`；`pin8=VBUS/R21 10R/BAT_IN`；`pin10=IN+/R21 10R/BAT_IN`；`pin9=IN-/R22 10R/BAT+`；`pin6=VS/BUS_3V3`；`pin3=ALERT/R23 4.7K/BUS_3V3`；`pin7=GND`；`shunt=R18 10mΩ/0805`；`filter=C13 100nF`；`in_plus=R21 10Ω -> BAT_IN`；`in_minus=R22 10Ω -> BAT+`；`vbus=R21 10Ω -> BAT_IN`；`alert=R23 4.7kΩ -> BUS_3V3`
+- 证据：图 a3c6b35ef1aa / 第 1 页 / Power A2 与 C3–D4，R18、U2 的 3/6/7/8/9/10 脚、R21–R23 与 C13
 
 ## 参数与信号索引
 
@@ -317,10 +317,10 @@ BAT+ 与 BAT_IN 之间串联 R18 10mΩ/0805 分流器；INA226 IN+/IN- 经 R22/R
 | 保护电路 | 身体电池保护 | `controller=FH9261-G3JZ`；`switches=Q1/Q2 NMOS`；`nets=BAT+; B-; GND; VM`；`passives=R2 330Ω; R3 2.2KΩ; C1 100nF` |
 | 电源 | TPS61088 舵机 VM 5V | `converter=U1 TPS61088`；`input=BAT+`；`inductor=L1 2.2uH`；`feedback=R3 110KΩ; R4 33KΩ`；`output=VM 5V`；`enable=PY32 IO1 VM_EN -> Q4 -> Q3` |
 | 总线 | 舵机单线半双工串口 | `tx=Servo_TX -> U5 -> Servo_SIG`；`rx=Servo_SIG -> U4 -> Servo_RX`；`direction=Q2 SS8550 -> TX_EN` |
-| 接口 | 身体 Grove、主连接器与 Touch FPC | `grove_c=UART_RX; UART_TX; BUS_5V; GND`；`grove_b=GPIO8; GPIO9; BUS_5V; GND`；`usb_header=USB_DP; USB_DM; GND; USB_5V`；`touch_fpc=BUS_5V; VCC_3V3; GND; RGB; I2C_SCL; I2C_SDA; Touch_IRQ; IR_REC` |
+| 接口 | 身体 Grove、主连接器与 Touch FPC | `reference=J1`；`grove_c=UART_RX/G18; UART_TX/G17; BUS_5V; GND`；`grove_b=GPIO8; GPIO9; BUS_5V; GND`；`usb_header=USB_DP; USB_DM; GND; USB_5V`；`touch_fpc=BUS_5V; VCC_3V3; GND; RGB; I2C_SCL; I2C_SDA; Touch_IRQ; IR_REC`；`pin1=UART_RX/G18`；`pin2=UART_TX/G17`；`pin3=BUS_5V`；`pin4=GND` |
 | 总线 | 身体系统 I2C | `devices=PY32IO_EXP; INA226; Si12T; ST25R3916`；`power_pullups=R19/R20 4.7KΩ`；`touch_pullups=R4/R5 4.7KΩ` |
 | 总线地址 | 身体 I2C 地址 | `INA226=0x41`；`PY32_default=0x6F`；`PY32_alt=0x71`；`Si12T=0x68`；`ST25R3916=0x50` |
-| 模拟电路 | INA226 电池电流与电压监测 | `shunt=R18 10mΩ/0805`；`in_plus=R22 10Ω -> BAT+`；`in_minus=R21 10Ω -> BAT_IN`；`vbus=R23 4.7KΩ -> BUS_3V3`；`alert=ALERT` |
+| 模拟电路 | INA226 电池电流与电压监测 | `reference=U2`；`monitor=U2 INA226AIDGSR`；`pin8=VBUS/R21 10R/BAT_IN`；`pin10=IN+/R21 10R/BAT_IN`；`pin9=IN-/R22 10R/BAT+`；`pin6=VS/BUS_3V3`；`pin3=ALERT/R23 4.7K/BUS_3V3`；`pin7=GND`；`shunt=R18 10mΩ/0805`；`filter=C13 100nF`；`in_plus=R21 10Ω -> BAT_IN`；`in_minus=R22 10Ω -> BAT+`；`vbus=R21 10Ω -> BAT_IN`；`alert=R23 4.7kΩ -> BUS_3V3` |
 | GPIO 与控制信号 | 红外发射与接收 | `transmitter=IR_SEND -> R6/Q1 -> IR LED; R1 51Ω to BUS_5V`；`receiver=D1 IRM-56384 VCC_3V3 -> IR_REC`；`return=FPC1 pin8` |
 | GPIO 与控制信号 | 12 颗 WS2812C RGB 链 | `count=12`；`part_number=WS2812C_4020`；`data_source=PY32IO_EXP IO14/RGB`；`supply=BUS_5V`；`topology=serial DIN/DOUT chain` |
 | 传感器 | Si12T 三点触摸 | `controller=U14 Si12T`；`address=0x68`；`channels=TP1; TP2; TP3`；`series_resistors=3 x 680Ω`；`interrupt=Touch_IRQ; R10 10KΩ pullup` |
@@ -393,6 +393,6 @@ BAT+ 与 BAT_IN 之间串联 R18 10mΩ/0805 分流器；INA226 IN+/IN- 经 R22/R
 
 源文档：`zh_CN/StackChan.md`
 
-源文档 SHA-256：`8dab8ac7c818457e5d8b3f3528692defff8a0bdbb73bf655360a1a2a0e1863c3`
+源文档 SHA-256：`f98add723ca7007e76a1311474668bbcb22e67e434e47a4c70354b182d6a57bc`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*

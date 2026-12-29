@@ -85,10 +85,10 @@ S1 与 S2 的 pin1=Servo_SIG、pin2=VM、pin3=GND，两路舵机共用信号与 
 
 ### J1 Grove UART
 
-J1 GROVE_C pin1=UART_RX、pin2=UART_TX、pin3=BUS_5V、pin4=GND。
+Power 板 J1 GROVE_C（PORT.C）从主机看，pin1=UART_RX/G18，pin2=UART_TX/G17，pin3=BUS_5V，pin4=GND。BUS1 的 15 脚标为 GPIO18/PC_RX，16 脚标为 PC_TX/GPIO17。
 
-- 参数与网络：`connector=J1 GROVE_C`；`pin1=UART_RX`；`pin2=UART_TX`；`pin3=BUS_5V`；`pin4=GND`
-- 证据：图 a3c6b35ef1aa / 第 1 页 / Power 页网格 A1，J1
+- 参数与网络：`reference=J1`；`connector=J1 GROVE_C`；`pin1=UART_RX/G18`；`pin2=UART_TX/G17`；`pin3=BUS_5V`；`pin4=GND`
+- 证据：图 a3c6b35ef1aa / 第 1 页 / Power A1、A4，J1 与 BUS1 的 15/16 脚
 
 ### J2 Grove GPIO
 
@@ -225,10 +225,10 @@ ST25R3916 RFO1/RFO2 经 L1/L2 270nH 5%、C1-C15 和 R1/R3 2.4Ω构成差分匹�
 
 ### 电池电流与电压监测
 
-BAT+ 与 BAT_IN 之间串联 R18 10mΩ/0805 分流器；INA226 IN+/IN- 经 R22/R21 各 10Ω 接 BAT+/BAT_IN，VBUS 经 R23 4.7KΩ 接 BUS_3V3 侧监测网络，ALERT 引出。
+Power 板 U2 INA226AIDGSR 的 VBUS（8 脚）与 IN+（10 脚）同网，经 R21（10 Ω）接 BAT_IN。IN-（9 脚）经 R22（10 Ω）接 BAT+。R18（10 mΩ，0805）串在 BAT_IN 与 BAT+ 之间，C13（100 nF）跨接两个采样输入。VS（6 脚）由 BUS_3V3 供电，ALERT（3 脚）经 R23（4.7 kΩ）上拉到 BUS_3V3。按 TI INA226 数据手册，0x02 总线电压寄存器反映 VBUS 对 GND（7 脚）的电压，图中对应 BAT_IN 经 R21 后的采样点。
 
-- 参数与网络：`shunt=R18 10mR/0805`；`positive=BAT+ -> R22 10R -> IN+`；`negative=BAT_IN -> R21 10R -> IN-`；`monitor=U2 INA226AIDGSR`；`alert=ALERT`
-- 证据：图 a3c6b35ef1aa / 第 1 页 / Power 页 CON4/R18/Q5 与 INA226 区
+- 参数与网络：`reference=U2`；`monitor=U2 INA226AIDGSR`；`pin8=VBUS/R21 10R/BAT_IN`；`pin10=IN+/R21 10R/BAT_IN`；`pin9=IN-/R22 10R/BAT+`；`pin6=VS/BUS_3V3`；`pin3=ALERT/R23 4.7K/BUS_3V3`；`pin7=GND`；`shunt=R18 10mΩ/0805`；`filter=C13 100nF`；`positive=BAT_IN -> R21 10R -> IN+`；`negative=BAT+ -> R22 10R -> IN-`；`vbus=R21 10Ω -> BAT_IN`；`alert=R23 4.7kΩ -> BUS_3V3`
+- 证据：图 a3c6b35ef1aa / 第 1 页 / Power A2 与 C3–D4，R18、U2 的 3/6/7/8/9/10 脚、R21–R23 与 C13
 
 ## 参数与信号索引
 
@@ -241,13 +241,13 @@ BAT+ 与 BAT_IN 之间串联 R18 10mΩ/0805 分流器；INA226 IN+/IN- 经 R22/R
 | 电源 | BAT+ 到 5V VM 升压 | `input=BAT+`；`converter=U1 TPS61088`；`inductor=L1 2.2uH`；`feedback=R3 110K,R4 33K`；`switch=Q3 AH20P30Q`；`output=VM 5V` |
 | GPIO 与控制信号 | VM 电源使能 | `controller=U3 PY32IO_EXP IO1`；`net=VM_EN`；`resistor=R16 110K`；`driver=Q4 S8050 Y1`；`switch=Q3 AH20P30Q` |
 | 总线 | 舵机半双工串口 | `tx=Servo_TX -> U5 -> Servo_SIG`；`rx=Servo_SIG -> U4 -> Servo_RX`；`direction=TX_EN`；`direction_driver=Q2 SS8550 Y2`；`logic_supply=BUS_3V3` |
-| 接口 | J1 Grove UART | `connector=J1 GROVE_C`；`pin1=UART_RX`；`pin2=UART_TX`；`pin3=BUS_5V`；`pin4=GND` |
+| 接口 | J1 Grove UART | `reference=J1`；`connector=J1 GROVE_C`；`pin1=UART_RX/G18`；`pin2=UART_TX/G17`；`pin3=BUS_5V`；`pin4=GND` |
 | 接口 | J2 Grove GPIO | `connector=J2 GROVE_B`；`pin1=GPIO8`；`pin2=GPIO9`；`pin3=BUS_5V`；`pin4=GND` |
 | 接口 | Touch FPC1 针脚 | `pin8=IR_REC`；`pin7=Touch_IRQ`；`pin6=I2C_SDA`；`pin5=I2C_SCL`；`pin4=RGB`；`pin3=GND`；`pin2=VCC_3V3`；`pin1=BUS_5V` |
 | 总线 | 系统 I2C 总线 | `scl=I2C_SCL`；`sda=I2C_SDA`；`devices=PY32IO_EXP,INA226,Si12T,ST25R3916`；`host=BUS1 pins18/17`；`pullups=R19/R20 and R4/R5 4.7K to 3.3V` |
 | 总线地址 | PY32IO_EXP 地址 | `device=U3 PY32IO_EXP`；`address_7bit=0x6F`；`alternate=0x71`；`add_sel=0 via R26 10K to GND,R27 NC` |
 | 总线地址 | INA226 地址 | `device=U2 INA226AIDGSR`；`address_7bit=0x41`；`a0=GND`；`a1=GND` |
-| 模拟电路 | 电池电流与电压监测 | `shunt=R18 10mR/0805`；`positive=BAT+ -> R22 10R -> IN+`；`negative=BAT_IN -> R21 10R -> IN-`；`monitor=U2 INA226AIDGSR`；`alert=ALERT` |
+| 模拟电路 | 电池电流与电压监测 | `reference=U2`；`monitor=U2 INA226AIDGSR`；`pin8=VBUS/R21 10R/BAT_IN`；`pin10=IN+/R21 10R/BAT_IN`；`pin9=IN-/R22 10R/BAT+`；`pin6=VS/BUS_3V3`；`pin3=ALERT/R23 4.7K/BUS_3V3`；`pin7=GND`；`shunt=R18 10mΩ/0805`；`filter=C13 100nF`；`positive=BAT_IN -> R21 10R -> IN+`；`negative=BAT+ -> R22 10R -> IN-`；`vbus=R21 10Ω -> BAT_IN`；`alert=R23 4.7kΩ -> BUS_3V3` |
 | 总线地址 | Si12T 地址 | `device=U14 Si12T`；`address_7bit=0x68` |
 | 总线地址 | ST25R3916 地址 | `device=U13 ST25R3916-AQWT`；`address_7bit=0x50` |
 | GPIO 与控制信号 | 红外发射 | `control=IR_SEND`；`base_resistor=R6 4.7K`；`driver=Q1 S8050 Y1`；`led=D1 IR`；`current_resistor=R1 51R`；`supply=BUS_5V` |
@@ -287,6 +287,6 @@ BAT+ 与 BAT_IN 之间串联 R18 10mΩ/0805 分流器；INA226 IN+/IN- 经 R22/R
 
 源文档：`zh_CN/base/StackChan_Body.md`
 
-源文档 SHA-256：`30ef710fe757a79cb904da4466233dd3d65f9a08fa5ee970b44a1f3ff8abfc28`
+源文档 SHA-256：`d5369b75371d5ca49e422e19c6591c2109d42eedf7bfab51a38235897f022a00`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*
