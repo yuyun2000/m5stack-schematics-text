@@ -8,13 +8,13 @@
       "draft_action": "unchanged",
       "dry_run": false,
       "errors": [],
-      "needs_review": 1,
+      "needs_review": 0,
       "product_id": "cap-cc1101-bc3594f2539a",
       "product_name": "Cap CC1101",
       "publish_action": "unchanged",
-      "sha256": "20338e3576f92922e60ae852de80ba00b6dfb355b37cabe1d512c0efa0f547c4",
+      "sha256": "19d2d85116f56f55ef9eda0c87c9f3abc2eae1c1dfbff11222a387f96bdc84cd",
       "status": "valid",
-      "uncertain_facts": 1
+      "uncertain_facts": 0
     }
   ],
   "schema_version": 1

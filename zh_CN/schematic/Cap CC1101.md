@@ -11,11 +11,11 @@
 
 ## 概述
 
-Cap CC1101 通过共享 SPI 总线连接 CC1101RGPR Sub-1GHz 收发器与 ST25R3916-AQWT NFC 控制器，并由 P1 2×7P Cap-Bus 引出片选、中断、射频开关、GDO 和电源控制信号。CC1101 的差分 RF 经 B0310J50100AHF 巴伦、两颗 BGS13SN8E6327XTSA1 射频开关和 315/433/868-915MHz 三路匹配网络汇聚到 E1 SMA 天线；ST25R3916 使用独立差分 ANT_NFC 线圈和 27.12MHz 晶振。JW5712 将 +5VOUT 转换为 VDD_3V3，POWER_EN 控制稳压器；原理图射频真值表与产品正文的 315MHz 控制组合不一致，需按硬件版本复核。
+Cap CC1101 通过共享 SPI 总线连接 CC1101RGPR Sub-1GHz 收发器与 ST25R3916-AQWT NFC 控制器，并由 P1 2×7P Cap-Bus 引出片选、中断、射频开关、GDO 和电源控制信号。CC1101 的差分 RF 经 B0310J50100AHF 巴伦、两颗 BGS13SN8E6327XTSA1 射频开关和 315/433/868-915MHz 三路匹配网络汇聚到 E1 SMA 天线；ST25R3916 使用独立差分 ANT_NFC 线圈和 27.12MHz 晶振。JW5712 将 +5VOUT 转换为 VDD_3V3，POWER_EN 控制稳压器。V0.3 按 RF_SW0、RF_SW1 顺序，315MHz 选 0/1，433MHz 选 1/0，868MHz 和 915MHz 均选 1/1。
 
 ## 检索关键词
 
-`Cap CC1101`、`U219`、`CC1101RGPR`、`ST25R3916-AQWT`、`JW5712`、`BGS13SN8E6327XTSA1`、`B0310J50100AHF`、`SPI`、`SPI_SCLK`、`SPI_MOSI`、`SPI_MISO`、`CC1101_CS`、`CC1101_G0`、`CC1101_RF_SW0`、`CC1101_RF_SW1`、`NFC_CS`、`NFC_IRQ`、`POWER_EN`、`VDD_3V3`、`+5VOUT`、`315MHz`、`433MHz`、`868MHz`、`915MHz`、`ANT_NFC`、`CC1101_RF`、`RFI_P`、`RFI_N`、`ANT_P`、`ANT_N`、`27.12MHz`、`26MHz`、`SMA`、`Grove`、`SP3T`、`NFC`
+`Cap CC1101`、`U219`、`CC1101RGPR`、`ST25R3916-AQWT`、`JW5712`、`BGS13SN8E6327XTSA1`、`B0310J50100AHF`、`SPI`、`SPI_SCLK`、`SPI_MOSI`、`SPI_MISO`、`CC1101_CS`、`CC1101_G0`、`CC1101_RF_SW0`、`CC1101_RF_SW1`、`NFC_CS`、`NFC_IRQ`、`POWER_EN`、`VDD_3V3`、`+5VOUT`、`315MHz`、`433MHz`、`868MHz`、`915MHz`、`ANT_NFC`、`CC1101_RF`、`RFI_P`、`RFI_N`、`ANT_P`、`ANT_N`、`27.12MHz`、`26MHz`、`SMA`、`Grove`、`Cardputer-Adv`、`I2C`、`G8 SDA`、`G9 SCL`、`RF_SW0`、`RF_SW1`、`SP3T`、`NFC`
 
 ## 主要器件
 
@@ -23,7 +23,7 @@ Cap CC1101 通过共享 SPI 总线连接 CC1101RGPR Sub-1GHz 收发器与 ST25R3
 | --- | --- | --- | --- |
 | U1 | JW5712 | 由 +5VOUT 产生 VDD_3V3 的同步降压转换器 | 图 7306e2a34d40 / 第 1 页 / B1-C2：U1 JW5712、POWER_EN、VIN/SW/VOS/VSEL1~3、L1 与电容 |
 | L1 | MWTC201608S2R2 | JW5712 降压输出电感 | 图 7306e2a34d40 / 第 1 页 / B2：L1 MWTC201608S2R2 位于 U1 SW 与 VDD_3V3 之间 |
-| P1 | HDR_14P-2.54 | 2×7P Cap-Bus 主连接器，连接电源、共享 SPI、NFC、CC1101 与控制网络 | 图 7306e2a34d40 / 第 1 页 / B3-C4：P1 HDR_14P-2.54 1~14 脚和 Cardputer-Adv PIN MAP |
+| P1 | HDR_14P-P2.54 | 2×7P Cap-Bus 主连接器，连接电源、共享 SPI、NFC、CC1101 与控制网络 | 图 7306e2a34d40 / 第 1 页 / B3-C4：P1 HDR_14P-P2.54 1~14 脚和 Cardputer-Adv PIN MAP |
 | J1 | GROVE 4P | SCL、SDA、+5VOUT、GND 的 Grove 扩展接口 | 图 7306e2a34d40 / 第 1 页 / C1-D1：J1 GROVE 4P、SCL/SDA/+5VOUT/GND |
 | U2 | ST25R3916-AQWT | SPI NFC 读写/卡模拟前端，驱动 ANT_NFC 差分天线 | 图 da5bc52a4444 / 第 1 页 / B1-C3：U2 ST25R3916-AQWT、SPI/IRQ、RFI/RFO 与供电脚 |
 | Y1 | 27.12MHZ | ST25R3916 XTI/XTO 参考晶振 | 图 da5bc52a4444 / 第 1 页 / C1-C2：Y1 27.12MHZ、C19/C20 6.0pF、U2 XTO/XTI |
@@ -45,7 +45,7 @@ Cap CC1101 通过共享 SPI 总线连接 CC1101RGPR Sub-1GHz 收发器与 ST25R3
 
 模块由 CC1101 Sub-1GHz 射频链、ST25R3916 NFC 差分天线链、JW5712 3.3V 电源和 P1/J1 外部接口组成；CC1101 与 ST25R3916 共用 SPI_SCLK/SPI_MOSI/SPI_MISO。
 
-- 参数与网络：`sub_1ghz=U3 CC1101RGPR`；`nfc=U2 ST25R3916-AQWT`；`power=U1 JW5712`；`host=P1 HDR_14P-2.54`；`grove=J1 GROVE 4P`；`shared_bus=SPI_SCLK,SPI_MOSI,SPI_MISO`
+- 参数与网络：`sub_1ghz=U3 CC1101RGPR`；`nfc=U2 ST25R3916-AQWT`；`power=U1 JW5712`；`host=P1 HDR_14P-P2.54`；`grove=J1 GROVE 4P`；`shared_bus=SPI_SCLK,SPI_MOSI,SPI_MISO`
 - 证据：图 7306e2a34d40 / 第 1 页 / B1-D4：电源、P1 与 J1; 图 da5bc52a4444 / 第 1 页 / B1-C4：ST25R3916 NFC; 图 85f5c961e5cc / 第 1 页 / A1-D4：CC1101 与多频段射频链
 
 ## 核心器件
@@ -96,18 +96,18 @@ U3 DVDD 与各 AVDD 脚连接 VDD_3V3，并由 C37~C41 五颗 100nF 电容去耦
 
 ## 接口
 
-### P1 HDR_14P-2.54
+### P1 HDR_14P-P2.54
 
-P1.1=CC1101_G0，2=CC1101_RF_SW0，3=SCL/G1，4=SDA/G0，5=+5VOUT，6=GND，7=+5VIN，8=POWER_EN/G3，9=NFC_IRQ/G4，10=NFC_CS/G6，11=SPI_SCLK/G40，12=SPI_MOSI/G14，13=SPI_MISO/G39，14=CC1101_CS/G5。
+按 V0.3 原理图 P1 符号编号，1=CC1101_G0/G15，2=CC1101_RF_SW0/G13，3=SCL/GI (G9)，4=SDA/GO (G8)，5=+5VOUT，6=GND，7=+5VIN (图示，产品页 NC)，8=POWER_EN/G3，9=NFC_IRQ/G4，10=NFC_CS/G6，11=SPI_SCLK/G40，12=SPI_MOSI/G14，13=SPI_MISO/G39，14=CC1101_CS/G5。图上的 GI、GO 末位是字母 I、O。按 Cardputer-Adv 主板原理图 P3 和产品页 Cap-Bus 表核对，SDA 对应主板 P3 第 11 脚及表中 8，SCL 对应主板 P3 第 10 脚及表中 10。P1 第 7 脚的 +5VIN 是图纸标注，产品页对应位置 2 标为 NC，不能据此判断该脚可用作供电输入。
 
-- 参数与网络：`pins_1_7=1:CC1101_G0/G15,2:CC1101_RF_SW0/G13,3:SCL/G1,4:SDA/G0,5:+5VOUT,6:GND,7:+5VIN`；`pins_8_14=8:POWER_EN/G3,9:NFC_IRQ/G4,10:NFC_CS/G6,11:SPI_SCLK/G40,12:SPI_MOSI/G14,13:SPI_MISO/G39,14:CC1101_CS/G5`
+- 参数与网络：`reference=P1`；`pin1=CC1101_G0/G15`；`pin2=CC1101_RF_SW0/G13`；`pin3=SCL/GI (G9)`；`pin4=SDA/GO (G8)`；`pin5=+5VOUT`；`pin6=GND`；`pin7=+5VIN (图示，产品页 NC)`；`pin8=POWER_EN/G3`；`pin9=NFC_IRQ/G4`；`pin10=NFC_CS/G6`；`pin11=SPI_SCLK/G40`；`pin12=SPI_MOSI/G14`；`pin13=SPI_MISO/G39`；`pin14=CC1101_CS/G5`
 - 证据：图 7306e2a34d40 / 第 1 页 / B3-C4：P1 1~14 脚、左右网络与 Cardputer-Adv PIN MAP
 
 ### J1 GROVE 4P
 
-J1.1=SCL，J1.2=SDA，J1.3=+5VOUT，J1.4=GND。
+Cap 的 J1 按符号编号为 1=SCL，2=SDA，3=+5VOUT，4=GND。结合产品页线色表与 Cardputer-Adv 主板原理图 P3，白线 SCL 接 G9，黄线 SDA 接 G8，与主机板载器件共用 I2C 总线。主机自身的 J2 Grove 使用 GPIO1 和 GPIO2。
 
-- 参数与网络：`pin_1=SCL`；`pin_2=SDA`；`pin_3=+5VOUT`；`pin_4=GND`
+- 参数与网络：`reference=J1`；`pin1=SCL/G9 (白线)`；`pin2=SDA/G8 (黄线)`；`pin3=+5VOUT`；`pin4=GND`
 - 证据：图 7306e2a34d40 / 第 1 页 / C1-D1：J1 GROVE 4P 四脚网络
 
 ### E1 SMA 天线接口
@@ -162,7 +162,7 @@ U3 XOSC_Q1/XOSC_Q2 使用 Y2 Y2016 26MHz 晶振，两端各以 C47/C49 12pF 对 
 
 ### P1 RESET / POWER_EN
 
-P1.8 的连接器功能名为 RESET，但板内网络名为 POWER_EN，并连接 U1 EN；R1 100KΩ将该网络上拉到 +5/+5VOUT。
+原理图 P1 第 8 脚标注 RESET，网络 POWER_EN 对应 Cardputer-Adv 的 G3，控制 U1 JW5712 的 EN 和板内 VDD_3V3 供电。R1 100KΩ 将该网络上拉到 +5VOUT。Grove J1 第 3 脚直接接 +5VOUT。
 
 - 参数与网络：`connector_pin=P1.8 RESET`；`board_net=POWER_EN`；`destination=U1.EN`；`pullup=R1 100KΩ to +5/+5VOUT`
 - 证据：图 7306e2a34d40 / 第 1 页 / B1 与 B3：POWER_EN 到 U1.EN；P1.8 RESET/POWER_EN G3
@@ -228,7 +228,7 @@ U3 RF_N/RF_P 经 C42/C46 100pF、C43 0.6pF 等网络形成 ANT_N/ANT_P，并送�
 
 ### 射频频段选择真值表
 
-原理图真值表明确给出 RF_SW0/RF_SW1=0/1 选择 315MHz，1/0 选择 433MHz，1/1 选择 868MHz/915MHz。
+V0.3 的射频开关按 RF_SW0、RF_SW1 排列。315MHz 对应 0/1，433MHz 对应 1/0，868MHz 和 915MHz 均对应 1/1。真值表未列双低组合。
 
 - 参数与网络：`315mhz=RF_SW0=0,RF_SW1=1`；`433mhz=RF_SW0=1,RF_SW1=0`；`868_915mhz=RF_SW0=1,RF_SW1=1`；`00=not listed`
 - 证据：图 85f5c961e5cc / 第 1 页 / D1：RF_SW0/RF_SW1 与 315MHz/433MHz/868MHz-915MHz 真值表
@@ -260,19 +260,19 @@ U3 RF_N/RF_P 经 C42/C46 100pF、C43 0.6pF 等网络形成 ANT_N/ANT_P，并送�
 
 原理图未绘制 JTAG/SWD 或专用调试连接器；可访问控制与总线信号均通过 P1 和 J1 引出。
 
-- 参数与网络：`jtag=none shown`；`swd=none shown`；`available_headers=P1 HDR_14P-2.54,J1 GROVE 4P`
+- 参数与网络：`jtag=none shown`；`swd=none shown`；`available_headers=P1 HDR_14P-P2.54,J1 GROVE 4P`
 - 证据：图 7306e2a34d40 / 第 1 页 / 接口页仅 P1/J1，无 JTAG/SWD
 
 ## 参数与信号索引
 
 | 分类 | 对象 | 参数 |
 | --- | --- | --- |
-| 系统结构 | Cap CC1101 系统架构 | `sub_1ghz=U3 CC1101RGPR`；`nfc=U2 ST25R3916-AQWT`；`power=U1 JW5712`；`host=P1 HDR_14P-2.54`；`grove=J1 GROVE 4P`；`shared_bus=SPI_SCLK,SPI_MOSI,SPI_MISO` |
+| 系统结构 | Cap CC1101 系统架构 | `sub_1ghz=U3 CC1101RGPR`；`nfc=U2 ST25R3916-AQWT`；`power=U1 JW5712`；`host=P1 HDR_14P-P2.54`；`grove=J1 GROVE 4P`；`shared_bus=SPI_SCLK,SPI_MOSI,SPI_MISO` |
 | 电源 | U1 JW5712 | `input=+5 / +5VOUT`；`enable=POWER_EN`；`converter=JW5712`；`inductor=L1 MWTC201608S2R2`；`output=VDD_3V3`；`output_current_note=0~0.6A` |
 | 电源 | JW5712 输入输出网络 | `input_caps=C5 22uF,C6 100nF`；`enable_pullup=R1 100KΩ`；`switch_cap=C1 1nF`；`output_caps=C2,C3,C4 22uF` |
 | 电源 | JW5712 VSEL1~VSEL3 | `vsel1=U1.C1 to +5`；`vsel2=U1.D1 to +5`；`vsel3=U1.D2 to +5` |
-| 接口 | P1 HDR_14P-2.54 | `pins_1_7=1:CC1101_G0/G15,2:CC1101_RF_SW0/G13,3:SCL/G1,4:SDA/G0,5:+5VOUT,6:GND,7:+5VIN`；`pins_8_14=8:POWER_EN/G3,9:NFC_IRQ/G4,10:NFC_CS/G6,11:SPI_SCLK/G40,12:SPI_MOSI/G14,13:SPI_MISO/G39,14:CC1101_CS/G5` |
-| 接口 | J1 GROVE 4P | `pin_1=SCL`；`pin_2=SDA`；`pin_3=+5VOUT`；`pin_4=GND` |
+| 接口 | P1 HDR_14P-P2.54 | `reference=P1`；`pin1=CC1101_G0/G15`；`pin2=CC1101_RF_SW0/G13`；`pin3=SCL/GI (G9)`；`pin4=SDA/GO (G8)`；`pin5=+5VOUT`；`pin6=GND`；`pin7=+5VIN (图示，产品页 NC)`；`pin8=POWER_EN/G3`；`pin9=NFC_IRQ/G4`；`pin10=NFC_CS/G6`；`pin11=SPI_SCLK/G40`；`pin12=SPI_MOSI/G14`；`pin13=SPI_MISO/G39`；`pin14=CC1101_CS/G5` |
+| 接口 | J1 GROVE 4P | `reference=J1`；`pin1=SCL/G9 (白线)`；`pin2=SDA/G8 (黄线)`；`pin3=+5VOUT`；`pin4=GND` |
 | 总线 | 共享 SPI 总线 | `sclk=P1.11-U2.30-U3.1`；`mosi=P1.12-U2.31-U3.20`；`miso=P1.13-U2.32-U3.2`；`nfc_cs=P1.10 NFC_CS-U2.29 BSS`；`cc1101_cs=P1.14 CC1101_CS-U3.7 CSN` |
 | GPIO 与控制信号 | NFC_IRQ | `irq=U2.27 NFC_IRQ-P1.9/G4`；`mcu_clk=U2.28 no-connect` |
 | 复位 | P1 RESET / POWER_EN | `connector_pin=P1.8 RESET`；`board_net=POWER_EN`；`destination=U1.EN`；`pullup=R1 100KΩ to +5/+5VOUT` |
@@ -286,7 +286,6 @@ U3 RF_N/RF_P 经 C42/C46 100pF、C43 0.6pF 等网络形成 ANT_N/ANT_P，并送�
 | 射频 | CC1101 差分到单端匹配 | `rf_negative=U3.13 RF_N`；`rf_positive=U3.12 RF_P`；`series_caps=C42 100pF,C46 100pF`；`cross_cap=C43 0.6pF`；`balun=B1 B0310J50100AHF`；`single_ended_matching=L4 3.3nH,L5 6.8nH,R5 0R,C45 1.2pF`；`dnp=C44 DNP` |
 | GPIO 与控制信号 | U4/U5 射频开关控制 | `u4_v1=CC1101_RF_SW1`；`u4_v2=CC1101_RF_SW0`；`u5_v1=CC1101_RF_SW0`；`u5_v2=CC1101_RF_SW1`；`rf_sw0_source=P1.2/G13`；`rf_sw1_source=U3.3 GDO2` |
 | 射频 | 射频频段选择真值表 | `315mhz=RF_SW0=0,RF_SW1=1`；`433mhz=RF_SW0=1,RF_SW1=0`；`868_915mhz=RF_SW0=1,RF_SW1=1`；`00=not listed` |
-| 射频 | 315MHz 控制组合 | `schematic=RF_SW0=0,RF_SW1=1`；`product_document=RF_SW0=0,RF_SW1=0`；`affected_band=315MHz` |
 | 射频 | 315MHz 匹配支路 | `path=U4.RF1-L6-L7-L8-U5.RF1`；`series=L6 10nH,L7 0R,L8 10nH`；`shunt=L17 3.6nH + C50 8pF to GND`；`dnp=C51` |
 | 射频 | 433MHz 匹配支路 | `path=U4.RF2-L10-L11-L12-L13-U5.RF2`；`series=L10 0R,L11 0R,L12 15nH,L13 0R`；`shunt=C53 10pF,C55 6.2pF`；`nc=C54` |
 | 射频 | 868/915MHz 匹配支路 | `path=U4.RF3-L15-L16-U5.RF3`；`series=L15 0R,L16 10nH`；`nc=C58`；`dnp=C59`；`truth_table_band=868MHz/915MHz` |
@@ -294,13 +293,12 @@ U3 RF_N/RF_P 经 C42/C46 100pF、C43 0.6pF 等网络形成 ANT_N/ANT_P，并送�
 | 保护电路 | SMA 端口保护预留 | `esd_position=D1 NC`；`shunt_caps=C60 NC,C61 NC`；`series=R7 0R` |
 | 存储 | 存储/FIFO | `flash=none shown`；`eeprom=none shown`；`sd=none shown`；`external_fifo=none shown` |
 | 内存与 Flash | 外部 RAM | `ram=none shown` |
-| 调试与烧录 | 调试接口 | `jtag=none shown`；`swd=none shown`；`available_headers=P1 HDR_14P-2.54,J1 GROVE 4P` |
+| 调试与烧录 | 调试接口 | `jtag=none shown`；`swd=none shown`；`available_headers=P1 HDR_14P-P2.54,J1 GROVE 4P` |
 | 音频 | 音频电路 | `codec=none shown`；`microphone=none shown`；`speaker=none shown` |
 
 ## 待确认事项
 
-- `rf.truth-table-doc-conflict`：当前原理图将 315MHz 组合标为 RF_SW0/RF_SW1=0/1，而产品正文表格写为 0/0；应以对应硬件版本实测或设计资料确认软件配置。（证据：图 85f5c961e5cc / 第 1 页 / D1：原理图真值表 0/1 行在 315MHz 列打勾，未列 0/0 行）
-- `review.rf-truth-table`：请确认 V0.3 硬件的 315MHz 射频开关组合，并同步修正产品正文或原理图真值表。；原因：原理图明确标为 RF_SW0/RF_SW1=0/1，而产品正文当前写为 0/0；软件按错误组合配置会选错或无法选中频段。
+- 无：当前结构化事实中没有标记为 `uncertain` 的内容。
 
 ## 原理图来源
 
@@ -314,6 +312,6 @@ U3 RF_N/RF_P 经 C42/C46 100pF、C43 0.6pF 等网络形成 ANT_N/ANT_P，并送�
 
 源文档：`zh_CN/cap/Cap_CC1101.md`
 
-源文档 SHA-256：`a877984b1cb12b19502e2d2e20a19ac42bc3cd6fe0006b2682936adb6ab3d0f4`
+源文档 SHA-256：`c429c78cfb189381a72c43199c20957e458c714396cb92b62fda6215d739927e`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*
