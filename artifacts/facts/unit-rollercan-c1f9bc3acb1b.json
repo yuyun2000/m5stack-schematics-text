@@ -6,8 +6,8 @@
     "product_name": "Unit RollerCAN",
     "sku": "U188",
     "source_path": "unit/Unit-RollerCAN.md",
-    "source_sha256": "177d9e68148e2d6adda77e190370094f4a2a290d9e5d24cff441da2a59b33876",
-    "input_sha256": "8bf7cd329eeb977062c5e770acd98d0a81806a18811ded61f7ffce337b764203"
+    "source_sha256": "2c2c36556594bb3cfa40ba70ea480cb871950baea37221dcd749adda66529cde",
+    "input_sha256": "ac49dbce08c079b352c027d4e5a9028fc30e9fb66b966b1d19c6ff9b2204f946"
   },
   "schematic_assets": [
     {
@@ -72,7 +72,7 @@
     {
       "reference": "U6",
       "part_number": "STM32G431CBU6",
-      "role": "主控 MCU，连接电机驱动、磁编码器、RS-485、I2C、OLED、RGB、按键和调试接口",
+      "role": "主控 MCU，连接电机驱动、磁编码器、CAN 收发器 U8（FDCAN_TX、FDCAN_RX、CAN_STB）、I2C、OLED、RGB、按键和调试接口",
       "evidence": [
         {
           "asset_sha256": "930210237083c8f1754136113800c39b332c601db47644194b4ae6b8c4d5817c",
