@@ -32,7 +32,7 @@ Cardputer v1.1 以 M1 STAMP-S3-DIP-1.27/Stamp-S3A 为控制核心，模组内 U1
 | U7 | 74HC138 | 使用 G8/G9/G11 选择 Y0-Y7 的键盘矩阵 3-to-8 译码器 | 图 1437934f56e6 / 第 1 页 / 主板第 2 页网格 B1-B2，U7 74HC138、A0-A2、Y0-Y7、R27-R34 |
 | S1-S56 | SW-PB | 4×14、共 56 键的键盘矩阵 | 图 1437934f56e6 / 第 1 页 / 主板第 2 页网格 B2-D4，S1-S56 全部矩阵按键 |
 | J3 | TF-015 | 带 SPI 信号与 ESD 防护的 microSD 卡座 | 图 357b7181a648 / 第 1 页 / 主板第 1 页网格 D1-D2，J3 TF-015、R19-R22、D9-D12 |
-| J2 (主板) | HY-2.0_IIC | G1/G0 与可选 +5VOUT/+5VIN 电源的 Grove/HY2.0-4P 接口 | 图 357b7181a648 / 第 1 页 / 主板第 1 页网格 C4，J2、SW2、R3/R10、D6-D8 |
+| J2 (主板) | HY-2.0_IIC | GI（GPIO1）/GO（GPIO2）与可选 +5VOUT/+5VIN 电源的 Grove/HY2.0-4P 接口 | 图 357b7181a648 / 第 1 页 / 主板第 1 页网格 C4，J2、SW2、R3/R10、D6-D8 |
 | IR1 | IR | 由 G44 经 R14 22Ω 驱动的红外发射二极管 | 图 357b7181a648 / 第 1 页 / 主板第 1 页网格 B3-C4，G44、IR1、R14 |
 | BTN1,BTN2 | SW-PB | EN 复位与 G0 Boot/用户按键，带 ESD 与上拉 | 图 357b7181a648 / 第 1 页 / 主板第 1 页网格 C1，BTN1/BTN2、D4/D5、R15/R18 |
 | J1,SW1 | Header 2 / SW-SPDT | 主板 BAT+/BAT- 电池接口和电源开关 | 图 357b7181a648 / 第 1 页 / 主板第 1 页网格 B1-B2，J1、SW1、Q2/Q3 |
@@ -127,10 +127,10 @@ U2 AW35122FDR 从 VDD_3V3 生成 BL_3V3，EN 由 DISP_BL/GPIO38 控制；BL_3V3 
 
 ### J2 Grove/HY2.0-4P
 
-J2 pin1=G1/IIC_SCL、pin2=G0/IIC_SDA、pin3=VCC、pin4=GND；R3/R10 各 10KΩ 将 G1/G0 上拉到 +3.3V，SW2 在 +5VOUT 与 +5VIN 之间选择 VCC，D6-D8 提供 ESD 保护。
+主板 J2（HY2.0-4P Grove）pin1 为 IIC_SCL，网络 GI（字母 I）接 M1 的 G1（GPIO1），pin2 为 IIC_SDA，网络 GO（字母 O）接 M1 的 G2（GPIO2）。pin3 为 VCC，pin4 为 GND。R3/R10 各 10KΩ 将 GI/GO 上拉到 +3.3V，SW2 在 +5VOUT 与 +5VIN 之间选择 VCC，D6-D8 提供 ESD 保护。
 
-- 参数与网络：`pin1=G1 / IIC_SCL, bidirectional`；`pin2=G0 / IIC_SDA, bidirectional`；`pin3=VCC selected by SW2`；`pin4=GND`；`pullups=R3/R10 10KΩ to +3.3V`；`power_select=SW2 pin1 +5VOUT,pin3 +5VIN,common VCC`；`esd=D6 G1,D7 G0,D8 VCC`
-- 证据：图 357b7181a648 / 第 1 页 / 主板第 1 页网格 C3-C4，J2/SW2/R3/R10/D6-D8
+- 参数与网络：`reference=J2`；`pin1=GI / IIC_SCL / GPIO1`；`pin2=GO / IIC_SDA / GPIO2`；`pin3=VCC selected by SW2`；`pin4=GND`；`pullups=R3/R10 10KΩ to +3.3V`；`power_select=SW2 pin1 +5VOUT,pin3 +5VIN,common VCC`；`esd=D6 GI,D7 GO,D8 VCC`
+- 证据：图 357b7181a648 / 第 1 页 / 主板第 1 页网格 C3-C4，J2/SW2/R3/R10/D6-D8，沿 GI、GO 至 M1 第 1、2 脚 G1、G2
 
 ### M1 Stamp-S3A 主板针脚映射
 
@@ -193,9 +193,9 @@ BTN1 按下将 EN 接 GND，R15 10KΩ 将 EN 上拉到 +3.3V，D4 PESDNC2FD3V3B 
 
 ### 按键、Grove、microSD 与 USB 保护
 
-主板 D4/D5 保护 EN/G0，D6-D8 保护 Grove G1/G0/VCC，D9-D12 保护 microSD 四根 SPI 信号；Stamp 页 D3/D5 保护 USB D+/D-，D14 保护 VIN_5V，F1 为 6V/1A PPTC。
+主板 D4/D5 保护 EN/G0，D6-D8 保护 Grove GI/GO/VCC，D9-D12 保护 microSD 四根 SPI 信号；Stamp 页 D3/D5 保护 USB D+/D-，D14 保护 VIN_5V，F1 为 6V/1A PPTC。
 
-- 参数与网络：`buttons=D4 EN,D5 G0`；`grove=D6 G1,D7 G0,D8 VCC`；`microsd=D9-D12 CS/MOSI/CLK/MISO`；`usb=Stamp D3/D5 USB_D_P/USB_D_N`；`power=Stamp D14 VIN_5V,F1 6V/1A PPTC`；`esd_part=PESDNC2FD3V3B/PESDNC2FD5VB`
+- 参数与网络：`buttons=D4 EN,D5 G0`；`grove=D6 GI,D7 GO,D8 VCC`；`microsd=D9-D12 CS/MOSI/CLK/MISO`；`usb=Stamp D3/D5 USB_D_P/USB_D_N`；`power=Stamp D14 VIN_5V,F1 6V/1A PPTC`；`esd_part=PESDNC2FD3V3B/PESDNC2FD5VB`
 - 证据：图 357b7181a648 / 第 1 页 / 主板第 1 页 C1、C4、D1-D2 的 D4-D12; 图 1156e645de35 / 第 1 页 / Stamp 页 D3-D4 的 D3/D5/D14/F1
 
 ## 存储
@@ -243,7 +243,7 @@ ANT1 经 L6 0Ω、L1 2.7nH 与 ESP_LNA 连接 U1 LNA_IN；C19 标注 4.3nH、C20
 | 电源 | VBAT_OUT 到 +5VOUT | `input=VBAT_OUT`；`converter=U2 SY7088`；`series=R2 0Ω`；`inductor=L1 3015 1.5uH`；`feedback=R4 150KΩ,R6 47KΩ`；`diode=D2 SS34`；`output=+5VOUT`；`caps=C4 22uF,C5 1uF,C3 22uF` |
 | 电源 | VBAT_OUT 到 +3.3V | `input=VBAT_OUT`；`converter=U4 SY8089`；`enable=VBAT_OUT`；`inductor=L2 3015 4.7uH`；`feedback=R11 68KΩ,R13 15KΩ`；`output=+3.3V`；`output_caps=C8 22uF,C9 100nF` |
 | 电源 | 底座电池输入与保险丝 | `connector=P1 2P@1.25`；`positive=P1 pin1 -> F1 -> VBAT`；`negative=P1 pin2 -> GND`；`fuse=F1 0805 6V 2A`；`test_points=JP1/JP3 VBAT,JP2/JP4 GND` |
-| 接口 | J2 Grove/HY2.0-4P | `pin1=G1 / IIC_SCL, bidirectional`；`pin2=G0 / IIC_SDA, bidirectional`；`pin3=VCC selected by SW2`；`pin4=GND`；`pullups=R3/R10 10KΩ to +3.3V`；`power_select=SW2 pin1 +5VOUT,pin3 +5VIN,common VCC`；`esd=D6 G1,D7 G0,D8 VCC` |
+| 接口 | J2 Grove/HY2.0-4P | `reference=J2`；`pin1=GI / IIC_SCL / GPIO1`；`pin2=GO / IIC_SDA / GPIO2`；`pin3=VCC selected by SW2`；`pin4=GND`；`pullups=R3/R10 10KΩ to +3.3V`；`power_select=SW2 pin1 +5VOUT,pin3 +5VIN,common VCC`；`esd=D6 GI,D7 GO,D8 VCC` |
 | 存储 | microSD SPI 映射 | `connector=J3 TF-015`；`cs=G12 via R19 33Ω`；`mosi=G14 via R20 33Ω`；`clk=G40 via R21 33Ω`；`miso=G39 via R22 33Ω`；`supply=+3.3V`；`ground=pins6,8`；`esd=D9-D12 PESDNC2FD3V3B` |
 | 音频 | SPM1423 PDM 麦克风 | `microphone=U5 SPM1423HM4H-B`；`interface=PDM`；`data=G46 via R16 33Ω`；`clock=G43 via R17 33Ω`；`select=GND`；`supply=+3.3V`；`decoupling=C13 100nF` |
 | 音频 | NS4168 I2S 喇叭路径 | `amplifier=U6 NS4168`；`lrclk=G43 via R23 33Ω`；`bclk=G41 via R24 33Ω`；`sdata=G42 via R25 33Ω`；`outputs=VON/VOP -> FB2/FB3 -> J4`；`filters=FB2/FB3 1000Ω/MB,C19/C20 1nF`；`supply=+3.3V via FB1 120Ω/MB` |
@@ -258,7 +258,7 @@ ANT1 经 L6 0Ω、L1 2.7nH 与 ESP_LNA 连接 U1 LNA_IN；C19 标注 4.3nH、C20
 | 总线 | Stamp-S3A 原生 USB | `controller=U1 ESP32-S3FN8`；`dp=GPIO20 USB_DU_P -> L5 -> USB_D_P -> J2 DP1`；`dn=GPIO19 USB_DU_N -> L5 -> USB_D_N -> J2 DN1`；`esd=D3/D5 PESDNC2FD3V3B`；`cc=R1/R2 5.1KΩ`；`fuse=F1 6V/1A PPTC`；`power=J2 VCC -> VIN_5V` |
 | 时钟 | ESP32-S3FN8 40MHz 主时钟 | `crystal=X1 40MHz`；`mcu=U1 ESP32-S3FN8`；`pins=XTAL_P/XTAL_N`；`nets=XTAL_40M_P/XTAL_40M_N`；`inductor=L3 10nH`；`load_caps=C9 12pF,C14 12pF` |
 | 射频 | Stamp-S3A 板载天线匹配 | `antenna=ANT1`；`mcu_pin=U1 LNA_IN`；`net=ESP_LNA`；`series=L6 0Ω,L1 2.7nH`；`shunt=C19 4.3nH,C20 NC,C2 2.2pF,C1 1.8pF` |
-| 保护电路 | 按键、Grove、microSD 与 USB 保护 | `buttons=D4 EN,D5 G0`；`grove=D6 G1,D7 G0,D8 VCC`；`microsd=D9-D12 CS/MOSI/CLK/MISO`；`usb=Stamp D3/D5 USB_D_P/USB_D_N`；`power=Stamp D14 VIN_5V,F1 6V/1A PPTC`；`esd_part=PESDNC2FD3V3B/PESDNC2FD5VB` |
+| 保护电路 | 按键、Grove、microSD 与 USB 保护 | `buttons=D4 EN,D5 G0`；`grove=D6 GI,D7 GO,D8 VCC`；`microsd=D9-D12 CS/MOSI/CLK/MISO`；`usb=Stamp D3/D5 USB_D_P/USB_D_N`；`power=Stamp D14 VIN_5V,F1 6V/1A PPTC`；`esd_part=PESDNC2FD3V3B/PESDNC2FD5VB` |
 | 电源 | 120mAh 与 1400mAh 电池规格 | `documented_internal_capacity=120mAh`；`documented_base_capacity=1400mAh`；`main_connector=J1 BAT+/BAT-`；`base_connector=P1 -> F1 -> VBAT`；`charger=TP4057 with R5 3.3KΩ`；`cell_part_number=null`；`chemistry=null`；`protection=null`；`temperature_monitor=null` |
 | 核心器件 | ST7789V2 显示面板规格 | `documented_driver=ST7789V2`；`documented_size=1.14 inch`；`documented_resolution=240x135`；`schematic_connector=J3 HDGC/0.5K-HX-8PWB`；`schematic_driver=null`；`schematic_resolution=null` |
 | 音频 | 麦克风与喇叭性能 | `microphone=SPM1423HM4H-B`；`amplifier=NS4168`；`documented_speaker=8Ω@1W`；`documented_features=recording,wake-up`；`mic_sensitivity=null`；`mic_snr=null`；`speaker_impedance_shown=null`；`measured_power=null`；`thd=null` |
@@ -294,6 +294,6 @@ ANT1 经 L6 0Ω、L1 2.7nH 与 ESP_LNA 连接 U1 LNA_IN；C19 标注 4.3nH、C20
 
 源文档：`zh_CN/core/Cardputer V1.1.md`
 
-源文档 SHA-256：`0e9a2294bbd42e629513030c4307a660760fd031b901162f03e95001f8608dc1`
+源文档 SHA-256：`76319744b87b328d55a7b351ec80e2e153eeaa23e4a32278c1208f89efdeaaf4`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*

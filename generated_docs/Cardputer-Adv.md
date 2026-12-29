@@ -89,16 +89,16 @@ U4 SY8089由VBAT_OUT供电，LX经L2 4.7uH输出+3.3V，反馈为R11 68KΩ/R13 1
 
 ### HY2.0-4P Grove接口
 
-J2 pin1=IIC_SCL、pin2=IIC_SDA、pin3=VCC、pin4=GND；SW2选择+5VOUT或+5VIN作为VCC，R3/R10各10KΩ上拉信号。
+主板 J2（HY2.0-4P Grove）pin1 为 IIC_SCL，网络 GI（字母 I）接 M1 的 G1（GPIO1），pin2 为 IIC_SDA，网络 GO（字母 O）接 M1 的 G2（GPIO2）。pin3 为 VCC，pin4 为 GND。SW2选择+5VOUT或+5VIN作为VCC，R3/R10各10KΩ上拉信号。
 
-- 参数与网络：`pin1=IIC_SCL`；`pin2=IIC_SDA`；`pin3=selected +5V`；`pin4=GND`；`power_select=SW2 +5VOUT/+5VIN`；`pullups=R3/R10 10KΩ`
-- 证据：图 b721dfa2ce19 / 第 1 页 / 主板第1页 C4 J2/SW2/R3/R10
+- 参数与网络：`reference=J2`；`pin1=GI / IIC_SCL / GPIO1`；`pin2=GO / IIC_SDA / GPIO2`；`pin3=VCC selected by SW2`；`pin4=GND`；`power_select=SW2 +5VOUT/+5VIN`；`pullups=R3/R10 10KΩ`
+- 证据：图 b721dfa2ce19 / 第 1 页 / 主板第1页 C4 J2/SW2/R3/R10，沿 GI、GO 至 M1 第 1、2 脚 G1、G2
 
-### 14针EXT精确映射
+### 主板 EXT 2.54-14P 原理图 P3 符号编号
 
-P3 pin1 G3 RESET、2 +5VIN、3 G4 INT、4 GND、5 G6 BUSY、6 +5VOUT、7 G40 SCK、8 G8 SDA、9 G14 MOSI、10 G9 SCL、11 G39 MISO、12 G13 GPS-RX、13 G5 CS、14 G15 GPS-TX。
+按主板原理图 P3 符号编号，pin1 为 G3 RESET，pin2 为 G4 INT，pin3 为 G6 BUSY，pin4 为 G40 SCK，pin5 为 G14 MOSI，pin6 为 G39 MISO，pin7 为 G5 CS，pin8 为 G15 GPS-TX，pin9 为 G13 GPS-RX，pin10 为 G9 SCL，pin11 为 G8 SDA，pin12 为 +5VOUT，pin13 为 GND，pin14 为 +5VIN。图中左列自上而下为 1 至 7，右列为 14 至 8。产品页 EXT 双排表按行编号，核对时请按信号名对应。
 
-- 参数与网络：`pins1_7=1 G3 RESET; 2 +5VIN; 3 G4 INT; 4 GND; 5 G6 BUSY; 6 +5VOUT; 7 G40 SCK`；`pins8_14=8 G8 SDA; 9 G14 MOSI; 10 G9 SCL; 11 G39 MISO; 12 G13 GPS-RX; 13 G5 CS; 14 G15 GPS-TX`
+- 参数与网络：`reference=P3`；`pin1=G3 RESET`；`pin2=G4 INT`；`pin3=G6 BUSY`；`pin4=G40 SCK`；`pin5=G14 MOSI`；`pin6=G39 MISO`；`pin7=G5 CS`；`pin8=G15 GPS-TX`；`pin9=G13 GPS-RX`；`pin10=G9 SCL`；`pin11=G8 SDA`；`pin12=+5VOUT`；`pin13=GND`；`pin14=+5VIN`
 - 证据：图 6f970d99f036 / 第 1 页 / 主板第4页 P3 HDR-SMD_14P-P2.54
 
 ### Stamp-S3A原生USB
@@ -260,8 +260,8 @@ VBAT_IN经R8/R12各100KΩ分压至G10，C10 100nF从G10接GND。
 | 音频 | 3.5mm耳机输出与功放关闭 | `codec_output=OUTP -> C30 22uF -> DAC_P`；`jack=J7 PJ-342`；`detect=HP_DET`；`amplifier_control=AMP_EN` |
 | 音频 | 音频额定参数 | `documented_mic_snr=65dB`；`documented_speaker=8Ω 1W`；`schematic_ratings_shown=false` |
 | 存储 | microSD SPI映射 | `cs=G12`；`mosi=G14`；`clk=G40`；`miso=G39`；`series=R19-R22 33Ω`；`esd=D9-D12`；`supply=+3.3V` |
-| 接口 | HY2.0-4P Grove接口 | `pin1=IIC_SCL`；`pin2=IIC_SDA`；`pin3=selected +5V`；`pin4=GND`；`power_select=SW2 +5VOUT/+5VIN`；`pullups=R3/R10 10KΩ` |
-| 接口 | 14针EXT精确映射 | `pins1_7=1 G3 RESET; 2 +5VIN; 3 G4 INT; 4 GND; 5 G6 BUSY; 6 +5VOUT; 7 G40 SCK`；`pins8_14=8 G8 SDA; 9 G14 MOSI; 10 G9 SCL; 11 G39 MISO; 12 G13 GPS-RX; 13 G5 CS; 14 G15 GPS-TX` |
+| 接口 | HY2.0-4P Grove接口 | `reference=J2`；`pin1=GI / IIC_SCL / GPIO1`；`pin2=GO / IIC_SDA / GPIO2`；`pin3=VCC selected by SW2`；`pin4=GND`；`power_select=SW2 +5VOUT/+5VIN`；`pullups=R3/R10 10KΩ` |
+| 接口 | 主板 EXT 2.54-14P 原理图 P3 符号编号 | `reference=P3`；`pin1=G3 RESET`；`pin2=G4 INT`；`pin3=G6 BUSY`；`pin4=G40 SCK`；`pin5=G14 MOSI`；`pin6=G39 MISO`；`pin7=G5 CS`；`pin8=G15 GPS-TX`；`pin9=G13 GPS-RX`；`pin10=G9 SCL`；`pin11=G8 SDA`；`pin12=+5VOUT`；`pin13=GND`；`pin14=+5VIN` |
 | GPIO 与控制信号 | 红外发射GPIO | `gpio=G44`；`emitter=IR1`；`resistor=R14 22Ω`；`direction=output` |
 | GPIO 与控制信号 | EN与G0按键 | `reset=BTN1 EN; R15 10KΩ`；`boot=BTN2 G0; R18 10KΩ`；`protection=D4/D5 PESDNC2FD3V3B` |
 | 内存与 Flash | Stamp-S3A集成Flash | `soc=ESP32-S3FN8`；`flash_supply=FLASH_VCC`；`external_flash_shown=false`；`external_psram_shown=false` |
@@ -293,6 +293,6 @@ VBAT_IN经R8/R12各100KΩ分压至G10，C10 100nF从G10接GND。
 
 源文档：`zh_CN/core/Cardputer-Adv.md`
 
-源文档 SHA-256：`1e32412e43b7e951fa7ca68e8b6e2922ea11aa22216fe06db559cdd463fb9e65`
+源文档 SHA-256：`5fc5945193f4993dd0bd5ee8b41650c53f66cbb06b5f5e37491e8c92087fdf41`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*

@@ -32,7 +32,7 @@ Cardputer 由 Stamp-S3M/ESP32-S3FN8 主控页、两页 Cardputer 主板和独立
 | U7 | 74HC138 | 56 键矩阵的 3 线到 8 线扫描译码器 | 图 1437934f56e6 / 第 1 页 / 主板第 2 页网格 B1：U7 74HC138、R27-R34、Y0-Y7 |
 | S1-S56 | SW-PB | 8 行乘 7 列的 56 键键盘矩阵 | 图 1437934f56e6 / 第 1 页 / 主板第 2 页网格 B2-D4：S1-S56 完整矩阵 |
 | J3 | TF-015 | SPI microSD 卡座 | 图 357b7181a648 / 第 1 页 / 主板第 1 页网格 D1-D2：J3 TF-015、R19-R22、D9-D13 |
-| J2 (Grove) | HY-2.0_IIC | G1/G0、可切换 5V 和 GND 的四针扩展接口 | 图 357b7181a648 / 第 1 页 / 主板第 1 页网格 C4：J2 HY-2.0_IIC、SW2、D6-D8 |
+| J2 (Grove) | HY-2.0_IIC | GI（GPIO1）/GO（GPIO2）、可切换 5V 和 GND 的四针扩展接口 | 图 357b7181a648 / 第 1 页 / 主板第 1 页网格 C4：J2 HY-2.0_IIC、SW2、D6-D8 |
 | IR1,R14 | IR LED / 22R/1% | G44 驱动的红外发射支路 | 图 357b7181a648 / 第 1 页 / 主板第 1 页网格 C3：G44-IR1-R14-GND |
 | P1,F1 (base) | 2P@1.25 / Fuse 0805 6V 2A | Base 电池输入、保险丝和 VBAT 输出 | 图 cc14296e8216 / 第 1 页 / Base 页网格 B2-B3：P1、F1、VBAT、JP1-JP4 |
 | U1 (Stamp-S3) | ESP32-S3FN8 | Stamp-S3 主控 SoC | 图 aaa7dbf40110 / 第 1 页 / Stamp-S3 页网格 A2-C2：U1 ESP32-S3FN8 |
@@ -108,10 +108,10 @@ Stamp-S3 J3 引出 DISP_RST=GPIO33、DISP_RS=GPIO34、DISP_MOSI=GPIO35、DISP_SC
 
 ### J2 HY2.0-4P Grove
 
-主板原理图 J2 pin1=IIC_SCL/G1、pin2=IIC_SDA/G0、pin3=VCC、pin4=GND；SW2 可在 +5VOUT 与 +5VIN 之间选择 VCC。
+主板 J2（HY2.0-4P Grove）pin1 为 IIC_SCL，网络 GI（字母 I）接 M1 的 G1（GPIO1），pin2 为 IIC_SDA，网络 GO（字母 O）接 M1 的 G2（GPIO2）。pin3 为 VCC，pin4 为 GND。SW2 可在 +5VOUT 与 +5VIN 之间选择 VCC。
 
-- 参数与网络：`pin1=G1 / IIC_SCL`；`pin2=G0 / IIC_SDA`；`pin3=VCC selected by SW2`；`pin4=GND`；`power_options=+5VOUT or +5VIN`；`protection=D6/D7/D8 PESDNC2FD3V3B`
-- 证据：图 357b7181a648 / 第 1 页 / 主板第 1 页网格 C4：J2/SW2/C14/D6-D8
+- 参数与网络：`reference=J2`；`pin1=GI / IIC_SCL / GPIO1`；`pin2=GO / IIC_SDA / GPIO2`；`pin3=VCC selected by SW2`；`pin4=GND`；`power_options=+5VOUT or +5VIN`；`protection=D6/D7/D8 PESDNC2FD3V3B`
+- 证据：图 357b7181a648 / 第 1 页 / 主板第 1 页网格 C4：J2/SW2/C14/D6-D8，沿 GI、GO 至 M1 第 1、2 脚 G1、G2
 
 ## 总线
 
@@ -236,8 +236,7 @@ VBAT_IN 经 R8 100KΩ 与 R12 100KΩ 分压，中心点形成 G10，并由 C10 1
 | GPIO 与控制信号 | 56 键矩阵扫描 | `decoder=U7 74HC138`；`address=A0=G8; A1=G9; A2=G11`；`scan=Y0-Y7 via R34-R27 22Ω`；`sense=G7,G6,G5,G4,G3,G15,G13`；`keys=56`；`matrix=8x7` |
 | 接口 | LCD SPI 与背光 | `reset=GPIO33`；`dc=GPIO34`；`mosi=GPIO35`；`sck=GPIO36`；`cs=GPIO37`；`backlight_enable=GPIO38 / DISP_BL`；`connector=J3 HDGC/0.5K-HX-8PWB/NC` |
 | 核心器件 | LCD 型号与分辨率 | `documented_driver=ST7789V2`；`documented_size=1.14 inch`；`documented_resolution=240x135`；`schematic_panel_model_shown=false` |
-| 接口 | J2 HY2.0-4P Grove | `pin1=G1 / IIC_SCL`；`pin2=G0 / IIC_SDA`；`pin3=VCC selected by SW2`；`pin4=GND`；`power_options=+5VOUT or +5VIN`；`protection=D6/D7/D8 PESDNC2FD3V3B` |
-| 接口 | Grove GPIO 文档映射冲突 | `schematic=pin1 G1; pin2 G0`；`document=G2/G1` |
+| 接口 | J2 HY2.0-4P Grove | `reference=J2`；`pin1=GI / IIC_SCL / GPIO1`；`pin2=GO / IIC_SDA / GPIO2`；`pin3=VCC selected by SW2`；`pin4=GND`；`power_options=+5VOUT or +5VIN`；`protection=D6/D7/D8 PESDNC2FD3V3B` |
 | GPIO 与控制信号 | IR、RGB 与按键 | `ir=G44 -> IR1 -> R14 22Ω -> GND`；`rgb=GPIO21 -> SK_DIN -> U3 WS2812`；`stamp_button=S1 GPIO0 low`；`main_reset=BTN1 EN low`；`main_boot=BTN2 G0 low` |
 | 总线 | Stamp-S3 原生 USB | `dp=J2 DP1/DP2 -> USB_D_P -> GPIO20`；`dm=J2 DN1/DN2 -> USB_D_N -> GPIO19`；`cc=R1/R2 5.1KΩ to GND`；`controller=ESP32-S3FN8 native USB` |
 | 时钟 | Stamp-S3 40MHz 时钟 | `crystal=X1 40MHz`；`series=L3 10nH`；`loads=C9 10pF; C14 12pF`；`pins=U1 XTAL_P pin54; XTAL_N pin53` |
@@ -251,11 +250,9 @@ VBAT_IN 经 R8 100KΩ 与 R12 100KΩ 分压，中心点形成 G10，并由 C10 1
 
 - `power.documented-battery-capacity`：产品正文写机身 120mAh、Base 1400mAh；四页原理图只显示 J1/P1 电池接口、电源路径和保险丝，没有容量字段。（证据：图 357b7181a648 / 第 1 页 / 主板第 1 页 J1 BAT+/BAT-，无容量字段; 图 cc14296e8216 / 第 1 页 / Base 页 P1/VBAT， 无容量字段）
 - `component.lcd-panel-spec`：产品正文写 ST7789V2、1.14 inch、240x135；Stamp-S3 原理图只显示 J3/J1 显示连接器、SPI 网络和背光开关，未打印面板驱动器或分辨率。（证据：图 aaa7dbf40110 / 第 1 页 / Stamp-S3 页 LCD 区 J3/J1/U2，未见 ST7789V2 或 240x135）
-- `interface.grove-document-conflict`：产品正文写 Grove 信号为 G2/G1，而主板原理图 J2 明确标为 G1/G0；当前硬件版本的软件映射需复核。（证据：图 357b7181a648 / 第 1 页 / 主板第 1 页 J2 IIC_SCL/IIC_SDA 与 G1/G0 标注）
 - `memory.flash-capacity`：正文写 8MB Flash，原理图器件名为 ESP32-S3FN8，但未单独打印容量字段或存储 BOM。（证据：图 aaa7dbf40110 / 第 1 页 / Stamp-S3 页 U1/FLASH_VCC，未见独立容量字段）
 - `review.battery-capacity`：K132 当前机身与 Base 电池容量是否固定为 120mAh 和 1400mAh？；原因：容量只出现在正文，原理图仅显示电池接口和保护路径。
 - `review.lcd-spec`：K132 当前 LCD 是否固定为 ST7789V2、1.14 inch、240x135？；原因：Stamp-S3 原理图只画显示接口和背光电路，没有面板型号或分辨率。
-- `review.grove-map`：K132 当前 Grove 软件映射应采用原理图 G1/G0 还是正文 G2/G1？；原因：产品正文与主板原理图的两根 Grove GPIO 标注冲突。
 - `review.flash-capacity`：K132 当前 ESP32-S3FN8 的量产 Flash 容量是否固定为 8MB？；原因：原理图未单独打印容量字段或存储 BOM。
 
 ## 原理图来源
@@ -271,6 +268,6 @@ VBAT_IN 经 R8 100KΩ 与 R12 100KΩ 分压，中心点形成 G10，并由 C10 1
 
 源文档：`zh_CN/core/Cardputer.md`
 
-源文档 SHA-256：`4e781f1bbc5b6ea5a18a7cb7bc2103b8db1c6a9350321b4ac12a3f3f36d595e8`
+源文档 SHA-256：`710ca8db7fe960e8a2971314365b824355a99bf0ddfdd425827cf0fa6e15eae4`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*
