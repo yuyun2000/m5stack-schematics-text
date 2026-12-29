@@ -119,7 +119,7 @@ JP4 pin1=VCC_3V3、pin2=TP_RST、pin3=SYS_SCL、pin4=SYS_SDA、pin5 经 R23 0Ω 
 
 ### USB Type-A 信号与方向
 
-JP2 pins7/8 的 USB1_D_P/USB1_D_N 分别连接 USB1 pin3 D+ 与 pin2 D-，USB1 pin1 由 USB_5V 供电、pin4 接 GND；差分对标注 Z=90R，DR1/DR2 ESD351 分别从 D-/D+ 接 GND。
+USB1 的 pin1 接 USB_5V，pin2 D- 经 USB1_D_N 接 JP2 pin8，pin3 D+ 经 USB1_D_P 接 JP2 pin7，pin4 接 GND。差分对标注 Z=90R，DR1/DR2 ESD351 分别从 D-/D+ 接 GND。
 
 - 参数与网络：`reference=USB1`；`upstream=JP2 pin7 USB1_D_P, pin8 USB1_D_N`；`connector=USB1 USB-AF-DIP-154-HW-S`；`pin1=USB_5V VCC`；`pin2=USB1_D_N D-`；`pin3=USB1_D_P D+`；`pin4=GND`；`direction=bidirectional USB data; power output at USB1 VCC`；`impedance_note=Z=90R`；`protection=DR1/DR2 ESD351`
 - 证据：图 907de836daf1 / 第 1 页 / 第 1 页网格 A6-A7 与 B1-B3，JP2 USB1_D_P/N 到 USB1、U4、DR1/DR2
