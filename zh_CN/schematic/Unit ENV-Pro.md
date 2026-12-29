@@ -11,7 +11,7 @@
 
 ## 概述
 
-Unit ENV-Pro 是一块无板载主控的 BME688 环境传感器单元，U1 通过 J1 HY-2.0_IIC 的 SCL/SDA 直接连接外部主机。U2 VRH3301NLX 将 +5V 转换为 +3.3V，为 BME688 的 VDD/VDDIO 与 I2C 上拉供电。BME688 的 CSB 接 +3.3V 选择 I2C，SDO 接 GND；按原理图打印的地址表，该配置对应 7 位地址 0x76。
+Unit ENV-Pro 是一块无板载主控的 BME688 环境传感器单元，U1 通过 J1 HY-2.0_IIC 的 SCL/SDA 直接连接外部主机。U2 VRH3301NLX 将 +5V 转换为 +3.3V，为 BME688 的 VDD/VDDIO 与 I2C 上拉供电。BME688 的 CSB 接 +3.3V 选择 I2C，SDO（5 脚）与 VDDIO（6 脚）同接 +3.3V，7 位 I2C 地址为 0x77。
 
 ## 检索关键词
 
@@ -21,7 +21,7 @@ Unit ENV-Pro 是一块无板载主控的 BME688 环境传感器单元，U1 通�
 
 | 位号 | 型号 | 作用 | 证据 |
 | --- | --- | --- | --- |
-| U1 | BME688 | 环境传感器，使用 I2C 的 SDI/SCK，引脚 SDO 接 GND 配置地址。 | 图 d90e69248f0c / 第 1 页 / 网格 B3-C3，U1 BME688，GND/CSB/SDI/SCK/VDD/GND/VDDIO/SDO 1-8 脚 |
+| U1 | BME688 | 环境传感器，使用 I2C 的 SDI/SCK，SDO 接 +3.3V，地址为 0x77。 | 图 d90e69248f0c / 第 1 页 / 网格 B3-C3，U1 BME688，GND/CSB/SDI/SCK/VDD/GND/VDDIO/SDO 1-8 脚 |
 | U2 | VRH3301NLX | +5V 输入到 +3.3V 输出的稳压器，EN 接 +5V。 | 图 d90e69248f0c / 第 1 页 / 网格 B2，U2 VRH3301NLX，VIN/4、VOUT/1、VSS/2/5、EN/3 |
 | J1 | HY-2.0_IIC | 四针 Grove I2C 与供电接口，引出 SCL、SDA、VCC 和 GND。 | 图 d90e69248f0c / 第 1 页 / 网格 B1-B2，J1 HY-2.0_IIC 1-4 脚 |
 | F1 | 6V@1A | J1 VCC 与 +5V 板内电源之间的串联保险器件。 | 图 d90e69248f0c / 第 1 页 / 网格 B1-B2，J1.3 VCC-F1 6V@1A-+5V |
@@ -69,7 +69,7 @@ C3 与 C6 均为 100nF，分别从 BME688 的 +3.3V 电源区域接 GND。
 
 J1.1-J1.4 分别为 IIC_SCL/SCL、IIC_SDA/SDA、VCC/5V 输入、GND。
 
-- 参数与网络：`reference=J1`；`part_number=HY-2.0_IIC`；`pin_1=IIC_SCL/SCL`；`pin_2=IIC_SDA/SDA`；`pin_3=VCC/5V input`；`pin_4=GND`
+- 参数与网络：`reference=J1`；`part_number=HY-2.0_IIC`；`pin1=IIC_SCL/SCL`；`pin2=IIC_SDA/SDA`；`pin3=VCC/5V input`；`pin4=GND`
 - 证据：图 d90e69248f0c / 第 1 页 / 网格 B1，J1 1-4 脚与 SCL/SDA/F1/GND
 
 ## 总线
@@ -92,10 +92,10 @@ J1.1 SCL 直接连接 U1 SCK（4 脚），J1.2 SDA 直接连接 U1 SDI（3 脚�
 
 ### BME688 7 位 I2C 地址
 
-原理图文字明确给出 SDO=0 时地址 0x76、SDO=1 时地址 0x77；当前 U1 SDO（5 脚）接 GND，因此本图配置地址为 0x76。
+Unit ENV-Pro（U169）的 U1 BME688 使用 7 位 I2C 地址 0x77。SDO（5 脚）从右侧向上接到 VDDIO（6 脚）的 +3.3V 网络，图中实心连接点表示两者相连。地址表中 SDO=1 对应 0x77，0x76 仅对应 SDO=0。
 
-- 参数与网络：`device=U1 BME688`；`address_pin=SDO pin5`；`address_pin_level=GND/0`；`configured_address=0x76`；`alternate_address=0x77 when SDO=1`；`address_width=7-bit`
-- 证据：图 d90e69248f0c / 第 1 页 / U1 SDO/5 到 GND 连接及其下方 7-bit device address 注释
+- 参数与网络：`device=U1 BME688`；`address_pin=SDO pin5`；`address_pin_level=+3.3V/1`；`configured_address=0x77`；`alternate_address=0x76 when SDO=0`；`address_width=7-bit`
+- 证据：图 d90e69248f0c / 第 1 页 / U1 SDO/5 与 VDDIO/6 连接点、+3.3V 及下方地址表 SDO=1,ADDR 0x77
 
 ## 时钟
 
@@ -135,9 +135,9 @@ J1.3 VCC 经 F1（6V@1A）串联到板内 +5V，D3 PESDNC2FD5VB 从 F1 前的接
 
 ### U1 BME688
 
-U1.1 与 U1.7 为 GND，U1.2 CSB 接 +3.3V，U1.3 SDI 接 SDA，U1.4 SCK 接 SCL，U1.5 SDO 接 GND，U1.6 VDDIO 与 U1.8 VDD 接 +3.3V。
+U1.1 与 U1.7 为 GND，U1.2 CSB 接 +3.3V，U1.3 SDI 接 SDA，U1.4 SCK 接 SCL，U1.5 SDO 接 U1.6 VDDIO 所在的 +3.3V，U1.6 VDDIO 与 U1.8 VDD 接 +3.3V。
 
-- 参数与网络：`pin_1=GND`；`pin_2=CSB/+3.3V`；`pin_3=SDI/SDA`；`pin_4=SCK/SCL`；`pin_5=SDO/GND`；`pin_6=VDDIO/+3.3V`；`pin_7=GND`；`pin_8=VDD/+3.3V`
+- 参数与网络：`reference=U1`；`pin1=GND`；`pin2=CSB/+3.3V`；`pin3=SDI/SDA`；`pin4=SCK/SCL`；`pin5=SDO/+3.3V`；`pin6=VDDIO/+3.3V`；`pin7=GND`；`pin8=VDD/+3.3V`
 - 证据：图 d90e69248f0c / 第 1 页 / 网格 B3-C3，U1 BME688 1-8 脚全部网络
 
 ## 参数与信号索引
@@ -145,14 +145,13 @@ U1.1 与 U1.7 为 GND，U1.2 CSB 接 +3.3V，U1.3 SDI 接 SDA，U1.4 SCK 接 SCL
 | 分类 | 对象 | 参数 |
 | --- | --- | --- |
 | 系统结构 | 整板架构 | `sensor=U1 BME688`；`regulator=U2 VRH3301NLX`；`host_interface=J1 HY-2.0_IIC`；`controller=原理图未显示`；`storage=原理图未显示`；`clock=原理图未显示` |
-| 传感器 | U1 BME688 | `pin_1=GND`；`pin_2=CSB/+3.3V`；`pin_3=SDI/SDA`；`pin_4=SCK/SCL`；`pin_5=SDO/GND`；`pin_6=VDDIO/+3.3V`；`pin_7=GND`；`pin_8=VDD/+3.3V` |
+| 传感器 | U1 BME688 | `reference=U1`；`pin1=GND`；`pin2=CSB/+3.3V`；`pin3=SDI/SDA`；`pin4=SCK/SCL`；`pin5=SDO/+3.3V`；`pin6=VDDIO/+3.3V`；`pin7=GND`；`pin8=VDD/+3.3V` |
 | 总线 | BME688 I2C 模式 | `device=U1 BME688`；`csb=+3.3V`；`sda=SDI pin3`；`scl=SCK pin4`；`interface=I2C` |
-| 总线地址 | BME688 7 位 I2C 地址 | `device=U1 BME688`；`address_pin=SDO pin5`；`address_pin_level=GND/0`；`configured_address=0x76`；`alternate_address=0x77 when SDO=1`；`address_width=7-bit` |
-| 总线地址 | 0x76 与正文 0x77 冲突 | `schematic_address=0x76`；`documented_address=0x77`；`sdo_connection=GND`；`resolution=需 PCB/实机确认` |
+| 总线地址 | BME688 7 位 I2C 地址 | `device=U1 BME688`；`address_pin=SDO pin5`；`address_pin_level=+3.3V/1`；`configured_address=0x77`；`alternate_address=0x76 when SDO=0`；`address_width=7-bit` |
 | 电源 | U2 5V 到 3.3V 稳压 | `regulator=U2 VRH3301NLX`；`input=VIN pin4/+5V`；`enable=EN pin3/+5V`；`output=VOUT pin1/+3.3V`；`grounds=VSS pins2,5` |
 | 电源 | U2 输入输出滤波 | `input_caps=C1 10uF,C2 1uF`；`output_caps=C4 1uF,C5 10uF`；`input_rail=+5V`；`output_rail=+3.3V` |
 | 电源 | BME688 去耦 | `capacitors=C3 100nF,C6 100nF`；`rail=+3.3V`；`return=GND`；`sensor=U1 BME688` |
-| 接口 | J1 HY-2.0_IIC | `reference=J1`；`part_number=HY-2.0_IIC`；`pin_1=IIC_SCL/SCL`；`pin_2=IIC_SDA/SDA`；`pin_3=VCC/5V input`；`pin_4=GND` |
+| 接口 | J1 HY-2.0_IIC | `reference=J1`；`part_number=HY-2.0_IIC`；`pin1=IIC_SCL/SCL`；`pin2=IIC_SDA/SDA`；`pin3=VCC/5V input`；`pin4=GND` |
 | 总线 | I2C 信号与上拉 | `scl_path=J1.1 -> U1 SCK pin4`；`sda_path=J1.2 -> U1 SDI pin3`；`scl_pullup=R1 4.7KΩ to +3.3V`；`sda_pullup=R2 4.7KΩ to +3.3V`；`level_shifter=原理图未显示` |
 | 保护电路 | SCL/SDA 接口保护 | `scl_protection=D1 PESDNC2FD3V3B to GND`；`sda_protection=D2 PESDNC2FD3V3B to GND`；`connector=J1` |
 | 保护电路 | 5V 输入保护 | `connector_pin=J1.3`；`fuse=F1 6V@1A`；`board_rail=+5V`；`tvs=D3 PESDNC2FD5VB` |
@@ -162,9 +161,7 @@ U1.1 与 U1.7 为 GND，U1.2 CSB 接 +3.3V，U1.3 SDI 接 SDA，U1.4 SCK 接 SCL
 
 ## 待确认事项
 
-- `address.documentation-conflict`：当前原理图的 SDO=0 配置对应 0x76，但产品正文写 0x77；需要通过 PCB/实机确认是原理图连接、装配版本还是正文地址存在偏差。（证据：图 d90e69248f0c / 第 1 页 / U1 SDO/5=GND 与地址表 SDO=0,ADDR 0x76）
 - `sensor.performance-undetermined`：原理图只显示 BME688 型号和电气连接，没有 VOC、CO₂ 当量、IAQ 算法、温湿度/气压范围、精度、扫描周期或功耗数值，不能由图纸确认正文性能参数。（证据：图 d90e69248f0c / 第 1 页 / U1 BME688 符号仅含型号、接口和电源引脚，无性能文字）
-- `review.address-conflict`：量产 PCB 上 BME688 SDO 实际接 GND 还是 +3.3V，实机 I2C 地址是 0x76 还是 0x77？；原因：原理图明确显示 SDO=0/0x76，但产品正文标记 0x77，二者冲突。
 - `review.sensor-performance`：该产品确认输出哪些原始/派生环境参数，量程、精度、扫描周期和功耗分别是多少？；原因：这些属于 BME688 规格或上层算法行为，原理图没有给出。
 
 ## 原理图来源
@@ -177,6 +174,6 @@ U1.1 与 U1.7 为 GND，U1.2 CSB 接 +3.3V，U1.3 SDI 接 SDA，U1.4 SCK 接 SCL
 
 源文档：`zh_CN/unit/ENV Pro Unit.md`
 
-源文档 SHA-256：`edccc1af256514ad1f454ec0231c89dff2b00f4c7ae5eef46e01df0d4784858e`
+源文档 SHA-256：`6642a6d0c473fce71892caf30c80547d7307999aca7cd75faa9695d5877adcf6`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*
