@@ -8,13 +8,13 @@
       "draft_action": "unchanged",
       "dry_run": false,
       "errors": [],
-      "needs_review": 5,
+      "needs_review": 4,
       "product_id": "unit-joystick2-df80d35d1bae",
       "product_name": "Unit Joystick2",
       "publish_action": "unchanged",
-      "sha256": "e7016f642bb43127fe99941be6d46141f35ae578e2f4dcc6d45e43a67c7ff18a",
+      "sha256": "151dd9e0fa766d45837b8cb0d1daf8b2a097b4ccb99fcea59e35d02e2d5f4e37",
       "status": "valid",
-      "uncertain_facts": 5
+      "uncertain_facts": 4
     }
   ],
   "schema_version": 1

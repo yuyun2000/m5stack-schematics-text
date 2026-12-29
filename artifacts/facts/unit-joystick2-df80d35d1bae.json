@@ -6,8 +6,8 @@
     "product_name": "Unit Joystick2",
     "sku": "U024-V2",
     "source_path": "unit/Unit-JoyStick2.md",
-    "source_sha256": "06243d6b21cb2cc95a14f8af448150ae51a0468be48ea578b0b96615934fa426",
-    "input_sha256": "0dbbee880d181e987efa2712c7aa788aca0fd63229e4cca66fca58384385434f"
+    "source_sha256": "497a3088f5be0905bce765d69b42baa49c5c0e44763912ce49bc108aa26ebc13",
+    "input_sha256": "4c582dcd8b29b8986eb7c8573915b58b45fa881b837111a8b2fa4976863f7611"
   },
   "schematic_assets": [
     {
@@ -38,6 +38,7 @@
     "PA0",
     "PA1",
     "PA2",
+    "PA3",
     "PA4",
     "RGB",
     "SWCLK",
@@ -125,9 +126,9 @@
       "id": "component.controller-pin-map",
       "category": "component",
       "subject": "U1 外部引脚映射",
-      "statement": "U1 pin 1 PB7/PB8 接 PB8_SCL，pin 2 PB9/PC14-OSC32_IN 接 PB9_SDA，pin 4 VDD/VDDA 接 3V3，pin 5 VSS/VSSA 接 GND，pin 6 NRST，pins 7/8/9 PA0/PA1/PA2 分别接 LEFT-SW-B/Y/X，pin 11 PA4 接 RGB，pin 18 PA13 接 SWDIO，pin 19 PA15/PA14-BOOT0 接 SWCLK。",
+      "statement": "U1 pin 1 PB7/PB8 接 PB8_SCL，pin 2 PB9/PC14-OSC32_IN 接 PB9_SDA，pin 4 VDD/VDDA 接 3V3，pin 5 VSS/VSSA 接 GND，pin 6 NRST，pin 7 PA0 图中未接线，pin 8 PA1 接 LEFT-SW-B，pin 9 PA2 接 LEFT-SW-Y，pin 10 PA3 接 LEFT-SW-X，pin 11 PA4 接 RGB，pin 18 PA13 接 SWDIO，pin 19 PA14-BOOT0 接 SWCLK。",
       "confidence": "confirmed",
-      "attributes": {"i2c": "pin 1 PB8_SCL,pin 2 PB9_SDA", "power": "pin 4 VDD/VDDA 3V3,pin 5 VSS/VSSA GND", "reset": "pin 6 NRST", "joystick": "pin 7 PA0 LEFT-SW-B,pin 8 PA1 LEFT-SW-Y,pin 9 PA2 LEFT-SW-X", "rgb": "pin 11 PA4 RGB", "debug": "pin 18 PA13 SWDIO,pin 19 PA14-BOOT0 SWCLK"},
+      "attributes": {"i2c": "pin 1 PB8_SCL,pin 2 PB9_SDA", "power": "pin 4 VDD/VDDA 3V3,pin 5 VSS/VSSA GND", "reset": "pin 6 NRST", "pin7": "PA0 (unconnected in drawing)", "pin8": "PA1 LEFT-SW-B", "pin9": "PA2 LEFT-SW-Y", "pin10": "PA3 LEFT-SW-X", "pin11": "PA4 RGB", "joystick": "pin 8 PA1 LEFT-SW-B,pin 9 PA2 LEFT-SW-Y,pin 10 PA3 LEFT-SW-X", "rgb": "pin 11 PA4 RGB", "debug": "pin 18 PA13 SWDIO,pin 19 PA14-BOOT0 SWCLK"},
       "evidence": [{"asset_sha256": "eab10eb6fff047986983b4cb89cc73da1df5e1eb5a1df0bdced32c7deb2db26c", "page": 1, "locator": "第 1 页上中 U1 pins 1-20 与周围网络名"}]
     },
     {
@@ -179,19 +180,19 @@
       "id": "analog.joystick-axes",
       "category": "analog",
       "subject": "J1 X/Y 轴信号",
-      "statement": "J1 X pin 2 输出 LEFT-SW-X 并连接 U1 PA2 pin 9，J1 Y pin 3 输出 LEFT-SW-Y 并连接 U1 PA1 pin 8；LEFT-SW-X、LEFT-SW-Y 分别由 C7、C8 100nF 对地滤波。",
+      "statement": "J1 X pin 2 输出 LEFT-SW-X 并连接 U1 PA3 pin 10，J1 Y pin 3 输出 LEFT-SW-Y 并连接 U1 PA2 pin 9；LEFT-SW-X、LEFT-SW-Y 分别由 C7、C8 100nF 对地滤波。",
       "confidence": "confirmed",
-      "attributes": {"x_path": "J1 pin 2 X/LEFT-SW-X -> U1 pin 9 PA2", "y_path": "J1 pin 3 Y/LEFT-SW-Y -> U1 pin 8 PA1", "x_filter": "C7 100nF to GND", "y_filter": "C8 100nF to GND", "adc_resolution": null},
-      "evidence": [{"asset_sha256": "eab10eb6fff047986983b4cb89cc73da1df5e1eb5a1df0bdced32c7deb2db26c", "page": 1, "locator": "第 1 页左下 J1 X/Y、C7/C8 与上中 U1 PA2/PA1"}]
+      "attributes": {"x_path": "J1 pin 2 X/LEFT-SW-X -> U1 pin 10 PA3", "y_path": "J1 pin 3 Y/LEFT-SW-Y -> U1 pin 9 PA2", "x_filter": "C7 100nF to GND", "y_filter": "C8 100nF to GND", "adc_resolution": null},
+      "evidence": [{"asset_sha256": "eab10eb6fff047986983b4cb89cc73da1df5e1eb5a1df0bdced32c7deb2db26c", "page": 1, "locator": "第 1 页左下 J1 X/Y、C7/C8 与上中 U1 PA3/PA2"}]
     },
     {
       "id": "gpio.joystick-button",
       "category": "gpio",
       "subject": "J1 按键信号",
-      "statement": "J1 SW pin 4 输出 LEFT-SW-B 并连接 U1 PA0 pin 7；R5 10KΩ 将该信号上拉到 3V3，C6 与 C9 均为 100nF 并接地滤波。",
+      "statement": "J1 SW pin 4 输出 LEFT-SW-B 并连接 U1 PA1 pin 8；R5 10KΩ 将该信号上拉到 3V3，C6 与 C9 均为 100nF 并接地滤波。",
       "confidence": "confirmed",
-      "attributes": {"path": "J1 pin 4 SW/LEFT-SW-B -> U1 pin 7 PA0", "pullup": "R5 10K to 3V3", "filter_capacitors": "C6 100nF,C9 100nF to GND", "direction": "input"},
-      "evidence": [{"asset_sha256": "eab10eb6fff047986983b4cb89cc73da1df5e1eb5a1df0bdced32c7deb2db26c", "page": 1, "locator": "第 1 页左下 J1 SW/LEFT-SW-B、R5/C6/C9 与上中 U1 PA0"}]
+      "attributes": {"path": "J1 pin 4 SW/LEFT-SW-B -> U1 pin 8 PA1", "pullup": "R5 10K to 3V3", "filter_capacitors": "C6 100nF,C9 100nF to GND", "direction": "input"},
+      "evidence": [{"asset_sha256": "eab10eb6fff047986983b4cb89cc73da1df5e1eb5a1df0bdced32c7deb2db26c", "page": 1, "locator": "第 1 页左下 J1 SW/LEFT-SW-B、R5/C6/C9 与上中 U1 PA1"}]
     },
     {
       "id": "power.joystick",
@@ -253,7 +254,7 @@
       "subject": "其他功能分区",
       "statement": "本页未绘制独立协处理器、外部存储器、存储卡、音频、射频、额外传感器、电池或充电器；模拟采样由 U1 内部 ADC 对 LEFT-SW-X/Y 实现。",
       "confidence": "confirmed",
-      "attributes": {"coprocessor": false, "external_memory": false, "storage": false, "audio": false, "rf": false, "additional_sensor": false, "battery": false, "charger": false, "analog_frontend": "J1 X/Y directly to U1 PA2/PA1 with capacitors"},
+      "attributes": {"coprocessor": false, "external_memory": false, "storage": false, "audio": false, "rf": false, "additional_sensor": false, "battery": false, "charger": false, "analog_frontend": "J1 X/Y directly to U1 PA3/PA2 with capacitors"},
       "evidence": [{"asset_sha256": "eab10eb6fff047986983b4cb89cc73da1df5e1eb5a1df0bdced32c7deb2db26c", "page": 1, "locator": "第 1 页全部器件与功能分区"}]
     },
     {
@@ -278,10 +279,10 @@
       "id": "analog.documented-output-range",
       "category": "analog",
       "subject": "X/Y 轴 16 位输出值",
-      "statement": "产品正文称 X/Y 轴通过 I2C 输出 0-65535 的 16 位 ADC 数值；原理图只确认模拟信号进入 PA2/PA1，没有 ADC 分辨率、缩放算法或输出寄存器定义。",
+      "statement": "产品正文称 X/Y 轴通过 I2C 输出 0-65535 的 16 位 ADC 数值；原理图只确认模拟信号进入 PA3/PA2，没有 ADC 分辨率、缩放算法或输出寄存器定义。",
       "confidence": "uncertain",
       "attributes": {"documented_output_bits": 16, "documented_min": 0, "documented_max": 65535, "schematic_adc_resolution": null, "firmware_scaling": null},
-      "evidence": [{"asset_sha256": "eab10eb6fff047986983b4cb89cc73da1df5e1eb5a1df0bdced32c7deb2db26c", "page": 1, "locator": "第 1 页 J1 LEFT-SW-X/Y 至 U1 PA2/PA1 模拟路径，无位宽或寄存器文字"}]
+      "evidence": [{"asset_sha256": "eab10eb6fff047986983b4cb89cc73da1df5e1eb5a1df0bdced32c7deb2db26c", "page": 1, "locator": "第 1 页 J1 LEFT-SW-X/Y 至 U1 PA3/PA2 模拟路径，无位宽或寄存器文字"}]
     },
     {
       "id": "sensor.documented-hall-joystick",
@@ -291,15 +292,6 @@
       "confidence": "uncertain",
       "attributes": {"schematic_part_number": "JH16", "documented_technology": "Hall effect electromagnetic joystick", "internal_sensor_model": null},
       "evidence": [{"asset_sha256": "eab10eb6fff047986983b4cb89cc73da1df5e1eb5a1df0bdced32c7deb2db26c", "page": 1, "locator": "第 1 页左下 J1 JH16 外部引脚符号，未展开内部结构"}]
-    },
-    {
-      "id": "gpio.documented-map-conflict",
-      "category": "gpio",
-      "subject": "正文与原理图 GPIO 映射差异",
-      "statement": "当前原理图明确为 PA0=LEFT-SW-B、PA1=LEFT-SW-Y、PA2=LEFT-SW-X、PA4=RGB；产品正文表格写 PA1=LEFT-SW-X、PA2=LEFT-SW-Y、PA3=LEFT-SW-B、PA4=RGB，两者对 X/Y/按键映射不一致。",
-      "confidence": "uncertain",
-      "attributes": {"schematic_mapping": "PA0:B,PA1:Y,PA2:X,PA4:RGB", "documented_mapping": "PA1:X,PA2:Y,PA3:B,PA4:RGB", "confirmed_for_board": null},
-      "evidence": [{"asset_sha256": "eab10eb6fff047986983b4cb89cc73da1df5e1eb5a1df0bdced32c7deb2db26c", "page": 1, "locator": "第 1 页 U1 pins 7-11 明确标注 PA0 LEFT-SW-B、PA1 LEFT-SW-Y、PA2 LEFT-SW-X、PA4 RGB"}]
     }
   ],
   "needs_review": [
@@ -322,7 +314,7 @@
       "fact_id": "analog.documented-output-range",
       "question": "0-65535 是否为固件缩放后的 16 位寄存器值，原始 ADC 位宽与校准方式是什么？",
       "reason": "原理图只能确认模拟输入脚，不能确认固件输出格式。",
-      "evidence": [{"asset_sha256": "eab10eb6fff047986983b4cb89cc73da1df5e1eb5a1df0bdced32c7deb2db26c", "page": 1, "locator": "第 1 页 LEFT-SW-X/Y 至 U1 PA2/PA1"}]
+      "evidence": [{"asset_sha256": "eab10eb6fff047986983b4cb89cc73da1df5e1eb5a1df0bdced32c7deb2db26c", "page": 1, "locator": "第 1 页 LEFT-SW-X/Y 至 U1 PA3/PA2"}]
     },
     {
       "id": "review.hall-joystick",
@@ -330,13 +322,6 @@
       "question": "J1 JH16 的当前量产版本是否为霍尔电磁摇杆，内部传感器型号是什么？",
       "reason": "原理图没有展开 JH16 内部传感结构。",
       "evidence": [{"asset_sha256": "eab10eb6fff047986983b4cb89cc73da1df5e1eb5a1df0bdced32c7deb2db26c", "page": 1, "locator": "第 1 页 J1 JH16"}]
-    },
-    {
-      "id": "review.gpio-map-conflict",
-      "fact_id": "gpio.documented-map-conflict",
-      "question": "量产 PCB 与固件应采用原理图 PA0/PA1/PA2 映射，还是正文 PA1/PA2/PA3 映射？",
-      "reason": "当前原理图和产品正文对 X/Y/按键 GPIO 的直接标注冲突。",
-      "evidence": [{"asset_sha256": "eab10eb6fff047986983b4cb89cc73da1df5e1eb5a1df0bdced32c7deb2db26c", "page": 1, "locator": "第 1 页 U1 PA0/PA1/PA2 与 LEFT-SW-B/Y/X 网络"}]
     }
   ]
 }
