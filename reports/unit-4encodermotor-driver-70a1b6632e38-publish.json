@@ -1,0 +1,21 @@
+{
+  "dry_run": false,
+  "failed": 0,
+  "published": 1,
+  "results": [
+    {
+      "backup": null,
+      "draft_action": "unchanged",
+      "dry_run": false,
+      "errors": [],
+      "needs_review": 2,
+      "product_id": "unit-4encodermotor-driver-70a1b6632e38",
+      "product_name": "Unit 4EncoderMotor Driver",
+      "publish_action": "unchanged",
+      "sha256": "1f1387a6e90d68ab3618f6b66ac552b6528d367103ee172ceeb4f4b2c639d7f2",
+      "status": "valid",
+      "uncertain_facts": 1
+    }
+  ],
+  "schema_version": 1
+}
