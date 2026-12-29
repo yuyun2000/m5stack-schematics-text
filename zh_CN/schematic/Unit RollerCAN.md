@@ -21,7 +21,7 @@ Unit RollerCAN 以 U6 STM32G431CBU6 为主控，通过 PWM/使能/电流反馈�
 
 | 位号 | 型号 | 作用 | 证据 |
 | --- | --- | --- | --- |
-| U6 | STM32G431CBU6 | 主控 MCU，连接电机驱动、磁编码器、RS-485、I2C、OLED、RGB、按键和调试接口 | 图 930210237083 / 第 1 页 / 主板第 1 页网格 A2-B3，U6 STM32G431CBU6 pins1-48 与 ADC/DRV/ENC/FDCAN/I2C/OLED/SWD 网络 |
+| U6 | STM32G431CBU6 | 主控 MCU，连接电机驱动、磁编码器、CAN 收发器 U8（FDCAN_TX、FDCAN_RX、CAN_STB）、I2C、OLED、RGB、按键和调试接口 | 图 930210237083 / 第 1 页 / 主板第 1 页网格 A2-B3，U6 STM32G431CBU6 pins1-48 与 ADC/DRV/ENC/FDCAN/I2C/OLED/SWD 网络 |
 | U9 | DRV8311HRRWR | 三相无刷电机驱动器，输出 OUTA/OUTB/OUTC 并提供三路电流检测与故障状态 | 图 930210237083 / 第 1 页 / 第 1 页网格 B3-B4，U9 DRV8311HRRWR，INHA/B/C、INLA/B/C、OUTA/B/C、nFAULT/nSLEEP、CSA/B/C、VM |
 | U7 | TLI5012BE1000 | 磁角度传感器，通过 ENC_CS/SCK/MISO/MOSI 接主控 | 图 930210237083 / 第 1 页 / 第 1 页网格 C3，U7 TLI5012BE1000，IFC/SCK/CSQ/DATA/IFA/VDD/DGND/IFB |
 | U1 | LGS(字符待确认)5124 | PVIN 至 SYS_5V 的降压转换器 | 图 930210237083 / 第 1 页 / 第 1 页网格 A1，U1 六脚降压器，EN/IN/GND/SW/FB 与 L1/D1/R24-R26 |
@@ -231,6 +231,6 @@ PVIN 经上端电阻与下端分压电阻形成 ADC_VIN，节点由电容对地�
 
 源文档：`zh_CN/unit/Unit-RollerCAN.md`
 
-源文档 SHA-256：`177d9e68148e2d6adda77e190370094f4a2a290d9e5d24cff441da2a59b33876`
+源文档 SHA-256：`2c2c36556594bb3cfa40ba70ea480cb871950baea37221dcd749adda66529cde`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*
