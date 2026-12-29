@@ -11,11 +11,11 @@
 
 ## 概述
 
-AtomS3R-M12 主板以 U1 ESP32-S3-PICO-1-N8R8 为核心，JW5712 将 VIN_5V 转为 VDD_3V3，USB-C 的 D+/D- 直连原生 USB，并集成 BMI270、BMM150、PIFA 天线、GPIO47 红外驱动、Grove 和底部 GPIO。BMI270 通过 SYS_SCL/SYS_SDA 接主控，BMM150 连接 BMI270 的 A_SCL/A_SDA 辅助总线。扩展板通过 J4/BTB1 承载并行摄像头接口，GPIO18 控制 CJ2301 3.3V 开关，并由 LP3992-12B5F、WL2863E28-5/TR 和 IMP809S/CN809S 提供 1.2V、2.8V 与 CAM_RST。原理图未直接标摄像头芯片型号/性能、IMU 地址、内存容量、UVC 固件或射频性能，且正文的 OV3660 与管脚表的 OV3360(M12) 存在命名冲突。
+AtomS3R-M12 主板以 U1 ESP32-S3-PICO-1-N8R8 为核心，JW5712 将 VIN_5V 转为 VDD_3V3，USB-C 的 D+/D- 直连原生 USB，并集成 BMI270、BMM150、PIFA 天线、GPIO47 红外驱动、Grove 和底部 GPIO。BMI270 通过 SYS_SCL/SYS_SDA 接主控，BMM150 连接 BMI270 的 A_SCL/A_SDA 辅助总线。扩展板通过 J4/BTB1 承载并行摄像头接口，GPIO18 控制 CJ2301 3.3V 开关，并由 LP3992-12B5F、WL2863E28-5/TR 和 IMP809S/CN809S 提供 1.2V、2.8V 与 CAM_RST。原理图未直接标摄像头芯片型号/性能、IMU 地址、内存容量、UVC 固件或射频性能。现行三语产品页和管脚映射均标注 OV3660。
 
 ## 检索关键词
 
-`AtomS3R-M12`、`C126-M12`、`ESP32-S3-PICO-1-N8R8`、`JW5712`、`BMI270`、`BMM150`、`OV3660`、`OV3360(M12)`、`LP3992-12B5F`、`WL2863E28-5/TR`、`IMP809S/CN809S`、`ESP-H0920-PIFA`、`USB-C`、`USB_D_P`、`USB_D_N`、`SYS_SCL`、`SYS_SDA`、`A_SCL`、`A_SDA`、`IR_LED_DRV`、`GPIO47`、`GPIO18`、`CAM_RST`、`SIO_D`、`SIO_C`、`VSYNC`、`HREF`、`XCLK`、`PCLK`、`Y2-Y9`、`VDD_3V3`、`DVDD 1.2V`、`AVDD 2.8V`、`FPC1`、`BTB1`、`J4`、`GPIO1`、`GPIO2`、`8MB Flash`、`8MB PSRAM`
+`AtomS3R-M12`、`C126-M12`、`ESP32-S3-PICO-1-N8R8`、`JW5712`、`BMI270`、`BMM150`、`OV3660`、`LP3992-12B5F`、`WL2863E28-5/TR`、`IMP809S/CN809S`、`ESP-H0920-PIFA`、`USB-C`、`USB_D_P`、`USB_D_N`、`SYS_SCL`、`SYS_SDA`、`A_SCL`、`A_SDA`、`IR_LED_DRV`、`GPIO47`、`GPIO18`、`CAM_RST`、`SIO_D`、`SIO_C`、`VSYNC`、`HREF`、`XCLK`、`PCLK`、`Y2-Y9`、`VDD_3V3`、`DVDD 1.2V`、`AVDD 2.8V`、`FPC1`、`BTB1`、`J4`、`GPIO1`、`GPIO2`、`8MB Flash`、`8MB PSRAM`
 
 ## 主要器件
 
@@ -49,6 +49,15 @@ U1 ESP32-S3-PICO-1-N8R8 连接原生 USB、PIFA 天线、BMI270/BMM150、IR_LED_
 
 - 参数与网络：`mcu=ESP32-S3-PICO-1-N8R8`；`imu=BMI270+BMM150`；`camera=J4/BTB1 -> FPC1`；`camera_rails=VDD_3V3,DVDD 1.2V,AVDD 2.8V`；`usb=J2 native USB`；`rf=ANT1 PIFA`
 - 证据：图 f49bdafb26fd / 第 1 页 / 第 1 张第 1 页完整主板; 图 ad976aa0df7f / 第 1 页 / 第 2 张第 1 页完整摄像头扩展板
+
+## 核心器件
+
+### FPC1 与已发布摄像头规格的对应关系
+
+FPC1 在扩展板上承载摄像头信号和电源。AtomS3R-M12 现行三语产品页的规格和管脚映射均标注 OV3660；3MP、30 fps 是产品页标称参数。FPC1 的接口图不能单独证明模组型号或成像性能。
+
+- 参数与网络：`connector=FPC1`；`product_page_sensor=OV3660`；`specification_source=https://docs.m5stack.com/en/core/AtomS3R-M12`
+- 证据：图 ad976aa0df7f / 第 1 页 / 第 2 张第 1 页 FPC1 的信号与电源引脚，模组型号另据现行产品页
 
 ## 电源
 
@@ -189,7 +198,8 @@ U1 LNA_IN 通过 ESP_LNA 网络连接 ANT1 ESP-H0920-PIFA；串联 R1 2.4nH，C1
 | 电源 | GPIO18 摄像头 3.3V 电源开关 | `input=VDD_3V3_IN`；`switch=Q1 CJ2301`；`control=GPIO18`；`pullup=R4 10KΩ`；`output=VDD_3V3` |
 | 电源 | 摄像头 1.2V 与 2.8V 电源 | `digital=LP3992-12B5F -> DVDD 1.2V 300mA`；`analog=WL2863E28-5/TR -> AVDD 2.8V 250mA`；`input=VDD_3V3`；`caps=C1-C4 1uF` |
 | 复位 | 摄像头 CAM_RST | `supervisor=U3 IMP809S/CN809S`；`supply=VDD_3V3`；`output=CAM_RST`；`pullup=R2 10KΩ`；`capacitor=C8 1uF`；`camera_pin=FPC1 pin6 RESET` |
-| 核心器件 | 摄像头型号与成像性能 | `documented_model=OV3660`；`pin_table_model=OV3360(M12)`；`documented_resolution=3MP`；`documented_fps=30fps`；`documented_formats=RAW RGB,RGB565/555/444,CCIR656,YCbCr422,compression`；`documented_aperture=F2.4`；`documented_focal_length=1.8±5% mm`；`documented_fov=120°`；`schematic_model=null` |
+| 核心器件 | FPC1 与已发布摄像头规格的对应关系 | `connector=FPC1`；`product_page_sensor=OV3660`；`specification_source=https://docs.m5stack.com/en/core/AtomS3R-M12` |
+| 核心器件 | 摄像头型号与成像性能 | `documented_model=OV3660`；`pin_table_model=OV3660(M12)`；`documented_resolution=3MP`；`documented_fps=30fps`；`documented_formats=RAW RGB,RGB565/555/444,CCIR656,YCbCr422,compression`；`documented_aperture=F2.4`；`documented_focal_length=1.8±5% mm`；`documented_fov=120°`；`schematic_model=null`；`reference=https://docs.m5stack.com/en/core/AtomS3R-M12` |
 | 总线地址 | BMI270/BMM150 地址 | `documented_bmi270=0x68`；`bmm150=null`；`topology=ESP32 SYS I2C -> BMI270 -> auxiliary I2C -> BMM150`；`schematic_addresses=null` |
 | 内存与 Flash | 8MB Flash 与 8MB PSRAM | `part_number=ESP32-S3-PICO-1-N8R8`；`documented_flash=8MB`；`documented_psram=8MB`；`external_memory=null` |
 | 射频 | 增强 3D 天线性能 | `antenna=ANT1 ESP-H0920-PIFA`；`matching=R1/C1/C2`；`gain=null`；`efficiency=null`；`range=null`；`certification=null` |
@@ -197,12 +207,12 @@ U1 LNA_IN 通过 ESP_LNA 网络连接 ANT1 ESP-H0920-PIFA；串联 R1 2.4nH，C1
 
 ## 待确认事项
 
-- `component.camera-model-performance`：正文描述和规格表称摄像头为 OV3660、3MP、30fps 并列出格式/F2.4/焦距/FOV，但管脚映射标题写作 OV3360(M12)；扩展板原理图只显示 FPC1 电气接口，没有摄像头芯片位号、型号或光学参数。（证据：图 ad976aa0df7f / 第 1 页 / 第 2 张第 1 页 FPC1 仅显示信号和电源，无 OV3660/OV3360 型号文字）
+- `component.camera-model-performance`：扩展板原理图只列 FPC1 接口，实际模组批次的型号、驱动设置及光学性能仍须对照 BOM、丝印与模组测试数据。（证据：图 ad976aa0df7f / 第 1 页 / 第 2 张第 1 页 FPC1 仅显示信号和电源，未列摄像头芯片型号）
 - `address.imu-addresses`：正文给出 BMI270 地址 0x68，并称 BMM150 挂载于 BMI270 Sensor Hub；原理图确认总线拓扑，但没有标出任何 7 位地址或 BMI270 地址选择状态。（证据：图 f49bdafb26fd / 第 1 页 / 第 1 张第 1 页 U6 BMI270/U9 BMM150 总线，无地址文字）
 - `memory.documented-n8r8`：主板原理图明确标 U1 为 ESP32-S3-PICO-1-N8R8，正文解释为 8MB Flash 和 8MB PSRAM；图中未单列存储容量字段或外部存储器，容量含义需由该 SiP datasheet 或实机确认。（证据：图 f49bdafb26fd / 第 1 页 / 第 1 张第 1 页 U1 型号，图中无独立容量字段）
 - `rf.documented-performance`：原理图确认 ANT1 PIFA 及匹配元件，但正文所称增强性能、稳定性、Wi-Fi 范围和认证结果没有在图中量化。（证据：图 f49bdafb26fd / 第 1 页 / 第 1 张第 1 页 ANT1 匹配网络，无性能表）
 - `other.documented-uvc-firmware`：正文描述出厂 UVC 和 Wi-Fi 图传功能；原理图只确认原生 USB、摄像头并口和 Wi-Fi 天线硬件，不能证明固件版本、USB 描述符、帧率或浏览器服务行为。（证据：图 f49bdafb26fd / 第 1 页 / 第 1 张第 1 页 USB/天线/主控硬件; 图 ad976aa0df7f / 第 1 页 / 第 2 张第 1 页摄像头接口硬件）
-- `review.camera-bom-performance`：请用摄像头模组 BOM/丝印/datasheet 确认实际型号是 OV3660 还是 OV3360(M12)，并确认 3MP、帧率、格式和光学参数。；原因：正文与管脚映射命名冲突，且原理图只有 FPC 电气接口。
+- `review.camera-bom-performance`：不同批次的模组 BOM、丝印和成像参数是否与产品页所列 OV3660 及其规格一致？；原因：扩展板图纸只有 FPC1 接口，未给出模组的 BOM 或光学测试结果。
 - `review.imu-addresses`：请确认 BMI270 的 7 位地址是否为 0x68，以及 BMM150 在 Sensor Hub 辅助总线上的地址和初始化方式。；原因：原理图未标地址。
 - `review.memory-capacity`：请用 ESP32-S3-PICO-1-N8R8 datasheet 或实机确认 8MB Flash 和 8MB PSRAM。；原因：容量解释不作为板级原理图直接字段。
 - `review.rf-performance`：ANT1 的增益、效率、匹配验证、辐射范围和认证结果是什么？；原因：原理图只确认器件和匹配网络。
