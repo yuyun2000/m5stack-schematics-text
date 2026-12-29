@@ -351,6 +351,35 @@
       "evidence": [{"asset_sha256": "af8f7c3ac59a5ca51d4da0dc869794ac8d1e7486d28a2671d428edfd829e5906", "page": 1, "locator": "source_003.png 网格 C1-D4，PATH Switch 与 Design Note"}]
     },
     {
+      "id": "gpio.indicator-groups",
+      "category": "gpio",
+      "subject": "LED1、LED2、LED3 与 LED4",
+      "statement": "图中有两组红绿指示灯。LED1 红灯、LED2 绿灯属于 U1 IP2315 充电指示电路。LED3 红灯经 R73（3.3 kΩ）接 CM0 的 Status_LED 网络，LED4 绿灯接 SW2 的 USB_SW 网络。U1 的 LED3 引脚是芯片引脚名，图中位号为 LED3 的红灯由 CM0 状态信号控制。",
+      "confidence": "confirmed",
+      "attributes": {
+        "charger": "U1 IP2315 / LED1 RED / LED2 GREEN",
+        "system": "LED3 RED / R73 3.3K / Status_LED",
+        "usb": "LED4 GREEN / USB_SW / SW2"
+      },
+      "evidence": [
+        {
+          "asset_sha256": "af8f7c3ac59a5ca51d4da0dc869794ac8d1e7486d28a2671d428edfd829e5906",
+          "page": 1,
+          "locator": "source_003.png CHARG，U1 与 LED1、LED2"
+        },
+        {
+          "asset_sha256": "6e46c6377f569cd16ed829eeb8ff6bc1d71dfecc383652fc200abe4f2664a51e",
+          "page": 1,
+          "locator": "source_005.png CM0 Status_LED，LED3 与 R73"
+        },
+        {
+          "asset_sha256": "74f334394d1379bd0311bff943d3522e0ec9d8c6bd5014afd7b0d6a7dbf1598b",
+          "page": 1,
+          "locator": "source_006.png USB HOST & Device，SW2 与 LED4"
+        }
+      ]
+    },
+    {
       "id": "power.ip2315-charger",
       "category": "power",
       "subject": "U1 IP2315",

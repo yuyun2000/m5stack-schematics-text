@@ -235,6 +235,13 @@ CM0 映射 G20/G21/G18/G19 I2S、G2/G3 I2C1、G7~G11 SPI0、G14/G15 UART、G5_LC
 - 参数与网络：`i2c1=G2 SDA,G3 SCL`；`uart=G14 TXD,G15 RXD`；`spi0=G10 MOSI,G9 MISO,G11 CLK,G8 CS0,G7 CS1`；`audio=G20 DIN,G21 DOUT,G19 LRCK,G18 BLCK`；`other=G4,G5,G6,G12,G13,G17,G22,G23,G24,G25,G26,G27`
 - 证据：图 c266604db4a2 / 第 1 页 / source_001.png 网格 A5-C8，CM0 信号摘要; 图 6e46c6377f56 / 第 1 页 / source_005.png 网格 A4-C8，U11C/U11D
 
+### LED1、LED2、LED3 与 LED4
+
+图中有两组红绿指示灯。LED1 红灯、LED2 绿灯属于 U1 IP2315 充电指示电路。LED3 红灯经 R73（3.3 kΩ）接 CM0 的 Status_LED 网络，LED4 绿灯接 SW2 的 USB_SW 网络。U1 的 LED3 引脚是芯片引脚名，图中位号为 LED3 的红灯由 CM0 状态信号控制。
+
+- 参数与网络：`charger=U1 IP2315 / LED1 RED / LED2 GREEN`；`system=LED3 RED / R73 3.3K / Status_LED`；`usb=LED4 GREEN / USB_SW / SW2`
+- 证据：图 af8f7c3ac59a / 第 1 页 / source_003.png CHARG，U1 与 LED1、LED2; 图 6e46c6377f56 / 第 1 页 / source_005.png CM0 Status_LED，LED3 与 R73; 图 74f334394d13 / 第 1 页 / source_006.png USB HOST & Device，SW2 与 LED4
+
 ### M5IOE1 信号映射
 
 U14 输出 PYG8/9/11_KEY_LED、PYG10_BL_PWM、PYG4_GROVE_EN、PYG1_HAT_SW、PYG3_KB&HUB_RST、PYG6_MIC_SW、PYG12_LCD_RST、PYG13_HAT_EN、PYG14_PWR_EN；ADC1/2/3 对应 PYG2_HW_DET、PYG4_GROVE_EN、PYG5_PWR_DET。
@@ -394,6 +401,7 @@ R15 10mR/1% 串联在 VBAT 与 VBAT_IN 之间，U4 BQ27220YZFR 的 SRN/SRP 跨�
 | GPIO 与控制信号 | CM0 GPIO 映射 | `i2c1=G2 SDA,G3 SCL`；`uart=G14 TXD,G15 RXD`；`spi0=G10 MOSI,G9 MISO,G11 CLK,G8 CS0,G7 CS1`；`audio=G20 DIN,G21 DOUT,G19 LRCK,G18 BLCK`；`other=G4,G5,G6,G12,G13,G17,G22,G23,G24,G25,G26,G27` |
 | 电源 | USB-C 与 EXT 输入 | `usb=J1 USBC_R_IN->U2->USBC_R_5V->D2->VSYS_IN`；`external=EXT_5VIN->U3->VEXT_5V->D3->VSYS_IN` |
 | 电源 | 充电输入选择 | `selector=U5 TPS2116DRLR`；`vin1=USBC_R_5V`；`vin2=VEXT_5V`；`output=VCHG_5V`；`priority=USB IN > EXT. IN` |
+| GPIO 与控制信号 | LED1、LED2、LED3 与 LED4 | `charger=U1 IP2315 / LED1 RED / LED2 GREEN`；`system=LED3 RED / R73 3.3K / Status_LED`；`usb=LED4 GREEN / USB_SW / SW2` |
 | 电源 | U1 IP2315 | `input=VCHG_5V`；`output=VBAT`；`inductor=L1 FTC252012S2R2MBCA`；`diode=D1 DSK34`；`indicators=LED1 RED,LED2 GREEN`；`temperature=R9 100K-NTC,NTC_CLR` |
 | 模拟电路 | BQ27220 电池监测 | `shunt=R15 10mR/1%`；`positive=VBAT`；`negative=VBAT_IN`；`monitor=U4 SRN/SRP`；`temperature=BAT_NTC`；`connector=JP1 HC-1.25-6PLT` |
 | 总线地址 | U4 BQ27220YZFR | `address=0x55`；`local_bus=BQ_I2C1_SCL/BQ_I2C1_SDA`；`system_bus=G3_I2C1_SCL/G2_I2C1_SDA`；`translator=U6 AW39112DNR` |
