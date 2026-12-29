@@ -6,8 +6,8 @@
     "product_name": "AtomS3-Lite",
     "sku": "C124",
     "source_path": "core/AtomS3 Lite.md",
-    "source_sha256": "486ce82562528cb1f16dfcf8e89475132c99fe0a03ccb6b82e89d17a0b10b58d",
-    "input_sha256": "6054a05ced15036d490e3bbc2352f9983f7dae710bee5e3527875cbf3c7c030d"
+    "source_sha256": "5689fa9e6d7ad6330845b3dcda715fdb8b5626cd4f4dd207874cb10042d8c656",
+    "input_sha256": "65a27b5e39b55c23d00ce8dc7de8c0161bed495eb800372fbb6cd243a0daf986"
   },
   "schematic_assets": [
     {
@@ -238,12 +238,12 @@
     {
       "reference": "J4",
       "part_number": "THT_Male_P_1x4",
-      "role": "TTL3.3V、GPIO39、GPIO38 与 VIN_5V 扩展排针",
+      "role": "GPIO39、GPIO38、VIN_5V 与 GND 扩展排针",
       "evidence": [
         {
           "asset_sha256": "5669c9c29e1660fe11f49c8e407ac3269586d16bdda798acc319171cd285bd6c",
           "page": 1,
-          "locator": "网格 4B，J4 pin1=TTL3.3V、pin2=GPIO39、pin3=GPIO38、pin4=VIN_5V"
+          "locator": "网格 4B，J4 pin1=GPIO39、pin2=GPIO38、pin3=VIN_5V、pin4=GND；TTL3.3V 是图中电平注记"
         }
       ]
     },
@@ -576,20 +576,20 @@
       "id": "interface.gpio-header-j4",
       "category": "interface",
       "subject": "J4 四针扩展排针",
-      "statement": "J4 pin1 提供 TTL3.3V，pin2 引出 GPIO39，pin3 引出 GPIO38，pin4 提供 VIN_5V。",
+      "statement": "J4 pin1=GPIO39、pin2=GPIO38、pin3=VIN_5V、pin4=GND；TTL3.3V 是图中电平注记。",
       "confidence": "confirmed",
       "attributes": {
         "connector": "J4",
-        "pin1": "TTL3.3V",
-        "pin2": "GPIO39",
-        "pin3": "GPIO38",
-        "pin4": "VIN_5V"
+        "pin1": "GPIO39",
+        "pin2": "GPIO38",
+        "pin3": "VIN_5V",
+        "pin4": "GND"
       },
       "evidence": [
         {
           "asset_sha256": "5669c9c29e1660fe11f49c8e407ac3269586d16bdda798acc319171cd285bd6c",
           "page": 1,
-          "locator": "网格 4B，J4 THT_Male_P_1x4 与 TTL3.3V/GPIO39/GPIO38/VIN_5V"
+          "locator": "网格 4B，J4 pin1=GPIO39、pin2=GPIO38、pin3=VIN_5V、pin4=GND；TTL3.3V 是图中电平注记"
         }
       ]
     },
