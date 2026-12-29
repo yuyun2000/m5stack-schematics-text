@@ -11,11 +11,11 @@
 
 ## 概述
 
-AddOn_Display_Out_For_PoE-P4 V0.2 的本地原理图页以 U3 LT8912B 为核心，将 JP1 输入的两通道 MIPI DSI 时钟/数据差分对转换为 J1 HDMI Type-A 的三路 TMDS 数据、时钟、DDC 与热插拔信号。U1 SY8003 从 VCC_5V 产生 VCC_1V8，再经三颗磁珠形成 1V8_VDD、1V8_VCCA 和 1V8_VCCA_HDMIPLL；U2/U4 MT9700-N 分别生成 HDMI_5V 与 USB_5V。板上还包含 JP4 触摸接口、USB1 Type-A、J2 TF 卡、双向 I2C 电平转换、复位/中断电平转换以及 HDMI/USB/SDIO ESD 防护。资源仅包含图框标为 2/2 的一页，且 JP2 与 J2 的 SDIO 网络后缀映射不同，完整跨页连接和器件地址需要第 1 页或网表复核。
+AddOn_Display_Out_For_PoE-P4 V0.2 的本地原理图页以 U3 LT8912B 为核心，将 JP1 输入的两通道 MIPI DSI 时钟/数据差分对转换为 J1 HDMI Type-A 的三路 TMDS 数据、时钟、DDC 与热插拔信号。U1 SY8003 从 VCC_5V 产生 VCC_1V8，再经三颗磁珠形成 1V8_VDD、1V8_VCCA 和 1V8_VCCA_HDMIPLL；U2/U4 MT9700-N 分别生成 HDMI_5V 与 USB_5V。板上还包含 JP4 触摸接口、USB1 Type-A、J2 TF 卡、双向 I2C 电平转换、复位/中断电平转换以及 HDMI/USB/SDIO ESD 防护。配合 Unit PoE-P4 使用时，Arduino 板包 3.3.10-a 的 SDMMC 引脚配置与 J2 卡座标注一致。V0.2 图纸仅含图框 2/2，JP2 与 J2 的 SDIO 网名有冲突，板上实际连线仍需网表或硬件核对。
 
 ## 检索关键词
 
-`AddOn_Display_Out_For_PoE-P4`、`U221`、`UnitPoEP4_DSI_TO_HDMI`、`V0.2`、`LT8912B`、`SY8003`、`MT9700-N`、`2N7002DW`、`MMBT3904TT1G`、`MIPI DSI 2-Lane`、`HDMI Type-A`、`HDMI-001 19PCBTP`、`F-FPCOM24P-C310`、`USB-AF-DIP-154-HW-S`、`TF_Card`、`SYS_SCL`、`SYS_SDA`、`S_SCL`、`S_SDA`、`TP_RST`、`TP_INT`、`RESET_N`、`RST_N`、`HPD_DET`、`HPD_CBUS`、`VCC_5V`、`VCC_3V3`、`VCC_1V8`、`1V8_VDD`、`1V8_VCCA`、`1V8_VCCA_HDMIPLL`、`HDMI_5V`、`USB_5V`、`SDIO_G13_CMD`、`SDIO_G12_CK`、`MIPI_DSI_CK_P`、`MIPI_DSI_D0_P`、`TX_SCL`、`TX_SDA`、`25M-12pF`
+`AddOn_Display_Out_For_PoE-P4`、`U221`、`UnitPoEP4_DSI_TO_HDMI`、`V0.2`、`Unit PoE-P4`、`U213`、`SD_MMC.setPins`、`SDMMC`、`microSD`、`LT8912B`、`SY8003`、`MT9700-N`、`2N7002DW`、`MMBT3904TT1G`、`MIPI DSI 2-Lane`、`HDMI Type-A`、`HDMI-001 19PCBTP`、`F-FPCOM24P-C310`、`USB-AF-DIP-154-HW-S`、`TF_Card`、`SYS_SCL`、`SYS_SDA`、`S_SCL`、`S_SDA`、`TP_RST`、`TP_INT`、`RESET_N`、`RST_N`、`HPD_DET`、`HPD_CBUS`、`VCC_5V`、`VCC_3V3`、`VCC_1V8`、`1V8_VDD`、`1V8_VCCA`、`1V8_VCCA_HDMIPLL`、`HDMI_5V`、`USB_5V`、`SDIO_G13_CMD`、`SDIO_G12_CK`、`MIPI_DSI_CK_P`、`MIPI_DSI_D0_P`、`TX_SCL`、`TX_SDA`、`25M-12pF`
 
 ## 主要器件
 
@@ -34,7 +34,7 @@ AddOn_Display_Out_For_PoE-P4 V0.2 的本地原理图页以 U3 LT8912B 为核心�
 | J1 | HDMI-001 19PCBTP | HDMI Type-A 输出连接器，承载三路 TMDS 数据、时钟、DDC、+5V 与 HOTPLUG | 图 907de836daf1 / 第 1 页 / 第 1 页网格 B7-C8，J1 HDMI-001 19PCBTP pins1-23 |
 | USB1 | USB-AF-DIP-154-HW-S | USB Type-A 母座，连接 USB_5V、USB1_D_N、USB1_D_P 和 GND | 图 907de836daf1 / 第 1 页 / 第 1 页网格 B2，USB A 区 USB1 pins1-4 |
 | J2 | TF_Card | microSD/TF 卡座，连接 DATA0-DATA3、CMD、CLK、3.3V、GND 与 TF_DET | 图 907de836daf1 / 第 1 页 / 第 1 页网格 C1-C3，TF CARD 区 J2 pins1-10 |
-| L1 | FTC25012S2R2MBCA | SY8003 降压电源输出电感，连接 LX 与 VCC_1V8 | 图 907de836daf1 / 第 1 页 / 第 1 页网格 A2，L1 FTC25012S2R2MBCA |
+| L1 | FTC252012S2R2MBCA | SY8003 降压电源输出电感，连接 LX 与 VCC_1V8 | 图 907de836daf1 / 第 1 页 / 第 1 页网格 A2，L1 FTC252012S2R2MBCA |
 | FB1,FB2,FB3 | BLM15PX221SN1D | 把 VCC_1V8 分隔为 LT8912B 的数字、模拟与 HDMI PLL 三路 1.8V 电源轨 | 图 907de836daf1 / 第 1 页 / 第 1 页网格 A3，FB1/FB2/FB3 BLM15PX221SN1D |
 | DR1,DR2 | ESD351 | USB1 D- 与 D+ 到 GND 的单线 ESD 防护器件 | 图 907de836daf1 / 第 1 页 / 第 1 页网格 B2，DR1/DR2 ESD351 与 USB1_D_N/P |
 | D3,D4,D5 | ESD0524P | HDMI TMDS、DDC 与 HPD 信号的多通道 ESD 防护阵列 | 图 907de836daf1 / 第 1 页 / 第 1 页网格 D7-D8，D3/D4/D5 ESD0524P |
@@ -56,7 +56,7 @@ U3 LT8912B 接收 JP1 的 MIPI_DSI_CK_P/N、MIPI_DSI_D0_P/N 与 MIPI_DSI_D1_P/N�
 
 U1 SY8003 的 IN 与 EN 接 VCC_5V，LX 经 L1 输出 VCC_1V8；R4 200KΩ/1% 与 R5 100KΩ/1% 构成 1V8_FB 分压，图中公式标明 Vout=0.6(1+R4/R5)=1.8V。
 
-- 参数与网络：`input=VCC_5V`；`converter=U1 SY8003`；`enable=U1 EN=VCC_5V`；`inductor=L1 FTC25012S2R2MBCA`；`feedback=R4 200K/1%, R5 100K/1%`；`output=VCC_1V8`；`voltage=1.8V`
+- 参数与网络：`input=VCC_5V`；`converter=U1 SY8003`；`enable=U1 EN=VCC_5V`；`inductor=L1 FTC252012S2R2MBCA`；`feedback=R4 200K/1%, R5 100K/1%`；`output=VCC_1V8`；`voltage=1.8V`
 - 证据：图 907de836daf1 / 第 1 页 / 第 1 页网格 A1-A3，POWER 1V8 完整转换路径与 Vout 公式
 
 ### LT8912B 三路 1.8V 电源域
@@ -98,9 +98,9 @@ JP1 pins1-6 未连接；pin7=TP_RST、pin8=TP_INT、pin9=SYS_SDA、pin10=SYS_SCL
 
 ### JP2 SDIO/USB/5V 输入针脚
 
-JP2 pin1=SDIO_G13_CMD、pin2=SDIO_G12_CK、pin3=SDIO_G11_D3、pin4=SDIO_G10_D2、pin5=SDIO_G9_D1、pin6=SDIO_G8_D0、pin7=USB1_D_P、pin8=USB1_D_N、pin9=VCC_5V。
+下列为 V0.2 图纸 JP2 的网络标签，不能直接用作 microSD 的软件引脚配置。JP2 pin1=SDIO_G13_CMD、pin2=SDIO_G12_CK、pin3=SDIO_G11_D3、pin4=SDIO_G10_D2、pin5=SDIO_G9_D1、pin6=SDIO_G8_D0、pin7=USB1_D_P、pin8=USB1_D_N、pin9=VCC_5V。
 
-- 参数与网络：`connector=JP2 9-pin`；`pin1=SDIO_G13_CMD`；`pin2=SDIO_G12_CK`；`pin3=SDIO_G11_D3`；`pin4=SDIO_G10_D2`；`pin5=SDIO_G9_D1`；`pin6=SDIO_G8_D0`；`pin7=USB1_D_P`；`pin8=USB1_D_N`；`pin9=VCC_5V`；`usb_impedance_note=Z=90R`
+- 参数与网络：`reference=JP2`；`connector=JP2 9-pin`；`pin1=SDIO_G13_CMD`；`pin2=SDIO_G12_CK`；`pin3=SDIO_G11_D3`；`pin4=SDIO_G10_D2`；`pin5=SDIO_G9_D1`；`pin6=SDIO_G8_D0`；`pin7=USB1_D_P`；`pin8=USB1_D_N`；`pin9=VCC_5V`；`usb_impedance_note=Z=90R`
 - 证据：图 907de836daf1 / 第 1 页 / 第 1 页网格 A6-A7，INPUT 区 JP2 pins1-9
 
 ### JP3 3.3V/GND 输入针脚
@@ -121,7 +121,7 @@ JP4 pin1=VCC_3V3、pin2=TP_RST、pin3=SYS_SCL、pin4=SYS_SDA、pin5 经 R23 0Ω 
 
 JP2 pins7/8 的 USB1_D_P/USB1_D_N 分别连接 USB1 pin3 D+ 与 pin2 D-，USB1 pin1 由 USB_5V 供电、pin4 接 GND；差分对标注 Z=90R，DR1/DR2 ESD351 分别从 D-/D+ 接 GND。
 
-- 参数与网络：`upstream=JP2 pin7 USB1_D_P, pin8 USB1_D_N`；`connector=USB1 USB-AF-DIP-154-HW-S`；`pin1=USB_5V VCC`；`pin2=USB1_D_N D-`；`pin3=USB1_D_P D+`；`pin4=GND`；`direction=bidirectional USB data; power output at USB1 VCC`；`impedance_note=Z=90R`；`protection=DR1/DR2 ESD351`
+- 参数与网络：`reference=USB1`；`upstream=JP2 pin7 USB1_D_P, pin8 USB1_D_N`；`connector=USB1 USB-AF-DIP-154-HW-S`；`pin1=USB_5V VCC`；`pin2=USB1_D_N D-`；`pin3=USB1_D_P D+`；`pin4=GND`；`direction=bidirectional USB data; power output at USB1 VCC`；`impedance_note=Z=90R`；`protection=DR1/DR2 ESD351`
 - 证据：图 907de836daf1 / 第 1 页 / 第 1 页网格 A6-A7 与 B1-B3，JP2 USB1_D_P/N 到 USB1、U4、DR1/DR2
 
 ### J1 HDMI 信号映射
@@ -210,9 +210,9 @@ J1 pin19 HOTPLUG 进入 HPD_DET，R16/R17 均为 100KΩ；Q3 MMBT3904TT1G 与 1V
 
 ### J2 TF 卡针脚与检测
 
-J2 pin1 DATA2=SDIO_G8_D2、pin2 CD/DATA3=SDIO_G9_D3、pin3 CMD=SDIO_G10_CMD、pin4 VDD=VCC_3V3、pin5 CLK=SDIO_G11_CK、pin6 VSS=GND、pin7 DATA0=SDIO_G12_D0、pin8 DATA1=SDIO_G13_D1、pin9 K=TF_DET、pin10=GND；TF_DET 由 R20 100KΩ 上拉并由 C17 2nF/50V 滤波。
+J2 pin1 DATA2=SDIO_G8_D2、pin2 CD/DATA3=SDIO_G9_D3、pin3 CMD=SDIO_G10_CMD、pin4 VDD=VCC_3V3、pin5 CLK=SDIO_G11_CK、pin6 VSS=GND、pin7 DATA0=SDIO_G12_D0、pin8 DATA1=SDIO_G13_D1、pin9 K=TF_DET、pin10=GND；TF_DET 由 R20 100KΩ 上拉并由 C17 2nF/50V 滤波。配合 Unit PoE-P4（U213）时，M5Stack Arduino 板包 3.3.10-a 的 variants/m5stack_unit_poe_p4/pins_arduino.h 中 SDMMC_* 对应 CLK=G11、CMD=G10、D0=G12、D1=G13、D2=G8、D3=G9，与 J2 信号名一致。按 libraries/SD_MMC/src/SD_MMC.cpp 的参数顺序，四线模式在 begin 前调用 SD_MMC.setPins(11, 10, 12, 13, 8, 9)。JP2 上的同名信号使用不同 GPIO 后缀，实际连通性有待硬件或网表核实。
 
-- 参数与网络：`connector=J2 TF_Card`；`pin1=SDIO_G8_D2`；`pin2=SDIO_G9_D3`；`pin3=SDIO_G10_CMD`；`pin4=VCC_3V3`；`pin5=SDIO_G11_CK`；`pin6=GND`；`pin7=SDIO_G12_D0`；`pin8=SDIO_G13_D1`；`pin9=TF_DET`；`pin10=GND`；`detect_pullup=R20 100K`；`detect_filter=C17 2nF/50V`
+- 参数与网络：`reference=J2`；`connector=J2 TF_Card`；`pin1=SDIO_G8_D2`；`pin2=SDIO_G9_D3`；`pin3=SDIO_G10_CMD`；`pin4=VCC_3V3`；`pin5=SDIO_G11_CK`；`pin6=GND`；`pin7=SDIO_G12_D0`；`pin8=SDIO_G13_D1`；`pin9=TF_DET`；`pin10=GND`；`detect_pullup=R20 100K`；`detect_filter=C17 2nF/50V`
 - 证据：图 907de836daf1 / 第 1 页 / 第 1 页网格 C1-C3，J2 pins1-10、R20、C17、TF_DET
 
 ## 调试与烧录
@@ -229,21 +229,21 @@ TP1=VCC_5V、TP2=VCC_1V8、TP3=GND、TP4=RST_N、TP5=SYS_SCL、TP6=SYS_SDA、TP7
 | 分类 | 对象 | 参数 |
 | --- | --- | --- |
 | 系统结构 | 显示输出系统架构 | `bridge=U3 LT8912B`；`input=2-lane MIPI DSI`；`output=HDMI TMDS D0/D1/D2/CLK`；`control=S_SCL/S_SDA, RST_N`；`ddc=TX_SCL/TX_SDA`；`hotplug=HPD_DET/HPD_CBUS` |
-| 电源 | VCC_5V 到 VCC_1V8 降压 | `input=VCC_5V`；`converter=U1 SY8003`；`enable=U1 EN=VCC_5V`；`inductor=L1 FTC25012S2R2MBCA`；`feedback=R4 200K/1%, R5 100K/1%`；`output=VCC_1V8`；`voltage=1.8V` |
+| 电源 | VCC_5V 到 VCC_1V8 降压 | `input=VCC_5V`；`converter=U1 SY8003`；`enable=U1 EN=VCC_5V`；`inductor=L1 FTC252012S2R2MBCA`；`feedback=R4 200K/1%, R5 100K/1%`；`output=VCC_1V8`；`voltage=1.8V` |
 | 电源 | LT8912B 三路 1.8V 电源域 | `source=VCC_1V8`；`digital=FB1 -> 1V8_VDD`；`analog=FB2 -> 1V8_VCCA`；`hdmi_pll=FB3 -> 1V8_VCCA_HDMIPLL`；`decoupling=C19-C30` |
 | 电源 | HDMI 5V 供电路径 | `input=VCC_5V`；`switch=U2 MT9700-N`；`enable=EN=VCC_5V`；`output=HDMI_5V`；`set_resistor=R12 13K`；`annotated_limit=523mA`；`capacitors=C11/C12/C9 10uF/10V` |
 | 电源 | USB Type-A 5V 供电路径 | `input=VCC_5V`；`switch=U4 MT9700-N`；`enable=EN=VCC_5V`；`output=USB_5V -> USB1 pin1 VCC`；`set_resistor=R15 10K`；`annotated_limit=680mA`；`capacitors=C13 10uF/10V,C14 22uF/10V` |
 | 接口 | JP1 24P FPC 针脚映射 | `connector=JP1 F-FPCOM24P-C310`；`pins1_6=NC`；`pin7=TP_RST`；`pin8=TP_INT`；`pin9=SYS_SDA`；`pin10=SYS_SCL`；`pin11_12=MIPI_DSI_CK_N/P`；`pin13=GND`；`pin14_15=MIPI_DSI_D1_N/P`；`pin16=GND`；`pin17_18=MIPI_DSI_D0_N/P`；`pin19=GND`；`pin20=RESET_N`；`pin21=GND`；`pins22_24=VCC_3V3`；`shield=GND` |
-| 接口 | JP2 SDIO/USB/5V 输入针脚 | `connector=JP2 9-pin`；`pin1=SDIO_G13_CMD`；`pin2=SDIO_G12_CK`；`pin3=SDIO_G11_D3`；`pin4=SDIO_G10_D2`；`pin5=SDIO_G9_D1`；`pin6=SDIO_G8_D0`；`pin7=USB1_D_P`；`pin8=USB1_D_N`；`pin9=VCC_5V`；`usb_impedance_note=Z=90R` |
+| 接口 | JP2 SDIO/USB/5V 输入针脚 | `reference=JP2`；`connector=JP2 9-pin`；`pin1=SDIO_G13_CMD`；`pin2=SDIO_G12_CK`；`pin3=SDIO_G11_D3`；`pin4=SDIO_G10_D2`；`pin5=SDIO_G9_D1`；`pin6=SDIO_G8_D0`；`pin7=USB1_D_P`；`pin8=USB1_D_N`；`pin9=VCC_5V`；`usb_impedance_note=Z=90R` |
 | 接口 | JP3 3.3V/GND 输入针脚 | `connector=JP3 6-pin`；`pin1=GND`；`pins2_5=NC`；`pin6=VCC_3V3`；`decoupling=C7 10uF/10V` |
 | 接口 | JP4 触摸接口针脚 | `connector=JP4 6-pin plus SH`；`pin1=VCC_3V3`；`pin2=TP_RST`；`pin3=SYS_SCL`；`pin4=SYS_SDA`；`pin5=R23 0R -> TP_INT`；`pin6=GND`；`shield=GND`；`decoupling=C31 10uF/10V` |
 | 总线 | MIPI DSI 两通道输入 | `controller=external host through JP1`；`device=U3 LT8912B`；`lane0=MIPI_DSI_D0_P/N -> U3 pins1/2`；`lane1=MIPI_DSI_D1_P/N -> U3 pins3/4`；`clock=MIPI_DSI_CK_P/N -> U3 pins7/8`；`lanes=2`；`impedance_note=Z=100R` |
 | 总线 | 3.3V/1.8V I2C 电平转换 | `controller_side=SYS_SCL/SYS_SDA at VCC_3V3`；`device_side=S_SCL/S_SDA at 1V8_VCCA`；`translator=Q2A/Q2B 2N7002DW`；`pullups_3v3=R3/R9 2K`；`pullups_1v8=R2/R8 2K`；`connectors=JP1 pins10/9, JP4 pins3/4`；`device=U3 LT8912B` |
 | GPIO 与控制信号 | 触摸复位与中断网络 | `touch_reset=JP1 pin7 TP_RST <-> JP4 pin2`；`touch_interrupt=JP4 pin5 via R23 0R -> TP_INT -> JP1 pin8`；`translated_interrupt=TP_INT <-> Q1B <-> INT`；`pullup_1v8=R6 10K to 1V8_VCCA`；`pullup_3v3=R7 NC to VCC_3V3` |
 | 复位 | LT8912B 复位路径 | `external=JP1 pin20 RESET_N`；`translator=Q1A 2N7002DW`；`internal=RST_N`；`pullup_3v3=R1 NC`；`pullup_1v8=R11 100K to 1V8_VCCA`；`capacitor=C10 100nF/25V to GND`；`testpoint=TP4 RST_N` |
-| 存储 | J2 TF 卡针脚与检测 | `connector=J2 TF_Card`；`pin1=SDIO_G8_D2`；`pin2=SDIO_G9_D3`；`pin3=SDIO_G10_CMD`；`pin4=VCC_3V3`；`pin5=SDIO_G11_CK`；`pin6=GND`；`pin7=SDIO_G12_D0`；`pin8=SDIO_G13_D1`；`pin9=TF_DET`；`pin10=GND`；`detect_pullup=R20 100K`；`detect_filter=C17 2nF/50V` |
+| 存储 | J2 TF 卡针脚与检测 | `reference=J2`；`connector=J2 TF_Card`；`pin1=SDIO_G8_D2`；`pin2=SDIO_G9_D3`；`pin3=SDIO_G10_CMD`；`pin4=VCC_3V3`；`pin5=SDIO_G11_CK`；`pin6=GND`；`pin7=SDIO_G12_D0`；`pin8=SDIO_G13_D1`；`pin9=TF_DET`；`pin10=GND`；`detect_pullup=R20 100K`；`detect_filter=C17 2nF/50V` |
 | 总线 | TF 卡 SDIO 偏置与防护 | `pullups=R24-R29 10K to VCC_3V3`；`signals=SDIO_G8_D2,SDIO_G9_D3,SDIO_G10_CMD,SDIO_G11_CK,SDIO_G12_D0,SDIO_G13_D1`；`protection=TVS1-TV7 to GND`；`detect=TF_DET` |
-| 接口 | USB Type-A 信号与方向 | `upstream=JP2 pin7 USB1_D_P, pin8 USB1_D_N`；`connector=USB1 USB-AF-DIP-154-HW-S`；`pin1=USB_5V VCC`；`pin2=USB1_D_N D-`；`pin3=USB1_D_P D+`；`pin4=GND`；`direction=bidirectional USB data; power output at USB1 VCC`；`impedance_note=Z=90R`；`protection=DR1/DR2 ESD351` |
+| 接口 | USB Type-A 信号与方向 | `reference=USB1`；`upstream=JP2 pin7 USB1_D_P, pin8 USB1_D_N`；`connector=USB1 USB-AF-DIP-154-HW-S`；`pin1=USB_5V VCC`；`pin2=USB1_D_N D-`；`pin3=USB1_D_P D+`；`pin4=GND`；`direction=bidirectional USB data; power output at USB1 VCC`；`impedance_note=Z=90R`；`protection=DR1/DR2 ESD351` |
 | 接口 | J1 HDMI 信号映射 | `connector=J1 HDMI-001 19PCBTP`；`data2=pins1/3 TX_D2_P/N`；`data1=pins4/6 TX_D1_P/N`；`data0=pins7/9 TX_D0_P/N`；`clock=pins10/12 TX_CK_P/N`；`ddc=pin15 TX_SCL,pin16 TX_SDA,pin17 GND`；`power=pin18 HDMI_5V`；`hotplug=pin19 HPD_DET`；`cec=NC`；`impedance_note=Z=100R` |
 | 总线 | HDMI DDC I2C 路径 | `controller=U3 LT8912B`；`clock=TX_SCL -> J1 pin15`；`data=TX_SDA -> J1 pin16`；`pullups=R13/R14 2K through D1/D2 to HDMI_5V`；`protection=D4 ESD0524P`；`testpoints=TP7 TX_SCL,TP8 TX_SDA` |
 | 关键网络 | HDMI 热插拔检测 | `connector=J1 pin19 HOTPLUG`；`external_net=HPD_DET`；`resistors=R16 100K,R17 100K`；`transistor=Q3 MMBT3904TT1G`；`internal_net=HPD_CBUS`；`internal_pull=R18 100K to GND`；`supply=1V8_VCCA`；`protection=D4 ESD0524P` |
@@ -259,7 +259,7 @@ TP1=VCC_5V、TP2=VCC_1V8、TP3=GND、TP4=RST_N、TP5=SYS_SCL、TP6=SYS_SDA、TP7
 ## 待确认事项
 
 - `system.local-sheet-scope`：资源清单仅包含一张本地页面，而该页面图框标记 Sheet 2/2、Revision V0.2、日期 3/19/2026；因此本页可确认 LT8912B、接口和电源电路，但不能据此排除第 1 页存在其他器件、配置或跨页连接。（证据：图 907de836daf1 / 第 1 页 / 第 1 页右下图框 UnitPoEP4_DSI_TO_HDMI，Number 2/2，Revision V0.2）
-- `bus.sdio-cross-page-mapping`：本页 JP2 使用 SDIO_G13_CMD/G12_CK/G11_D3/G10_D2/G9_D1/G8_D0，而 J2 TF 卡使用 SDIO_G10_CMD/G11_CK/G9_D3/G8_D2/G13_D1/G12_D0；两组网络名不逐项相同，本页未显示它们之间的直接连接或重映射器件。（证据：图 907de836daf1 / 第 1 页 / 第 1 页网格 A6-A7 的 JP2 SDIO 标签与网格 C1-C3 的 J2 TF 卡 SDIO 标签对照）
+- `bus.sdio-cross-page-mapping`：按 CLK、CMD、D0、D1、D2、D3 的顺序，V0.2 图纸中 JP2 标注 G12、G13、G8、G9、G10、G11，J2 TF 卡标注 G11、G10、G12、G13、G8、G9。板包 SDMMC_* 软件配置与 J2 一致。图纸未显示重映射路径，实际连通性有待硬件或网表核实。（证据：图 907de836daf1 / 第 1 页 / 第 1 页网格 A6-A7 的 JP2 SDIO 标签与网格 C1-C3 的 J2 TF 卡 SDIO 标签对照）
 - `address.lt8912-and-touch`：原理图显示 S_SCL/S_SDA 连接 LT8912B，SYS_SCL/SYS_SDA 同时引到 JP1/JP4，但本页未标 LT8912B I2C 地址、地址选择脚状态、外部触摸控制器型号或触摸地址。（证据：图 907de836daf1 / 第 1 页 / 第 1 页 Q2A/Q2B、U3 S_SCL/S_SDA 与 JP1/JP4 SYS_SCL/SYS_SDA，无地址标注）
 - `other.documented-video-modes`：产品正文列出 1280x720@60Hz 与 1920x1080@30Hz；本页原理图只显示 LT8912B、时钟和信号连接，没有像素时钟、MIPI 时序、PLL 配置、寄存器初始化或视频模式表。（证据：图 907de836daf1 / 第 1 页 / 第 1 页 U3 LT8912B、X1 与 HDMI 区，无分辨率或视频时序文字）
 - `review.missing-sheet-one`：请补充并核对正式原理图第 1/2 页或完整网表，确认是否还有主控、配置存储、跨页网络、保护和电源器件。；原因：本地资源只有一页，图框明确标记为 2/2。
@@ -277,6 +277,6 @@ TP1=VCC_5V、TP2=VCC_1V8、TP3=GND、TP4=RST_N、TP5=SYS_SCL、TP6=SYS_SDA、TP7
 
 源文档：`zh_CN/addon/AddOn_Display_Out_For_PoE-P4.md`
 
-源文档 SHA-256：`4693c97ef76bf66b5107c1b3d9043bea8a645bc07abab70440ae88b18daf593f`
+源文档 SHA-256：`e0ebd1eca160c16b55e9d69a6a41f368d304538c601385c86ee0f41ba03092f0`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*
