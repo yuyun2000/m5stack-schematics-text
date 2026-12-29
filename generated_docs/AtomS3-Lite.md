@@ -36,7 +36,7 @@ AtomS3-Lite 以 ESP32-S3FN8 为核心，使用 40 MHz 晶体和板载 PROANT440 
 | U2 | SGM2578 / WS4022C-4/TR | VDD_3V3 控制到 LCD_BL 的背光负载开关 | 图 5669c9c29e16 / 第 1 页 / 网格 3A，U2 标注 SGM2578、WS4022C-4/TR，VIN=VDD_3V3、VOUT=LCD_BL、EN=LCD_BL_DRV |
 | J2 | HDGC/0.5K-HX-8PWB | 原理图中的 8 针 SPI 显示连接器 | 图 5669c9c29e16 / 第 1 页 / 网格 4A，J2 8 针连接器，LCD_BL、GND、DISP_RST、DISP_RS、SPI_MOSI、SPI_SCK、VDD_3V3、DISP_CS |
 | J3 | THT_Male_P_1x5 | 3.3V 与 GPIO5-GPIO8 扩展排针 | 图 5669c9c29e16 / 第 1 页 / 网格 4B，J3 pin1=VDD_3V3、pin2=GPIO5、pin3=GPIO6、pin4=GPIO7、pin5=GPIO8 |
-| J4 | THT_Male_P_1x4 | TTL3.3V、GPIO39、GPIO38 与 VIN_5V 扩展排针 | 图 5669c9c29e16 / 第 1 页 / 网格 4B，J4 pin1=TTL3.3V、pin2=GPIO39、pin3=GPIO38、pin4=VIN_5V |
+| J4 | THT_Male_P_1x4 | GPIO39、GPIO38、VIN_5V 与 GND 扩展排针 | 图 5669c9c29e16 / 第 1 页 / 网格 4B，J4 pin1=GPIO39、pin2=GPIO38、pin3=VIN_5V、pin4=GND；TTL3.3V 是图中电平注记 |
 | J6 | GH2.0-4P | GPIO1/GPIO2、5V 和 GND 扩展接口 | 图 5669c9c29e16 / 第 1 页 / 网格 4D，J6 pin1=GPIO1、pin2=GPIO2、pin3=VIN_5V、pin4=GND，GPIO 线带 D5/D8 ESD |
 
 ## 系统结构
@@ -82,10 +82,10 @@ J3 pin1 提供 VDD_3V3，pin2-pin5 依次引出 GPIO5、GPIO6、GPIO7、GPIO8。
 
 ### J4 四针扩展排针
 
-J4 pin1 提供 TTL3.3V，pin2 引出 GPIO39，pin3 引出 GPIO38，pin4 提供 VIN_5V。
+J4 pin1=GPIO39、pin2=GPIO38、pin3=VIN_5V、pin4=GND；TTL3.3V 是图中电平注记。
 
-- 参数与网络：`connector=J4`；`pin1=TTL3.3V`；`pin2=GPIO39`；`pin3=GPIO38`；`pin4=VIN_5V`
-- 证据：图 5669c9c29e16 / 第 1 页 / 网格 4B，J4 THT_Male_P_1x4 与 TTL3.3V/GPIO39/GPIO38/VIN_5V
+- 参数与网络：`connector=J4`；`pin1=GPIO39`；`pin2=GPIO38`；`pin3=VIN_5V`；`pin4=GND`
+- 证据：图 5669c9c29e16 / 第 1 页 / 网格 4B，J4 pin1=GPIO39、pin2=GPIO38、pin3=VIN_5V、pin4=GND；TTL3.3V 是图中电平注记
 
 ### J6 GH2.0-4P 扩展接口
 
@@ -211,7 +211,7 @@ U1 U0TXD 和 U0RXD 分别形成 TX_JP1 与 RX_JP2 测试点网络。
 | 复位 | ESP32-S3 使能与复位 | `soc_pin=U1 CHIP_PU`；`net=ESP_EN`；`pullup=R7 10kΩ`；`capacitor=C23 1uF`；`switch=S2`；`protection=D3 ESD5Z3V3` |
 | 复位 | GPIO0 下载辅助与指示 | `comparator=U5 GS321`；`output_net=GPIO0`；`output_pullup=R9 10kΩ`；`indicator=LED1 GREEN with R15 2kΩ`；`observed_net=ESP_EN` |
 | 接口 | J3 五针扩展排针 | `connector=J3`；`pin1=VDD_3V3`；`pin2=GPIO5`；`pin3=GPIO6`；`pin4=GPIO7`；`pin5=GPIO8` |
-| 接口 | J4 四针扩展排针 | `connector=J4`；`pin1=TTL3.3V`；`pin2=GPIO39`；`pin3=GPIO38`；`pin4=VIN_5V` |
+| 接口 | J4 四针扩展排针 | `connector=J4`；`pin1=GPIO39`；`pin2=GPIO38`；`pin3=VIN_5V`；`pin4=GND` |
 | 接口 | J6 GH2.0-4P 扩展接口 | `connector=J6 GH2.0-4P`；`pin1=GPIO1`；`pin2=GPIO2`；`pin3=VIN_5V`；`pin4=GND`；`protection=D5 on GPIO1, D8 on GPIO2` |
 | 调试与烧录 | UART0 调试引出 | `tx=U0TXD -> TX_JP1`；`rx=U0RXD -> RX_JP2` |
 | 接口 | 原理图中的 SPI 显示连接器 | `connector=J2`；`backlight_switch=U2 SGM2578 / WS4022C-4/TR`；`spi_mosi=U1 GPIO21`；`spi_sck=U1 GPIO17`；`display_cs=U1 pin21 XTAL_32K_P`；`display_rs=U1 GPIO33`；`display_reset=U1 GPIO34` |
@@ -232,6 +232,6 @@ U1 U0TXD 和 U0RXD 分别形成 TX_JP1 与 RX_JP2 测试点网络。
 
 源文档：`zh_CN/core/AtomS3 Lite.md`
 
-源文档 SHA-256：`486ce82562528cb1f16dfcf8e89475132c99fe0a03ccb6b82e89d17a0b10b58d`
+源文档 SHA-256：`5689fa9e6d7ad6330845b3dcda715fdb8b5626cd4f4dd207874cb10042d8c656`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*
