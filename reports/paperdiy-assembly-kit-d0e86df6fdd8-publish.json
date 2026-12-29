@@ -5,14 +5,14 @@
   "results": [
     {
       "backup": null,
-      "draft_action": "create",
+      "draft_action": "unchanged",
       "dry_run": false,
       "errors": [],
       "needs_review": 2,
       "product_id": "paperdiy-assembly-kit-d0e86df6fdd8",
       "product_name": "PaperDIY Assembly Kit",
-      "publish_action": "create",
-      "sha256": "8f4ba111f345597510d7c2a4b8d22e3357460e66950607708ea456d3d3defb98",
+      "publish_action": "unchanged",
+      "sha256": "ca7582f958385c26e10145e1b700b5aa96d30a7846660baa43d23625d40fd6db",
       "status": "valid",
       "uncertain_facts": 2
     }

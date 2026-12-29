@@ -28387,7 +28387,7 @@ learn>| ![UiFlow2](https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/st
 ## 产品特性
 
 - ESP32-S3R8 核心主控:
-  - 16MB Flash 
+  - 16MB Flash
   - 8MB PSRAM
   - 2.4 GHz Wi-Fi
 - 4.7"" 电子墨水屏 960×540 分辨率
@@ -28607,7 +28607,7 @@ learn>| ![UiFlow2](https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/st
 ## 产品特性
 
 - ESP32-S3R8 核心主控：
-  - 16MB Flash 
+  - 16MB Flash
   - 8MB PSRAM
   - 2.4 GHz Wi-Fi
 - 4.7"" 电子墨水屏 960×540 分辨率
@@ -49247,7 +49247,7 @@ Stamp Timer Power2,https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1294/S021_St
 ## 产品特性
 
 - 内置 M5PM1 电源管理芯片
-- I2C 通信接口 (0x6E) 
+- I2C 通信接口 (0x6E)
 - 内置锂电池充电芯片，两档可调充电电流 (650mA/180mA)
 - 5x 可编程扩展 IO (GPIO，ADC，PWM，RGB LED，IRQ)
 - 支持 DC 5V / DC 3.7V 电池输入供电

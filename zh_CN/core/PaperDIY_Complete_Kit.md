@@ -29,7 +29,7 @@ learn>| ![UiFlow2](https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/st
 ## 产品特性
 
 - ESP32-S3R8 核心主控：
-  - 16MB Flash 
+  - 16MB Flash
   - 8MB PSRAM
   - 2.4 GHz Wi-Fi
 - 4.7" 电子墨水屏 960×540 分辨率

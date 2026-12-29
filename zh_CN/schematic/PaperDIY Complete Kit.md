@@ -434,6 +434,6 @@ J2 microSD 卡座的 DAT0/MISO Pin7、DAT3/CS Pin2、CLK/SCK Pin5、CMD/MOSI Pin
 
 源文档：`zh_CN/core/PaperDIY_Complete_Kit.md`
 
-源文档 SHA-256：`e736252df040b7031982ad1c76db9841b13574701ed381b173186422c539e4e7`
+源文档 SHA-256：`00165f0e84975cd005443898a08e7a409483bf747cbb730515becdb4de9a0d64`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*

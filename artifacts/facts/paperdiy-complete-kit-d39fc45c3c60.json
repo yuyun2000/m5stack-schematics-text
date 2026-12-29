@@ -6,8 +6,8 @@
     "product_name": "PaperDIY Complete Kit",
     "sku": "K159-B",
     "source_path": "core/PaperDIY_Complete_Kit.md",
-    "source_sha256": "e736252df040b7031982ad1c76db9841b13574701ed381b173186422c539e4e7",
-    "input_sha256": "04a83ab5e58db6ece12a692cc826be5c029d7acaa17b6891afaf3643466bb15c"
+    "source_sha256": "00165f0e84975cd005443898a08e7a409483bf747cbb730515becdb4de9a0d64",
+    "input_sha256": "20cdabb784c81d3153b4bfc1aa595fddd2351eedcfa010467e15d80af89a9982"
   },
   "schematic_assets": [
     {

@@ -34,7 +34,7 @@ Stamp Timer Power2（S021）是以 U7 PY32_PMIC 电源管理控制器为核心�
 | U5 | LGS4056HDA | VBAT 线性锂电池充电控制器 | 图 566a5f4a5e33 / 第 1 页 / BAT Charge 区：U5、LGS4056HDA、VCC/BAT/PROG/CE/CHRG 引脚 |
 | U7 | PY32_PMIC | 电源管理控制器，负责电源使能、ADC 检测、I2C、唤醒/IRQ 与按键/BOOT 信号 | 图 566a5f4a5e33 / 第 1 页 / Logic Contor 区：U7、PY32_PMIC 符号及全部引脚网络 |
 | J1 / J2 | 未标注 | 2×14 邮票孔连接器，引出控制、GPIO、I2C 与各电源网络 | 图 566a5f4a5e33 / 第 1 页 / Stamp Hole Pinmap：J1 第 1~14 脚与 J2 第 15~28 脚 |
-| Q1 | CJ3134KFK | EXT_5V_EN 控制路径中的 MOS 管 | 图 566a5f4a5e33 / 第 1 页 / Main PowerPath：Q1、CJ3134KFK、EXT_5V_EN、R3 与 R5 |
+| Q1 | CJ3134K KF | EXT_5V_EN 控制路径中的 MOS 管 | 图 566a5f4a5e33 / 第 1 页 / Main PowerPath：Q1、CJ3134K KF、EXT_5V_EN、R3 与 R5 |
 | Q2 / Q4 | 未标注 | VBAT_ADC_EN 控制 VBAT 采样支路的两只开关管 | 图 566a5f4a5e33 / 第 1 页 / ADC Sample 区左侧：Q2、Q4、VBAT_ADC_EN、R7、R22 |
 | L1 | 2.2uH | U6 降压转换器的功率电感 | 图 566a5f4a5e33 / 第 1 页 / DCDC OUT 区上部：L1 2.2uH 连接 U6 SW 与 3V3_DCDC_OUT |
 | L2 | FTC201210S1R5MBCA | U8 升压转换器的功率电感 | 图 566a5f4a5e33 / 第 1 页 / DCDC OUT 区下部：L2 型号连接 SYS_VBUS 与 U8 LX |
@@ -326,6 +326,6 @@ U5 的 PROG(2) 接 R17=5.1K/1% 到地，并经 R8=2.2K/1% 连接 CHG_PROG；CHG_
 
 源文档：`zh_CN/stamp/Stamp_Timer_Power2.md`
 
-源文档 SHA-256：`930f168740cb1c03a3fef8354fe3147e52ccd05b68567b1faf998051854e243c`
+源文档 SHA-256：`f20b6cc3ef55ebb1c90b97fb81fcbccfd7d2d7354fc6a5d5c2a4295944ed99b1`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*

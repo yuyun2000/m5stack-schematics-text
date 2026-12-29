@@ -6,8 +6,8 @@
     "product_name": "PaperDIY Assembly Kit",
     "sku": "K159",
     "source_path": "core/PaperDIY_Assembly_Kit.md",
-    "source_sha256": "d71c2ba326f44002bbac11d6d483df2940b4ba624c23eb7a79bf1ea05a47e996",
-    "input_sha256": "a7096e918b9978cc20b33503fe8fd425f9a22e2432dfc5c8d16de7a23d2e631d"
+    "source_sha256": "11caa12f2443550ce08dcf9398aa91e0c839e9b8ea130b2d4f8bc0faf02e8083",
+    "input_sha256": "2bad03ed463cfc1f4b68ac7fa72d67867074d6e1ccccc57b011542e4a906bcb4"
   },
   "schematic_assets": [
     {

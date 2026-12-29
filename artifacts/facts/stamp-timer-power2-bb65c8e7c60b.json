@@ -6,8 +6,8 @@
     "product_name": "Stamp Timer Power2",
     "sku": "S021",
     "source_path": "stamp/Stamp_Timer_Power2.md",
-    "source_sha256": "930f168740cb1c03a3fef8354fe3147e52ccd05b68567b1faf998051854e243c",
-    "input_sha256": "7f2f91f39efaf2e4349f16ee0df1886b35829844d348b186378f137f69bbd978"
+    "source_sha256": "f20b6cc3ef55ebb1c90b97fb81fcbccfd7d2d7354fc6a5d5c2a4295944ed99b1",
+    "input_sha256": "803da5570ae06669be49b03c53b6c455b65bb2b95170b8a6a797e16d8c2f5589"
   },
   "schematic_assets": [
     {
@@ -217,13 +217,13 @@
     },
     {
       "reference": "Q1",
-      "part_number": "CJ3134KFK",
+      "part_number": "CJ3134K KF",
       "role": "EXT_5V_EN 控制路径中的 MOS 管",
       "evidence": [
         {
           "asset_sha256": "566a5f4a5e3303e6fc0780206bec04ef053f739c427f43d19afbab3da7e27990",
           "page": 1,
-          "locator": "Main PowerPath：Q1、CJ3134KFK、EXT_5V_EN、R3 与 R5"
+          "locator": "Main PowerPath：Q1、CJ3134K KF、EXT_5V_EN、R3 与 R5"
         }
       ]
     },

@@ -5,14 +5,14 @@
   "results": [
     {
       "backup": null,
-      "draft_action": "create",
+      "draft_action": "unchanged",
       "dry_run": false,
       "errors": [],
       "needs_review": 2,
       "product_id": "stamp-timer-power2-bb65c8e7c60b",
       "product_name": "Stamp Timer Power2",
-      "publish_action": "create",
-      "sha256": "0963fb92a36635221dfd3544dd72aaede7537e46c7d2cd06797446e9091548a9",
+      "publish_action": "unchanged",
+      "sha256": "36f3a118c014860a49808f27bd98f05100b8a4d0979621edeab5d250727367be",
       "status": "valid",
       "uncertain_facts": 2
     }
