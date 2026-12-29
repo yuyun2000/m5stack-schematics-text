@@ -6,8 +6,8 @@
     "product_name": "StickS3",
     "sku": "K150",
     "source_path": "core/StickS3.md",
-    "source_sha256": "856b0b11c6666e27e964ab015a3f40851ded9c11967b05790031d1bad3162ab5",
-    "input_sha256": "813aedb640b0be5b9b8a4b69b3fa5fd1449976b57c2e2c0a8c16005f8a4eed2b"
+    "source_sha256": "5fc0ee1fa1793237a25fc7d8f6ffa8829620c60c446e09e18c1681931633aeea",
+    "input_sha256": "8389f859ef9793b80e5ef549d09df0d7386d9e928a5edf2330691ebc815822cd"
   },
   "schematic_assets": [
     {
@@ -528,16 +528,32 @@
       "id": "interface.hat2-bus",
       "category": "interface",
       "subject": "Hat2 16 针外部接口",
-      "statement": "CN2 的 1-16 脚为 GND、BOOT_OUT、5V_VBUS、EXT_GPIO1、EXT_GPIO8、EXT_BAT、SYS_3V3、5V_IN、EXT_GPIO3、EXT_GPIO2、EXT_GPIO44、EXT_GPIO43、EXT_GPIO7、EXT_GPIO6、EXT_GPIO4、EXT_GPIO5。",
+      "statement": "CN2 的图纸脚号从 1 到 16 依次为GND、5V_VBUS、BOOT_OUT、EXT_GPIO1、EXT_GPIO8、EXT_BAT、SYS_3V3、5V_IN、EXT_GPIO3、EXT_GPIO2、EXT_GPIO44、EXT_GPIO43、EXT_GPIO7、EXT_GPIO6、EXT_GPIO4、EXT_GPIO5。其中第 2 脚沿折线接 5V_VBUS，第 3 脚为 BOOT_OUT。面向图纸符号，左列自上而下为 1 至 8，右列自上而下为 16 至 9。产品页 Hat2-Bus 表右列自上而下的行号 9 至 16 不能直接当作 CN2 的脚号。",
       "confidence": "confirmed",
       "attributes": {
-        "pinout": "1:GND,2:BOOT_OUT,3:5V_VBUS,4:EXT_GPIO1,5:EXT_GPIO8,6:EXT_BAT,7:SYS_3V3,8:5V_IN,9:EXT_GPIO3,10:EXT_GPIO2,11:EXT_GPIO44,12:EXT_GPIO43,13:EXT_GPIO7,14:EXT_GPIO6,15:EXT_GPIO4,16:EXT_GPIO5"
+        "reference": "CN2",
+        "pin1": "GND",
+        "pin2": "5V_VBUS",
+        "pin3": "BOOT_OUT",
+        "pin4": "EXT_GPIO1",
+        "pin5": "EXT_GPIO8",
+        "pin6": "EXT_BAT",
+        "pin7": "SYS_3V3",
+        "pin8": "5V_IN",
+        "pin9": "EXT_GPIO3",
+        "pin10": "EXT_GPIO2",
+        "pin11": "EXT_GPIO44",
+        "pin12": "EXT_GPIO43",
+        "pin13": "EXT_GPIO7",
+        "pin14": "EXT_GPIO6",
+        "pin15": "EXT_GPIO4",
+        "pin16": "EXT_GPIO5"
       },
       "evidence": [
         {
           "asset_sha256": "a3253ca2ff5abc4087ca15b9ddbc959051760022144557feee9eaf6f3df1058f",
           "page": 1,
-          "locator": "B3-C4 CN2 2x8 Hat2 排针 1-16 脚"
+          "locator": "B3-C4 CN2，两列编号、2 脚折线与 3 脚网络标签"
         }
       ]
     },
@@ -545,17 +561,21 @@
       "id": "interface.grove",
       "category": "interface",
       "subject": "HY2.0-4P Grove 接口",
-      "statement": "J3 CON4 的 1-4 脚为 GROVE_5V、GROVE_G9、GROVE_G10、GND，G9/G10 与 5V 分别由 TVS1/TVS2/TVS3 ESDS311 保护。",
+      "statement": "J3 CON4 的 1 至 4 脚依次为 GND、GROVE_5V、GROVE_G9、GROVE_G10。图纸符号从上到下的脚号为 4、3、2、1。TVS1 接 GROVE_G10，TVS2 接 GROVE_G9，型号均为 ESDS311。",
       "confidence": "confirmed",
       "attributes": {
-        "pinout": "1:GROVE_5V,2:GROVE_G9,3:GROVE_G10,4:GND",
-        "esd": "TVS1:G10,TVS2:G9,TVS3:GROVE_5V"
+        "reference": "J3",
+        "pin1": "GND",
+        "pin2": "GROVE_5V",
+        "pin3": "GROVE_G9",
+        "pin4": "GROVE_G10",
+        "esd": "TVS1:G10,TVS2:G9"
       },
       "evidence": [
         {
           "asset_sha256": "7331f0025c716c03ef50cbcee8eb7d2e57c3babcfa096297e3b54115b7e737d3",
           "page": 1,
-          "locator": "C2 GROVE 区域 J3、GROVE_G9/G10/5V 与 TVS1-TVS3"
+          "locator": "C2 GROVE，J3 左侧四根引线、TVS1 和 TVS2"
         }
       ]
     },
