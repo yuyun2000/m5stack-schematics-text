@@ -11,7 +11,7 @@
 
 ## 概述
 
-Chain DualKey 以 U6 ESP32-S3FN8 为主控，使用 40MHz 主晶振和 32.768kHz RTC 晶振，GPIO19/GPIO20 直连 USB-C D-/D+，GPIO47/GPIO48 与 GPIO6/GPIO5 分别形成两路 Chain UART。电源由 USB VBUS 和电池经 AO3401A 路径汇入 VIN，U29 WL9005S5-33 生成 MCU_3V3；U5 TP4057 负责 VBAT 充电，U20 SY7088DGC 将 VBAT 升压到 VOUT。SW3/SW4 是两路低有效按键，Q27 驱动两颗 WS2812B-2020 的电源和数据，SW5 与分压网络提供 SWITCH_1/SWITCH_2 状态。原理图框图写 3.7V 200mAh，而正文写 350mAh，电池容量必须按版本/BOM 复核。
+Chain DualKey 以 U6 ESP32-S3FN8 为主控，使用 40MHz 主晶振和 32.768kHz RTC 晶振，GPIO19/GPIO20 直连 USB-C D-/D+，GPIO47/GPIO48 与 GPIO6/GPIO5 分别形成两路 Chain UART。电源由 USB VBUS 和电池经 AO3401A 路径汇入 VIN，U29 WL9005S5-33 生成 MCU_3V3；U5 TP4057 负责 VBAT 充电，U20 SY7088DGC 将 VBAT 升压到 VOUT。SW3/SW4 是两路低有效按键，Q27 驱动两颗 WS2812B-2020 的电源和数据，SW5 与分压网络提供 SWITCH_1/SWITCH_2 状态。C147 的产品规格与当前网页概览图均标示 350mAh，另见 PDF 标注差异。
 
 ## 检索关键词
 
@@ -46,7 +46,7 @@ Chain DualKey 以 U6 ESP32-S3FN8 为主控，使用 40MHz 主晶振和 32.768kHz
 USB-C 提供 VBUS 和 D+/D-，电池与 USB 电源经切换后由 U29 生成 MCU_3V3；U6 ESP32-S3FN8 连接双按键、双 WS2812B、三挡开关 ADC、两路 Chain UART、调试和射频/时钟网络。U5 TP4057 连接 VBUS/VBAT，U20 SY7088DGC 将 VBAT 升压为 VOUT。
 
 - 参数与网络：`mcu=U6 ESP32-S3FN8`；`usb=U25 USB-C`；`ldo=U29 WL9005S5-33`；`charger=U5 TP4057`；`boost=U20 SY7088DGC`；`keys=SW3/SW4`；`rgb=LED1/LED2`；`chain_ports=U27/U28`
-- 证据：图 33f2d99c40de / 第 1 页 / 第 1 张第 1 页 Overview 系统框图; 图 602669f0d683 / 第 1 页 / 第 2 张第 1 页完整 Power 页; 图 68d899624de7 / 第 1 页 / 第 3 张第 1 页完整 MCU 页
+- 证据：图 83a6a456f5fc / 第 1 页 / 第 1 张第 1 页 Overview 系统框图; 图 602669f0d683 / 第 1 页 / 第 2 张第 1 页完整 Power 页; 图 68d899624de7 / 第 1 页 / 第 3 张第 1 页完整 MCU 页
 
 ## 核心器件
 
@@ -87,6 +87,13 @@ VBAT 经 U21 1.5uH 接 U20 SY7088DGC LX，U20 OUT pins7/8 输出 VOUT；FB pin5 
 - 参数与网络：`input=VBAT`；`inductor=U21 1.5uH`；`converter=U20 SY7088DGC`；`output=VOUT`；`feedback=R87 220KΩ,R88 68KΩ`；`output_caps=C85 100nF,C86 22uF`；`enable=VOUT_EN`
 - 证据：图 602669f0d683 / 第 1 页 / 第 2 张第 1 页 Boost 区 VBAT/U21/U20/R87/R88/C85/C86/VOUT
 
+### C147 电池标称容量
+
+Chain DualKey（C147）电池标称容量为 350mAh。当前网页 PNG 第 1 页 Overview 标注 Battery 3.7V 350mAh，与中、英、日文产品规格一致。
+
+- 参数与网络：`schematic_overview=3.7V 350mAh`；`product_document=350mAh`；`battery_connector=H2`；`resolved_capacity=350mAh`
+- 证据：图 83a6a456f5fc / 第 1 页 / 第 1 张第 1 页 Overview 中 Battery 3.7V 350mAh 方框
+
 ## 总线
 
 ### ESP32-S3 原生 USB
@@ -98,9 +105,9 @@ U25 的 A6/B6 DP1/DP2 汇合为 USB_DP 并连接 U6 GPIO20，A7/B7 DN1/DN2 汇�
 
 ### 两路 Chain UART
 
-UART1_TX 由 GPIO47 输出到 U27 pin1，UART1_RX 由 U27 pin2 经 R63 499Ω 到 GPIO48；UART2_TX 由 GPIO6 经 R64 499Ω 到 U28 pin2，UART2_RX 由 U28 pin1 接 GPIO5。U27/U28 pin3 均为 VOUT、pin4 均为 GND。
+按 SCH V1.5 的网络标签，GPIO47 经 R63 499Ω 接 U27 pin1 UART1_TX，GPIO48 直连 U27 pin2 UART1_RX；UART2_TX 由 GPIO6 经 R64 499Ω 到 U28 pin2，UART2_RX 由 U28 pin1 接 GPIO5。U27/U28 pin3 均为 VOUT、pin4 均为 GND。图纸网名不等于固件方向。官方 M5DualKey-UserDemo（6f8e3cca，chain_bus.h）和产品页采用 G48 TX、G47 RX，方向与图纸标签相反，实板版本待核。
 
-- 参数与网络：`uart1=GPIO47 TX -> U27 pin1; U27 pin2 RX -> R63 499Ω -> GPIO48`；`uart2=GPIO6 -> R64 499Ω -> U28 pin2 TX; U28 pin1 RX -> GPIO5`；`power=pin3 VOUT, pin4 GND`；`logic_level=MCU GPIO domain`
+- 参数与网络：`uart1=GPIO47 -> R63 499Ω -> U27 pin1 UART1_TX; U27 pin2 UART1_RX -> GPIO48`；`uart2=GPIO6 -> R64 499Ω -> U28 pin2 TX; U28 pin1 RX -> GPIO5`；`power=pin3 VOUT, pin4 GND`；`logic_level=MCU GPIO domain`
 - 证据：图 68d899624de7 / 第 1 页 / 第 3 张第 1 页左侧 UART 网络、R63/R64 与 U27/U28
 
 ## GPIO 与控制信号
@@ -195,12 +202,12 @@ VBAT 经 R61 510KΩ/R62 1MΩ 分压形成 ADC_BAT，并由 C28 100nF 对地；�
 | GPIO 与控制信号 | 双按键输入 | `key1=SW4 KEY_1 -> GPIO0`；`key2=SW3 KEY_2 -> GPIO17`；`pullups=R118/R117 10KΩ to MCU_3V3`；`active_level=low` |
 | GPIO 与控制信号 | SW5 三挡开关与关断控制 | `switch=SW5 K3-1311S-F1`；`power_control=VIN,PWR_EN through D2/D3`；`switch1=R59 510KΩ/R60 1MΩ -> GPIO8`；`switch2=R57 510KΩ/R58 1MΩ -> GPIO7` |
 | GPIO 与控制信号 | 双 WS2812 电源与数据控制 | `power_enable=GPIO40 PWR_2812 -> R8 -> Q27.2`；`data=GPIO21 WS2812_IN -> Q27.1 -> LED1 DI`；`chain=LED1 DO -> LED2 DI`；`last_output=LED2 DO NC`；`led_part=WS2812B-2020` |
-| 总线 | 两路 Chain UART | `uart1=GPIO47 TX -> U27 pin1; U27 pin2 RX -> R63 499Ω -> GPIO48`；`uart2=GPIO6 -> R64 499Ω -> U28 pin2 TX; U28 pin1 RX -> GPIO5`；`power=pin3 VOUT, pin4 GND`；`logic_level=MCU GPIO domain` |
+| 总线 | 两路 Chain UART | `uart1=GPIO47 -> R63 499Ω -> U27 pin1 UART1_TX; U27 pin2 UART1_RX -> GPIO48`；`uart2=GPIO6 -> R64 499Ω -> U28 pin2 TX; U28 pin1 RX -> GPIO5`；`power=pin3 VOUT, pin4 GND`；`logic_level=MCU GPIO domain` |
 | 调试与烧录 | H1 调试下载接口 | `header=H1`；`pinout=1 GND,2 GPIO0,3 CHIP_PU,4 U0RXD,5 U0TXD,6 MCU_3V3`；`chip_pu=R15 10KΩ,C25 1uF` |
 | 时钟 | ESP32-S3 主时钟与 RTC 时钟 | `main=X1 40MHz, L6 10nH, C17/C18 12pF`；`rtc=X3 32.768kHz, C29/C90 22pF`；`rtc_resistor=R114 NC` |
 | 射频 | ESP32-S3 射频匹配网络 | `mcu_pin=LNA_IN`；`series_inductors=L4 2.4nH,L5 2nH`；`shunt_caps=C23 1.8pF,C24 2pF`；`optional_caps=C26/C27 NC`；`antenna_reference=null` |
 | 内存与 Flash | ESP32-S3FN8 集成 Flash 容量 | `mcu=ESP32-S3FN8`；`documented_flash=8MB`；`external_flash=null`；`schematic_note=SPICS1 and IO33-IO37 connect to OSPI PSRAM and are not available for other use` |
-| 电源 | 电池容量版本冲突 | `schematic_overview=3.7V 200mAh`；`product_document=350mAh`；`battery_connector=H2`；`resolved_capacity=null` |
+| 电源 | C147 电池标称容量 | `schematic_overview=3.7V 350mAh`；`product_document=350mAh`；`battery_connector=H2`；`resolved_capacity=350mAh` |
 | 电源 | 充电、升压与低功耗性能 | `charger=TP4057 with R6 5.1KΩ`；`boost=SY7088DGC with R87/R88`；`charge_current=null`；`termination_voltage=null`；`vout_current=null`；`efficiency=null`；`measured_currents=null` |
 | 射频 | Wi-Fi/BLE 天线实现与性能 | `radio=ESP32-S3FN8`；`matching=L4/L5/C23/C24`；`antenna=null`；`connector=null`；`test_point=null`；`rf_performance=null` |
 | 其他事实 | 正文中的 USB/BLE HID 与 Web 配置功能 | `documented_features=USB HID,BLE HID,AP,Web configuration,macro keyboard`；`firmware_version=null`；`usb_stack=null`；`ble_profile=null` |
@@ -208,12 +215,11 @@ VBAT 经 R61 510KΩ/R62 1MΩ 分压形成 ADC_BAT，并由 C28 100nF 对地；�
 ## 待确认事项
 
 - `memory.documented-integrated-flash`：原理图明确标 U6 为 ESP32-S3FN8，正文写 8MB Flash；图中没有独立 Flash 器件或容量字段，且仅注释 SPICS1/IO33-IO37 连接 OSPI PSRAM 并不可作其他用途。（证据：图 68d899624de7 / 第 1 页 / 第 3 张第 1 页 U6 型号与下方 OSPI PSRAM 注释）
-- `power.battery-capacity-conflict`：第 1 页 Overview 框图标注 Battery 3.7V 200mAh，而产品正文标注 350mAh 锂电池；两处容量不一致，当前量产电池容量无法确定。（证据：图 33f2d99c40de / 第 1 页 / 第 1 张第 1 页 Overview 中 Battery 3.7V 200mAh 方框）
 - `power.electrical-performance`：原理图给出 TP4057、SY7088DGC、反馈/设定电阻和电源路径，但未标注量产充电电流、终止电压、VOUT 额定电流、转换效率、温升或正文所列待机/深睡/USB 电流的测试条件。（证据：图 602669f0d683 / 第 1 页 / 第 2 张第 1 页 TP4057 Charge 与 SY7088DGC Boost 电路）
-- `rf.antenna-implementation`：Overview 以 Wi-Fi 图标表示无线连接，MCU 页只画出 LNA_IN 匹配网络，没有天线位号、PCB 天线形状、连接器、射频测试点或 2.4GHz 性能参数，因此天线实现与认证状态无法确认。（证据：图 33f2d99c40de / 第 1 页 / 第 1 张第 1 页 Overview ESP32-S3FN8 上方 Wi-Fi 图标; 图 68d899624de7 / 第 1 页 / 第 3 张第 1 页 LNA_IN 匹配网络，图中无天线位号）
-- `other.documented-firmware-features`：正文描述 USB/BLE HID、AP 热点、Web 配置和宏键盘固件；原理图只确认 ESP32-S3、USB、按键、RGB 和无线射频硬件连接，不能证明具体固件版本、协议行为或功能映射。（证据：图 33f2d99c40de / 第 1 页 / 第 1 张第 1 页 Overview 仅显示 USB/Wi-Fi/KEY/WS2812/UART 功能框）
+- `rf.antenna-implementation`：Overview 以 Wi-Fi 图标表示无线连接，MCU 页只画出 LNA_IN 匹配网络，没有天线位号、PCB 天线形状、连接器、射频测试点或 2.4GHz 性能参数，因此天线实现与认证状态无法确认。（证据：图 83a6a456f5fc / 第 1 页 / 第 1 张第 1 页 Overview ESP32-S3FN8 上方 Wi-Fi 图标; 图 68d899624de7 / 第 1 页 / 第 3 张第 1 页 LNA_IN 匹配网络，图中无天线位号）
+- `other.documented-firmware-features`：正文描述 USB/BLE HID、AP 热点、Web 配置和宏键盘固件；原理图只确认 ESP32-S3、USB、按键、RGB 和无线射频硬件连接，不能证明具体固件版本、协议行为或功能映射。（证据：图 83a6a456f5fc / 第 1 页 / 第 1 张第 1 页 Overview 仅显示 USB/Wi-Fi/KEY/WS2812/UART 功能框）
 - `review.flash-capacity`：请用 ESP32-S3FN8 料号定义或实机读取确认 C147 的集成 Flash 容量是否为 8MB，并澄清图中 OSPI PSRAM 注释。；原因：容量来自正文和型号后缀，原理图没有独立容量字段，且 PSRAM 注释需结合芯片版本解释。
-- `review.battery-capacity`：C147 当前量产 BOM 的电池是 3.7V 200mAh 还是 350mAh？；原因：Overview 原理图与产品正文容量直接冲突。
+- `review.battery-capacity`：下载版 PDF 的 Overview 标注何时与网页 PNG 同步？；原因：产品页链接的 PDF 第一页仍显示旧容量。标称规格以现行产品表和网页 PNG 的 350mAh 为准。
 - `review.power-performance`：TP4057 充电电流/终止条件、SY7088DGC VOUT 电压与额定电流、转换效率和各低功耗电流的测试条件是什么？；原因：原理图连接不足以证明整机性能与热边界。
 - `review.rf-antenna`：C147 使用何种 PCB 天线或外部天线，匹配值、辐射性能和认证测试结果是什么？；原因：资源只有 LNA_IN 匹配网络，没有天线本体或射频指标。
 - `review.firmware-features`：C147 当前出厂固件版本实际支持哪些 USB/BLE HID、AP/Web 配置和宏键盘功能？；原因：软件功能不能由原理图独立验证。
@@ -222,7 +228,7 @@ VBAT 经 R61 510KΩ/R62 1MΩ 分压形成 ADC_BAT，并由 C28 100nF 对地；�
 
 | 资源 | 页码 | SHA-256 | 原始地址 |
 | --- | --- | --- | --- |
-| 1 | 1 | `33f2d99c40de8917f12e3c22e454daaf079fc76ed91f7eb3ef5e613cb61bcb1e` | `https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1176/Chain_DualKey_SCH_V1.5_20250725_2025_07_25_16_06_51_page_01.png` |
+| 1 | 1 | `83a6a456f5fc5068fe9b4415cea6342105dbc8bca02b41f7b9269c2dad495ec3` | `https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1176/Chain_DualKey_SCH_V1.5_20250725_2025_07_25_16_06_51_page_01.png` |
 | 2 | 1 | `602669f0d68313d37ad6de060fc6b1dafb9a35dfc885114668f1bf5c2c3f7255` | `https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1176/Chain_DualKey_SCH_V1.5_20250725_2025_07_25_16_06_51_page_02.png` |
 | 3 | 1 | `68d899624de7431af7fb9a7cfe0fd50e4dd530000de8c8e146f6d70e54f6294a` | `https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1176/Chain_DualKey_SCH_V1.5_20250725_2025_07_25_16_06_51_page_03.png` |
 
@@ -230,6 +236,6 @@ VBAT 经 R61 510KΩ/R62 1MΩ 分压形成 ADC_BAT，并由 C28 100nF 对地；�
 
 源文档：`zh_CN/chain/Chain_DualKey.md`
 
-源文档 SHA-256：`d813d86181395d7b2ed5392395f106dafdd0eff59f14f80a13d4a51ec4a26279`
+源文档 SHA-256：`89b3b0972cb3c72065d3aca24ac26a290d4051e345de133a1e1e684aa3cd5e2e`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*
