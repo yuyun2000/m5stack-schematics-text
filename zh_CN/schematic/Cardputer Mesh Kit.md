@@ -85,16 +85,16 @@ Cap 板 U3 JW5712 以 +5V/+5VOUT 为输入，经 L2 WPN201610U2R2MT 生成 VDD_3
 
 ### Cardputer-Adv HY2.0 I2C 接口
 
-J2 HY-2.0_IIC 的 1–4 脚依次为 IIC_SCL/G1、IIC_SDA/G0、VCC、GND；SCL/SDA 由 R3/R10 10 kΩ 上拉到 3.3 V，VCC 通过 SW2 在 +5VOUT 与 +5VIN 间选择。
+主板 J2（HY2.0-4P Grove）pin1 为 IIC_SCL，网络 GI（字母 I）接 M1 的 G1（GPIO1），pin2 为 IIC_SDA，网络 GO（字母 O）接 M1 的 G2（GPIO2）。pin3 为 VCC，pin4 为 GND。SCL/SDA 由 R3/R10 10 kΩ 上拉到 3.3 V，VCC 通过 SW2 在 +5VOUT 与 +5VIN 间选择。
 
-- 参数与网络：`pinout=1:SCL/G1,2:SDA/G0,3:VCC,4:GND`；`pullups=R3=10k,R10=10k`；`power_selector=SW2:+5VOUT/+5VIN`
-- 证据：图 b721dfa2ce19 / 第 1 页 / C3-C4 SW2、+5VGrove、R3/R10、D6-D8 与 J2 HY-2.0_IIC
+- 参数与网络：`reference=J2`；`pin1=GI / IIC_SCL / GPIO1`；`pin2=GO / IIC_SDA / GPIO2`；`pin3=VCC selected by SW2`；`pin4=GND`；`pullups=R3=10k,R10=10k`；`power_selector=SW2:+5VOUT/+5VIN`
+- 证据：图 b721dfa2ce19 / 第 1 页 / C3-C4 SW2、+5VGrove、R3/R10、D6-D8 与 J2 HY-2.0_IIC，沿 GI、GO 至 M1 第 1、2 脚 G1、G2
 
 ### Cardputer-Adv EXT 2.54-14P
 
-P3 的 1–14 脚依次为 RESET/G3、INT/G4、BUSY/G6、SCK/G40、MOSI/G14、MISO/G39、CS/G5、GPS-TX/G15、GPS-RX/G13、SCL/G9、SDA/G8、5VOUT、GND、5VIN。
+按主板原理图 P3 符号编号，pin1 为 G3 RESET，pin2 为 G4 INT，pin3 为 G6 BUSY，pin4 为 G40 SCK，pin5 为 G14 MOSI，pin6 为 G39 MISO，pin7 为 G5 CS，pin8 为 G15 GPS-TX，pin9 为 G13 GPS-RX，pin10 为 G9 SCL，pin11 为 G8 SDA，pin12 为 +5VOUT，pin13 为 GND，pin14 为 +5VIN。图中左列自上而下为 1 至 7，右列为 14 至 8。产品页 EXT 双排表按行编号，核对时请按信号名对应。
 
-- 参数与网络：`reference=P3`；`pinout=1:RESET/G3,2:INT/G4,3:BUSY/G6,4:SCK/G40,5:MOSI/G14,6:MISO/G39,7:CS/G5,8:GPS-TX/G15,9:GPS-RX/G13,10:SCL/G9,11:SDA/G8,12:5VOUT,13:GND,14:5VIN`
+- 参数与网络：`reference=P3`；`pin1=G3 RESET`；`pin2=G4 INT`；`pin3=G6 BUSY`；`pin4=G40 SCK`；`pin5=G14 MOSI`；`pin6=G39 MISO`；`pin7=G5 CS`；`pin8=G15 GPS-TX`；`pin9=G13 GPS-RX`；`pin10=G9 SCL`；`pin11=G8 SDA`；`pin12=+5VOUT`；`pin13=GND`；`pin14=+5VIN`
 - 证据：图 6f970d99f036 / 第 1 页 / B2-C3 P3 HDR-SMD_14P-P2.54 两侧 1–14 脚网络
 
 ### Stamp-S3A LCD 接口
@@ -113,9 +113,9 @@ J2 USB Type-C 的 D- 与 D+ 经 L5 共模器件连接 ESP32-S3FN8 GPIO19/USB_DU_
 
 ### Cap LoRa-1262 14 Pin 接口
 
-Cap 板 P1 的 1–14 脚依次为 GPS-TX/G15、GPS-RX/G13、SCL/G1、SDA/G0、5VOUT、GND、5VIN、RST/G3、IRQ/G4、BUSY/G6、SCK/G40、MOSI/G14、MISO/G39、NSS/G5，与 Cardputer-Adv P3 信号逐项对应。
+Cap 板 P1 的 1–14 脚依次为 GPS-TX/G15、GPS-RX/G13、SCL/GI、SDA/GO、5VOUT、GND、5VIN、RST/G3、IRQ/G4、BUSY/G6、SCK/G40、MOSI/G14、MISO/G39、NSS/G5。GI、GO 是扩展板网络名。P1 与主板 P3 的符号编号不同，须按信号名核对。
 
-- 参数与网络：`reference=P1`；`pinout=1:GPS-TX/G15,2:GPS-RX/G13,3:SCL/G1,4:SDA/G0,5:5VOUT,6:GND,7:5VIN,8:RST/G3,9:IRQ/G4,10:BUSY/G6,11:SCK/G40,12:MOSI/G14,13:MISO/G39,14:NSS/G5`
+- 参数与网络：`reference=P1`；`pin1=GPS-TX/G15`；`pin2=GPS-RX/G13`；`pin3=SCL/GI`；`pin4=SDA/GO`；`pin5=5VOUT`；`pin6=GND`；`pin7=5VIN`；`pin8=RST/G3`；`pin9=IRQ/G4`；`pin10=BUSY/G6`；`pin11=SCK/G40`；`pin12=MOSI/G14`；`pin13=MISO/G39`；`pin14=NSS/G5`
 - 证据：图 ca8220583ff6 / 第 1 页 / D3-D4 P1 HDR-SMD_14P-P2.54 两侧 1–14 脚网络; 图 6f970d99f036 / 第 1 页 / B2-C3 Cardputer-Adv P3 对应信号表
 
 ### Cap LoRa-1262 Grove 接口
@@ -251,8 +251,8 @@ SX1262 的 SX_RFO/SX_RFIP/SX_RFIN 经 U3 0900FM15K0039 形成 SX_SRFI/SX_SRFO，
 | 模拟电路 | 电池电压监测 | `adc_gpio=G10`；`upper_resistor=R8 100k`；`lower_resistor=R12 100k`；`filter_capacitor=C10 100nF` |
 | GPIO 与控制信号 | EN、Boot 与红外发射 | `reset_button=BTN1/EN`；`boot_button=BTN2/G0`；`pullups=R15=10k,R18=10k`；`esd=D4,D5 PESDNC2FD3V3B`；`ir_gpio=G44`；`ir_resistor=R14 22R` |
 | 存储 | Cardputer-Adv microSD | `chip_select=G12`；`mosi=G14`；`clock=G40`；`miso=G39`；`series_resistors=R19-R22 33R`；`protection=D9-D12 PESDNC2FD3V3B` |
-| 接口 | Cardputer-Adv HY2.0 I2C 接口 | `pinout=1:SCL/G1,2:SDA/G0,3:VCC,4:GND`；`pullups=R3=10k,R10=10k`；`power_selector=SW2:+5VOUT/+5VIN` |
-| 接口 | Cardputer-Adv EXT 2.54-14P | `reference=P3`；`pinout=1:RESET/G3,2:INT/G4,3:BUSY/G6,4:SCK/G40,5:MOSI/G14,6:MISO/G39,7:CS/G5,8:GPS-TX/G15,9:GPS-RX/G13,10:SCL/G9,11:SDA/G8,12:5VOUT,13:GND,14:5VIN` |
+| 接口 | Cardputer-Adv HY2.0 I2C 接口 | `reference=J2`；`pin1=GI / IIC_SCL / GPIO1`；`pin2=GO / IIC_SDA / GPIO2`；`pin3=VCC selected by SW2`；`pin4=GND`；`pullups=R3=10k,R10=10k`；`power_selector=SW2:+5VOUT/+5VIN` |
+| 接口 | Cardputer-Adv EXT 2.54-14P | `reference=P3`；`pin1=G3 RESET`；`pin2=G4 INT`；`pin3=G6 BUSY`；`pin4=G40 SCK`；`pin5=G14 MOSI`；`pin6=G39 MISO`；`pin7=G5 CS`；`pin8=G15 GPS-TX`；`pin9=G13 GPS-RX`；`pin10=G9 SCL`；`pin11=G8 SDA`；`pin12=+5VOUT`；`pin13=GND`；`pin14=+5VIN` |
 | 总线 | 56 键矩阵键盘 | `controller=TCA8418RTWR`；`matrix=7x8`；`keys=56`；`sda=G8`；`scl=G9`；`interrupt=G11`；`pullups=R35-R37 3.3k` |
 | 总线地址 | 键盘控制器 I2C 地址 | `part_number=TCA8418RTWR`；`i2c_address=0x34` |
 | 传感器 | BMI270 IMU | `part_number=BMI270`；`sda=G8`；`scl=G9`；`sdo_pullup=R43 3.3k`；`i2c_address=0x69` |
@@ -262,7 +262,7 @@ SX1262 的 SX_RFO/SX_RFIP/SX_RFIN 经 U3 0900FM15K0039 形成 SX_SRFI/SX_SRFO，
 | GPIO 与控制信号 | Stamp-S3A RGB LED 与用户键 | `rgb_led=U3 WS2812`；`rgb_data=GPIO21/SK_DIN`；`user_button=S1/GPIO0`；`button_pullup=R4 10k` |
 | 电源 | Stamp-S3A 模组电源 | `converter=U4 JW5712`；`input=VIN_5V`；`output=VDD_3V3`；`inductor=L4 MWTC201608S2R2`；`output_current_a=0-0.6` |
 | 接口 | Stamp-S3A USB Type-C | `connector=J2 USB-TYPEC`；`usb_d_minus=GPIO19`；`usb_d_plus=GPIO20`；`cc_resistors=R1=5.1k,R2=5.1k`；`fuse=F1 6V/1A/PPTC` |
-| 接口 | Cap LoRa-1262 14 Pin 接口 | `reference=P1`；`pinout=1:GPS-TX/G15,2:GPS-RX/G13,3:SCL/G1,4:SDA/G0,5:5VOUT,6:GND,7:5VIN,8:RST/G3,9:IRQ/G4,10:BUSY/G6,11:SCK/G40,12:MOSI/G14,13:MISO/G39,14:NSS/G5` |
+| 接口 | Cap LoRa-1262 14 Pin 接口 | `reference=P1`；`pin1=GPS-TX/G15`；`pin2=GPS-RX/G13`；`pin3=SCL/GI`；`pin4=SDA/GO`；`pin5=5VOUT`；`pin6=GND`；`pin7=5VIN`；`pin8=RST/G3`；`pin9=IRQ/G4`；`pin10=BUSY/G6`；`pin11=SCK/G40`；`pin12=MOSI/G14`；`pin13=MISO/G39`；`pin14=NSS/G5` |
 | 电源 | Cap LoRa-1262 3.3 V 电源 | `converter=U3 JW5712`；`input=+5V/+5VOUT`；`output=VDD_3V3`；`inductor=L2 WPN201610U2R2MT`；`output_current_a=0-0.6` |
 | 总线 | Cap PI4IOE5V6408 控制 | `part_number=PI4IOE5V6408ZTAEX`；`scl=SCL`；`sda=SDA`；`optional_pullups=R5/R6 10k NC`；`p0=BYPASS`；`p1=SHUT_DOWN` |
 | 射频 | Cap GNSS 接口与射频链 | `gnss_module=M2 GP-02`；`uart_tx=G15`；`uart_rx=G13`；`antenna=J1 ANT181804`；`lna=U1 MAX2659`；`matching=C5 470pF,L1 6.8nH` |
@@ -293,6 +293,6 @@ SX1262 的 SX_RFO/SX_RFIP/SX_RFIN 经 U3 0900FM15K0039 形成 SX_SRFI/SX_SRFO，
 
 源文档：`zh_CN/core/Cardputer_Mesh_Kit.md`
 
-源文档 SHA-256：`785843898ccaafa174eed5ca7b141d838c71004bfd1e8ccf3767fd04f5a2d6b6`
+源文档 SHA-256：`6825d36f26c1b6cd2020bc4f8f79d7dc8118d9724ac5b1ebfab1655c93a51967`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*
