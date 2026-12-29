@@ -15,7 +15,7 @@ NanoH2 v0.0.3 以 ESP32-H2FH4S 为主控，USB Type-C 数据线直连片上 USB�
 
 ## 检索关键词
 
-`NanoH2`、`C149`、`v0.0.3`、`ESP32-H2FH4S`、`ESP32-H2`、`ESP32-C6FH4`、`USB Type-C`、`TYPEC-304S-ACP16`、`AW32901FCR`、`JW5712`、`MWTC201608S2R2`、`VDD_3V3`、`ANT016008LCS2442MA2`、`32MHz`、`HY-2.0`、`GPIO1`、`GPIO2`、`GPIO9`、`GPIO10 RGBPWR`、`GPIO11 RGB`、`AW35122FDR`、`WS2812`、`GPIO3 IR`、`GPIO4 Blue LED`、`PESDNC2FD3V3B`、`Zigbee`、`Thread`、`Matter`
+`NanoH2`、`C149`、`v0.0.3`、`ESP32-H2FH4S`、`ESP32-H2`、`USB Type-C`、`TYPEC-304S-ACP16`、`AW32901FCR`、`JW5712`、`MWTC201608S2R2`、`VDD_3V3`、`ANT016008LCS2442MA2`、`32MHz`、`HY-2.0`、`GPIO1`、`GPIO2`、`GPIO9`、`GPIO10 RGBPWR`、`GPIO11 RGB`、`AW35122FDR`、`WS2812`、`GPIO3 IR`、`GPIO4 Blue LED`、`PESDNC2FD3V3B`、`Zigbee`、`Thread`、`Matter`
 
 ## 主要器件
 
@@ -41,6 +41,15 @@ U3 原理图器件型号明确标为 ESP32-H2FH4S，CHIP_PU 经 R8 0 Ω 连接 E
 
 - 参数与网络：`reference=U3`；`part_number=ESP32-H2FH4S`；`enable=CHIP_PU to EN via R8 0R`；`usb_d_minus=GPIO26 USB_D_N`；`usb_d_plus=GPIO27 USB_D_P`；`rf=ANT`
 - 证据：图 b893c5d803b3 / 第 1 页 / B1-C2 SoC 区域 U3 ESP32-H2FH4S、R8、USB 与 ANT 引脚
+
+## 核心器件
+
+### NanoH2 主控与管脚映射表
+
+NanoH2（C149）v0.0.3 的 U3 为 ESP32-H2FH4S。现行中、英、日文产品页的管脚映射表均使用 ESP32-H2FH4S，与图纸 SoC 标题和 U3 标注一致。请以现行产品页为准，归档版表头已过时。
+
+- 参数与网络：`schematic=ESP32-H2FH4S`；`pinmap_header=ESP32-H2FH4S`；`product_page=https://docs.m5stack.com/zh_CN/core/NanoH2`
+- 证据：图 b893c5d803b3 / 第 1 页 / B1-C2 原理图标题 SoC:ESP32-H2FH4S 与 U3 ESP32-H2FH4S
 
 ## 电源
 
@@ -167,18 +176,16 @@ UTX、URX 和 EN 分别引出至 JP2、JP3 和 JP1 焊盘。
 | 电源 | RGB 电源门控 | `switch=U6 AW35122FDR`；`input=VDD_3V3`；`enable=GPIO10 RGBPWR`；`output=F3V3`；`capacitors=C1=10uF,C5=10uF` |
 | GPIO 与控制信号 | WS2812 RGB LED | `reference=U2`；`part_number=WS2812`；`supply=F3V3`；`data_input=GPIO11 RGB`；`data_output=NC` |
 | GPIO 与控制信号 | 红外与蓝色 LED | `ir=GPIO3-IR1-R1 22R-GND`；`blue_led=GPIO4-LED1-R9 22R-GND` |
-| 核心器件 | 源文档 SoC 型号冲突 | `schematic=ESP32-H2FH4S`；`source_description=ESP32-H2FH4S`；`source_pinmap_header=ESP32-C6FH4` |
+| 核心器件 | NanoH2 主控与管脚映射表 | `schematic=ESP32-H2FH4S`；`pinmap_header=ESP32-H2FH4S`；`product_page=https://docs.m5stack.com/zh_CN/core/NanoH2` |
 | 存储 | 4MB Flash 实现方式 | `source_document_capacity=4MB`；`schematic_soc=ESP32-H2FH4S`；`external_flash=not shown` |
 | 电源 | Grove 最大带载能力 | `source_document=DC 4.43V@2A,5min,25.2C`；`schematic_rail=J1 pin3 VBUS`；`input_protection=F1 6V/1A PTC and U4 AW32901FCR` |
 | 射频 | 红外发射距离 | `source_document=0deg:395cm,45deg:70cm,90deg:10cm`；`schematic_drive=GPIO3-IR1-R1 22R-GND`；`emitter_part_number=not specified` |
 
 ## 待确认事项
 
-- `component.soc-document-conflict`：正式原理图 U3 与源文档描述/规格均指向 ESP32-H2FH4S，但源文档管脚映射表表头写 ESP32-C6FH4；该表头是否为复制错误需确认。（证据：图 b893c5d803b3 / 第 1 页 / B1-C2 原理图标题 SoC:ESP32-H2FH4S 与 U3 ESP32-H2FH4S）
 - `storage.integrated-flash`：源文档标注 4MB Flash，原理图只绘制 U3 ESP32-H2FH4S 且没有独立 Flash 器件；Flash 是否集成于该封装及其实际容量需由器件资料或 BOM 确认。（证据：图 b893c5d803b3 / 第 1 页 / B1-C3 SoC 区域仅有 U3 ESP32-H2FH4S，无独立 Flash 器件）
 - `power.grove-load-limit`：源文档标注 Grove 最大带载 DC 4.43V@2A，并给出 5 分钟和 25.2℃ 条件；原理图只显示 J1 的 +5V/VBUS、AW32901FCR 和输入 PTC，未给出该性能限制的完整测试边界。（证据：图 b893c5d803b3 / 第 1 页 / A1-B4 F1/U4 VBUS 电源路径与 J1 Grove +5V 引脚）
 - `rf.ir-distance`：源文档给出 0°/45°/90° 下 395 cm/70 cm/10 cm 的红外距离，但原理图只显示 GPIO3、IR1 与 R1 22 Ω，未给出 IR1 具体料号、驱动电流公差和测试环境。（证据：图 b893c5d803b3 / 第 1 页 / D3-D4 IR1 仅标 IR，串联 R1 22R，未标料号或光学参数）
-- `review.soc-document-conflict`：NanoH2 源文档管脚映射表中的 ESP32-C6FH4 是否应更正为 ESP32-H2FH4S？；原因：正式原理图和源文档主体均为 ESP32-H2FH4S，只有管脚表表头出现 ESP32-C6FH4。
 - `review.integrated-flash`：U3 ESP32-H2FH4S 是否集成源文档所述 4MB Flash，实际容量如何由 BOM 或器件资料确认？；原因：原理图没有独立 Flash 器件，也未直接标注容量。
 - `review.grove-load-limit`：Grove DC 4.43V@2A 最大带载指标的输入电压、保护器件温升和持续时间边界是什么？；原因：原理图未给出性能测试条件，且输入路径含 6V/1A PTC 与 AW32901FCR。
 - `review.ir-distance`：NanoH2 红外距离指标所用 IR1 料号、电流、载波和环境条件是什么？；原因：原理图只标 IR1 与 R1 22 Ω，不能还原光学测试条件。
@@ -193,6 +200,6 @@ UTX、URX 和 EN 分别引出至 JP2、JP3 和 JP1 焊盘。
 
 源文档：`zh_CN/core/NanoH2.md`
 
-源文档 SHA-256：`130aceaba5160349ea0cc9e1b5085d9afa50a7bfa325ceedadf7968407ad471c`
+源文档 SHA-256：`a9aa2c8afcd8a234a85c6283acf577a9bf851eac5a8b77b1c7c439038372ba7e`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*

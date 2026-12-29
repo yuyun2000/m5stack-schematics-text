@@ -8,13 +8,13 @@
       "draft_action": "unchanged",
       "dry_run": false,
       "errors": [],
-      "needs_review": 3,
+      "needs_review": 1,
       "product_id": "hat-env-iii-5c419dff5145",
       "product_name": "Hat ENV-III",
       "publish_action": "unchanged",
-      "sha256": "f11bb9727338efa3bbe736aebf6c92f875b04b07af9985996d78ff43f5638160",
+      "sha256": "256b8b1074abe65940bfe13b9446df32c29f4d98627b3d6d9fe009ffd9645517",
       "status": "valid",
-      "uncertain_facts": 3
+      "uncertain_facts": 1
     }
   ],
   "schema_version": 1

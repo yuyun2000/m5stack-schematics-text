@@ -6,8 +6,8 @@
     "product_name": "Hat ENV-III",
     "sku": "U053-D",
     "source_path": "hat/hat_envIII.md",
-    "source_sha256": "aae4ca4ace933bef43a4a16e38db45d39e126712766c597ab8c2a680d3365c64",
-    "input_sha256": "faa8ca9ed85e91e33b3159c68acdf364e99f56f05c5b6795bf08e44cc1d9ef56"
+    "source_sha256": "501c9cefb7079778207cc3f6bca1d9a032ad23278a7d00aaf4f2664119b56d59",
+    "input_sha256": "c9d85d4d420b9a548007142d7ff03592cd4fdc43c20e552600773011a65fbe5a"
   },
   "schematic_assets": [
     {
@@ -16,7 +16,7 @@
       "pages": [1]
     }
   ],
-  "summary": "Hat ENV-III 原理图将 SHT30-DIS-B（U1）、BMM150（U2）和 QMP6988（U3）并接到 P1 STICKIO 的 SCL/G26 与 SDA/G0，总线通过 R1/R2 各 4.7KΩ 上拉至 +3.3V。SHT30 ADDR 接 GND，QMP6988 CSB 接 +3.3V 且 SDO 接 GND，BMM150 PS/VDDIO 接 +3.3V 且 CSB 接 GND。产品正文仅列 SHT30 与 QMP6988，未提及原理图中的 BMM150，因此 BMM150 的实际装配状态需要确认；页面也未直接标注 0x44 和 0x56。",
+  "summary": "Hat ENV-III 原理图将 SHT30-DIS-B（U1）、BMM150（U2）和 QMP6988（U3）并接到 P1 STICKIO 的 SCL/G26 与 SDA/G0，总线通过 R1/R2 各 4.7KΩ 上拉至 +3.3V。SHT30 ADDR 接 GND，QMP6988 CSB 接 +3.3V 且 SDO 接 GND，BMM150 PS/VDDIO 接 +3.3V 且 CSB 接 GND。产品正文仅列 SHT30 与 QMP6988，未提及原理图中的 BMM150，因此 BMM150 的实际装配状态需要确认。现行产品规格与驱动给出的 7 位 I2C 地址为 SHT30 0x44、QMP6988 0x70。原图只标注地址选择引脚的连接。",
   "keywords": [
     "Hat ENV-III",
     "U053-D",
@@ -39,7 +39,7 @@
     "PS",
     "VDDIO",
     "0x44",
-    "0x56",
+    "0x70",
     "R1 4.7KΩ",
     "R2 4.7KΩ",
     "温湿度",
@@ -89,7 +89,7 @@
       "id": "system.sensor-architecture",
       "category": "system",
       "subject": "Hat ENV-III",
-      "statement": "原理图中 U1 SHT30-DIS-B、U2 BMM150、U3 QMP6988 共享 SCL/SDA 与 +3.3V/GND，并通过 P1 STICKIO 连接主机。",
+      "statement": "原理图中 U1 SHT30-DIS-B、U2 BMM150、U3 QMP6988 共享 SCL/SDA 与 +3.3V/GND，并通过 P1 STICKIO 连接主机。按 Hat ENV-III 现行产品规格和驱动，SHT30 的 7 位 I2C 地址为 0x44，QMP6988 为 0x70。原图未标注数字地址。",
       "confidence": "confirmed",
       "attributes": {"temperature_humidity": "U1 SHT30-DIS-B", "magnetometer_shown": "U2 BMM150", "pressure": "U3 QMP6988", "bus": "SCL/SDA", "supply": "+3.3V", "host": "P1 STICKIO"},
       "evidence": [{"asset_sha256": "6ceea678415280776abf6f158ac72f81855105f5aa3226425207d17db24e37ae", "page": 1, "locator": "全页 U1/U2/U3/P1 的 SCL/SDA/+3.3V/GND 同名网络"}]
@@ -125,7 +125,7 @@
       "id": "sensor.sht30-pin-strap",
       "category": "sensor",
       "subject": "U1 SHT30-DIS-B",
-      "statement": "U1.1 SDA、U1.4 SCL、U1.5 VDD 接 +3.3V；U1.2 ADDR、U1.7 R、U1.8 VSS、U1.9 dpad 接 GND，U1.3 ALERT 与 U1.6 nRESET 未连接。",
+      "statement": "U1.1 接 SDA，U1.4 接 SCL，U1.5 VDD 接 +3.3V。U1.2 ADDR、U1.7 R、U1.8 VSS、U1.9 dpad 接 GND，U1.3 ALERT 与 U1.6 nRESET 未连接。",
       "confidence": "confirmed",
       "attributes": {"pin_1": "SDA", "pin_2": "ADDR GND", "pin_3": "ALERT NC", "pin_4": "SCL", "pin_5": "VDD +3.3V", "pin_6": "nRESET NC", "pin_7": "R GND", "pin_8": "VSS GND", "pin_9": "dpad GND"},
       "evidence": [{"asset_sha256": "6ceea678415280776abf6f158ac72f81855105f5aa3226425207d17db24e37ae", "page": 1, "locator": "页面左上 U1 各引脚、+3.3V/GND 连接及 ALERT/nRESET 短线"}]
@@ -161,19 +161,19 @@
       "id": "address.sht30-0x44",
       "category": "address",
       "subject": "SHT30 I2C 地址",
-      "statement": "产品正文标注 SHT30 地址为 0x44；原理图确认 U1.2 ADDR 接 GND，但未直接标注 0x44，无法仅由该页确认数值映射。",
-      "confidence": "uncertain",
-      "attributes": {"documented_address": "0x44", "address_strap": "U1.2 ADDR to GND", "schematic_address_label": "not shown"},
-      "evidence": [{"asset_sha256": "6ceea678415280776abf6f158ac72f81855105f5aa3226425207d17db24e37ae", "page": 1, "locator": "页面左上 U1.2 ADDR 接 GND，未见 0x44 文本"}]
+      "statement": "Hat ENV-III 的 SHT30 使用 7 位 I2C 地址 0x44。原理图显示 U1.2 ADDR 接 GND，图中未写地址数值。现行三语产品规格、M5Unit-ENV 的 UnitSHT30 和 UIFlow2 的 driver/sht30.py 均采用 0x44。",
+      "confidence": "confirmed",
+      "attributes": {"documented_address": "0x44", "address_strap": "U1.2 ADDR to GND", "schematic_address_label": "not shown", "product_page": "https://docs.m5stack.com/zh_CN/hat/Hat_ENV-III", "unit_driver": "https://github.com/m5stack/M5Unit-ENV/blob/e3384a7c3a109a078bfad2f244c3169f4dae466f/src/unit/unit_SHT30.hpp#L116"},
+      "evidence": [{"asset_sha256": "6ceea678415280776abf6f158ac72f81855105f5aa3226425207d17db24e37ae", "page": 1, "locator": "页面左上 U1.2 ADDR 接 GND，图中未标注数字地址"}]
     },
     {
-      "id": "address.qmp6988-0x56",
+      "id": "address.qmp6988-0x70",
       "category": "address",
       "subject": "QMP6988 I2C 地址",
-      "statement": "产品正文标注 QMP6988 地址为 0x56；原理图确认 U3.5 SDO 接 GND，但未直接标注 0x56，无法仅由该页确认数值映射。",
-      "confidence": "uncertain",
-      "attributes": {"documented_address": "0x56", "address_strap": "U3.5 SDO to GND", "schematic_address_label": "not shown"},
-      "evidence": [{"asset_sha256": "6ceea678415280776abf6f158ac72f81855105f5aa3226425207d17db24e37ae", "page": 1, "locator": "页面左下 U3.5 SDO 接 GND，未见 0x56 文本"}]
+      "statement": "Hat ENV-III（U053-D）的 QMP6988 使用 7 位 I2C 地址 0x70。原理图显示 U3.5 SDO 接 GND，图中未写地址数值。QMP6988 数据手册 Rev C 第 18 页将 SDO 低电平对应到 70h。现行三语产品规格、M5Unit-ENV 的 UnitQMP6988 和 UIFlow2 的 driver/qmp6988.py 均采用 0x70。使用旧版 Arduino QMP6988 接口时，按 Hat 示例显式传入 QMP6988_SLAVE_ADDRESS_L，省略参数会选择高电平配置。",
+      "confidence": "confirmed",
+      "attributes": {"documented_address": "0x70", "address_strap": "U3.5 SDO to GND", "schematic_address_label": "not shown", "product_page": "https://docs.m5stack.com/zh_CN/hat/Hat_ENV-III", "unit_driver": "https://github.com/m5stack/M5Unit-ENV/blob/e3384a7c3a109a078bfad2f244c3169f4dae466f/src/unit/unit_QMP6988.hpp#L140", "hat_example": "https://github.com/m5stack/M5Unit-ENV/blob/e3384a7c3a109a078bfad2f244c3169f4dae466f/examples/Hat_ENVIII_M5StickCPlus/Hat_ENVIII_M5StickCPlus.ino#L25", "datasheet": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/datasheet/unit/enviii/QMP6988%20Datasheet.pdf#page=18"},
+      "evidence": [{"asset_sha256": "6ceea678415280776abf6f158ac72f81855105f5aa3226425207d17db24e37ae", "page": 1, "locator": "页面左下 U3.5 SDO 接 GND，U3.2 CSB 接 +3.3V，图中未标注数字地址"}]
     },
     {
       "id": "power.shared-3v3-rail",
@@ -210,20 +210,6 @@
       "question": "U053-D 量产板是否实际装配原理图中的 U2 BMM150？",
       "reason": "原理图包含完整 BMM150 电路，但产品正文和 ENV-III 功能规格未列出磁力计。",
       "evidence": [{"asset_sha256": "6ceea678415280776abf6f158ac72f81855105f5aa3226425207d17db24e37ae", "page": 1, "locator": "页面右下完整 U2 BMM150 电路"}]
-    },
-    {
-      "id": "review.sht30-address",
-      "fact_id": "address.sht30-0x44",
-      "question": "U1 ADDR 接 GND 时对应的 SHT30 7 位地址是否为 0x44？",
-      "reason": "原理图确认 strap，但未标注地址数值。",
-      "evidence": [{"asset_sha256": "6ceea678415280776abf6f158ac72f81855105f5aa3226425207d17db24e37ae", "page": 1, "locator": "U1.2 ADDR 接 GND"}]
-    },
-    {
-      "id": "review.qmp6988-address",
-      "fact_id": "address.qmp6988-0x56",
-      "question": "U3 SDO 接 GND 时对应的 QMP6988 7 位地址是否为 0x56？",
-      "reason": "原理图确认 SDO strap，但未标注地址数值。",
-      "evidence": [{"asset_sha256": "6ceea678415280776abf6f158ac72f81855105f5aa3226425207d17db24e37ae", "page": 1, "locator": "U3.5 SDO 接 GND"}]
     }
   ]
 }
