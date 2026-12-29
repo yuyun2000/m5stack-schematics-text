@@ -6,8 +6,8 @@
     "product_name": "StopWatch",
     "sku": "C152",
     "source_path": "core/StopWatch.md",
-    "source_sha256": "421f393254ec795a262b408203b7e98fc11e0973ebb747efb0ef66f5d4962c31",
-    "input_sha256": "9a72de49ca47027ee988a8509ce23553ced31e7d2498571aec4b0d6d3c7f3434"
+    "source_sha256": "5c8b13a0d38a4b693d0ebd205f1cabef150afe63263d8769c6308acd1ceb9acc",
+    "input_sha256": "465ce8b1118b99ea4a9ded82c6cd8abf3847b42a4180f10e5112e37404367c2b"
   },
   "schematic_assets": [
     {
@@ -377,6 +377,53 @@
       ]
     },
     {
+      "id": "gpio.ext-input-detect",
+      "category": "gpio",
+      "subject": "J5 输入供电与 PMG4_PORT_INT 检测",
+      "statement": "本图中 J5 第 7 脚标为 Int_5V，经 U27（CH213K）接 Internal_5V。Int_5V 接 Q2（2N7002KT）栅极，R18（100 kΩ）将栅极下拉到地。源极接地，漏极接 PMG4_PORT_INT，由 R11（100 kΩ）上拉到 3V3_L0。上拉电源有效时，Q2 导通将检测信号拉低。USB 侧的 5V_IN 和 Grove 侧的 GROVE_5V 是另外的网络。本说明只适用于图示 5V 输入电路，不能外推到该脚定义为 BAT 的硬件。",
+      "confidence": "confirmed",
+      "attributes": {
+        "input": "J5.7 Int_5V",
+        "path": "U27 CH213K -> Internal_5V",
+        "gate": "Q2 2N7002KT / R18 100K to GND",
+        "drain": "PMG4_PORT_INT / R11 100K to 3V3_L0",
+        "source": "GND"
+      },
+      "evidence": [
+        {
+          "asset_sha256": "635ac5af035678155fbe2de68b9b3a570d19514dfd20f5220409275d66482852",
+          "page": 1,
+          "locator": "页 5 Ext.Port 区，J5 第 7 脚、U27 VIN/VOUT"
+        },
+        {
+          "asset_sha256": "d351267c117dfad805270743bb8187ef50afbdbd218a1e34812c4115e2567e91",
+          "page": 1,
+          "locator": "页 3 PROTECTION 区，Int_5V、Q2、R18、R11 与 PMG4_PORT_INT"
+        }
+      ]
+    },
+    {
+      "id": "gpio.status-led",
+      "category": "gpio",
+      "subject": "M5PM1 绿色状态灯 LED1",
+      "statement": "M5PM1 第 5 脚 LED_EN_PP 的 PM_STATUS_LED 网络经 R19（2.2 kΩ）接绿色 LED1，LED1 另一端接地，高电平点亮。充电状态输入 PMG2_CHG_STAT 与 LED1 的控制网络分开。图中未规定具体固件的闪烁规则。",
+      "confidence": "confirmed",
+      "attributes": {
+        "signal": "LED_EN_PP / PM_STATUS_LED",
+        "driver": "M5PM1 pin 5",
+        "series": "R19 2.2K",
+        "led": "LED1 GREEN",
+        "active": "high"
+      },
+      "evidence": [
+        {
+          "asset_sha256": "d351267c117dfad805270743bb8187ef50afbdbd218a1e34812c4115e2567e91",
+          "page": 1,
+          "locator": "页 3 M5PM1 LED_EN_PP 第 5 脚、PMG2_CHG_STAT、STATUS_LED 区 R19 和 LED1"
+        }
+      ]
+    },
+    {
       "id": "gpio.m5ioe1-map",
       "category": "gpio",
       "subject": "M5IOE1 外设控制映射",
@@ -528,11 +575,11 @@
       "id": "clock.rtc-rx8130ce",
       "category": "clock",
       "subject": "RX8130CE RTC 与联合唤醒",
-      "statement": "U20 RX8130CE 由 3V3_L1 供电并接系统 I2C，nIRQ 输出 PMG0_RTC&IMU_INT；IMU_INT 经 Q7 2N7002KT 也汇入同一网络，形成 RTC/IMU 联合唤醒请求。图区标注 IIC Address 0x32。",
+      "statement": "U20 RX8130CE 的 VDD 和 VIO 接 3V3_L1。VBAT 第 10 脚仅接 C61（10 µF）到地，图中没有独立后备电池，不能据此推算断电保持时间。U20 接系统 I2C，nIRQ 输出 PMG0_RTC&IMU_INT。IMU_INT 经 Q7 2N7002KT 也汇入同一网络，形成 RTC/IMU 联合唤醒请求。图区标注 IIC Address 0x32。",
       "confidence": "confirmed",
-      "attributes": {"address_7bit": "0x32", "supply": "3V3_L1", "wake_net": "PMG0_RTC&IMU_INT"},
+      "attributes": {"address_7bit": "0x32", "supply": "3V3_L1", "vbat": "pin 10 / C61 10uF to GND", "wake_net": "PMG0_RTC&IMU_INT"},
       "evidence": [
-        {"asset_sha256": "635ac5af035678155fbe2de68b9b3a570d19514dfd20f5220409275d66482852", "page": 1, "locator": "页 5 RTC 区 A3，U20/Q7/IMU_INT/PMG0_RTC&IMU_INT"}
+        {"asset_sha256": "635ac5af035678155fbe2de68b9b3a570d19514dfd20f5220409275d66482852", "page": 1, "locator": "页 5 RTC 区 A3，U20 VDD/VIO/VBAT、C61、Q7/IMU_INT/PMG0_RTC&IMU_INT"}
       ]
     },
     {
@@ -608,9 +655,9 @@
       "id": "interface.ext-mux",
       "category": "interface",
       "subject": "USB/UART 扩展口复用",
-      "statement": "U26 CH442E 以 G43_U0TXD/G44_U0RXD 和 USB_P/USB_N 为两组输入，由 PYB_MUX_CTR 选择输出 MUX_IO_1/MUX_IO_2；图注明确低电平选择 UART0，高电平选择 USB。J5/J6 还引出 EXT_GPIO3-10、G0_BOOT、Int_5V、3V3_L2 与 GND，并注明 3V3_L2 外供尽量不超过 200mA。",
+      "statement": "U26 CH442E 以 G43_U0TXD/G44_U0RXD 和 USB_P/USB_N 为两组输入，由 PYB_MUX_CTR 选择输出 MUX_IO_1/MUX_IO_2；图注明确低电平选择 UART0，高电平选择 USB。本图中 J5 的 1 至 6 脚为 EXT_GPIO3 至 EXT_GPIO8，第 7 脚为 Int_5V。J6 的 1 至 6 脚依次为 3V3_L2、MUX_IO_1、MUX_IO_2、EXT_GPIO9、G0_BOOT、GND。图中建议 3V3_L2 对外供电尽量不超过 200mA。",
       "confidence": "confirmed",
-      "attributes": {"control": "PYB_MUX_CTR", "low_function": "UART0", "high_function": "USB", "suggested_3v3_max_ma": 200},
+      "attributes": {"j5": "EXT_GPIO3..8, Int_5V", "j6": "3V3_L2, MUX_IO_1, MUX_IO_2, EXT_GPIO9, G0_BOOT, GND", "control": "PYB_MUX_CTR", "low_function": "UART0", "high_function": "USB", "suggested_3v3_max_ma": 200},
       "evidence": [
         {"asset_sha256": "635ac5af035678155fbe2de68b9b3a570d19514dfd20f5220409275d66482852", "page": 1, "locator": "页 5 Ext.Port&CH442E 区 D2-D3，U26/J5/J6 与选择注记"}
       ]

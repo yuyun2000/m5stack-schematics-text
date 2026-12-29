@@ -122,9 +122,9 @@ M1 MOTOR_0610 由 VBUS_L0 供电，Q4 2N7002KT 作为低侧开关，PYB_MT_PWM �
 
 ### USB/UART 扩展口复用
 
-U26 CH442E 以 G43_U0TXD/G44_U0RXD 和 USB_P/USB_N 为两组输入，由 PYB_MUX_CTR 选择输出 MUX_IO_1/MUX_IO_2；图注明确低电平选择 UART0，高电平选择 USB。J5/J6 还引出 EXT_GPIO3-10、G0_BOOT、Int_5V、3V3_L2 与 GND，并注明 3V3_L2 外供尽量不超过 200mA。
+U26 CH442E 以 G43_U0TXD/G44_U0RXD 和 USB_P/USB_N 为两组输入，由 PYB_MUX_CTR 选择输出 MUX_IO_1/MUX_IO_2；图注明确低电平选择 UART0，高电平选择 USB。本图中 J5 的 1 至 6 脚为 EXT_GPIO3 至 EXT_GPIO8，第 7 脚为 Int_5V。J6 的 1 至 6 脚依次为 3V3_L2、MUX_IO_1、MUX_IO_2、EXT_GPIO9、G0_BOOT、GND。图中建议 3V3_L2 对外供电尽量不超过 200mA。
 
-- 参数与网络：`control=PYB_MUX_CTR`；`low_function=UART0`；`high_function=USB`；`suggested_3v3_max_ma=200`
+- 参数与网络：`j5=EXT_GPIO3..8, Int_5V`；`j6=3V3_L2, MUX_IO_1, MUX_IO_2, EXT_GPIO9, G0_BOOT, GND`；`control=PYB_MUX_CTR`；`low_function=UART0`；`high_function=USB`；`suggested_3v3_max_ma=200`
 - 证据：图 635ac5af0356 / 第 1 页 / 页 5 Ext.Port&CH442E 区 D2-D3，U26/J5/J6 与选择注记
 
 ### HY2.0-4P Grove 端口
@@ -151,6 +151,20 @@ M5PM1 DCDC3V3_EN_PP/LDO3V3_EN_PP/BOOST5V_EN_PP 分别连接 PM_3V3_L2_EN、PM_3V
 
 - 参数与网络：`scl=G48_SYS_SCL`；`sda=G47_SYS_SDA`；`esp_irq=G12_PY_IRQ`
 - 证据：图 d351267c117d / 第 1 页 / 页 3 PMIC 区 C3-D4，U9 M5PM1 引脚网络
+
+### J5 输入供电与 PMG4_PORT_INT 检测
+
+本图中 J5 第 7 脚标为 Int_5V，经 U27（CH213K）接 Internal_5V。Int_5V 接 Q2（2N7002KT）栅极，R18（100 kΩ）将栅极下拉到地。源极接地，漏极接 PMG4_PORT_INT，由 R11（100 kΩ）上拉到 3V3_L0。上拉电源有效时，Q2 导通将检测信号拉低。USB 侧的 5V_IN 和 Grove 侧的 GROVE_5V 是另外的网络。本说明只适用于图示 5V 输入电路，不能外推到该脚定义为 BAT 的硬件。
+
+- 参数与网络：`input=J5.7 Int_5V`；`path=U27 CH213K -> Internal_5V`；`gate=Q2 2N7002KT / R18 100K to GND`；`drain=PMG4_PORT_INT / R11 100K to 3V3_L0`；`source=GND`
+- 证据：图 635ac5af0356 / 第 1 页 / 页 5 Ext.Port 区，J5 第 7 脚、U27 VIN/VOUT; 图 d351267c117d / 第 1 页 / 页 3 PROTECTION 区，Int_5V、Q2、R18、R11 与 PMG4_PORT_INT
+
+### M5PM1 绿色状态灯 LED1
+
+M5PM1 第 5 脚 LED_EN_PP 的 PM_STATUS_LED 网络经 R19（2.2 kΩ）接绿色 LED1，LED1 另一端接地，高电平点亮。充电状态输入 PMG2_CHG_STAT 与 LED1 的控制网络分开。图中未规定具体固件的闪烁规则。
+
+- 参数与网络：`signal=LED_EN_PP / PM_STATUS_LED`；`driver=M5PM1 pin 5`；`series=R19 2.2K`；`led=LED1 GREEN`；`active=high`
+- 证据：图 d351267c117d / 第 1 页 / 页 3 M5PM1 LED_EN_PP 第 5 脚、PMG2_CHG_STAT、STATUS_LED 区 R19 和 LED1
 
 ### M5IOE1 外设控制映射
 
@@ -184,10 +198,10 @@ X1 标注 40MHz/15pF/10ppm，XTAL_P 侧串联 L7 10nH，C49/C54 各 24pF 对地�
 
 ### RX8130CE RTC 与联合唤醒
 
-U20 RX8130CE 由 3V3_L1 供电并接系统 I2C，nIRQ 输出 PMG0_RTC&IMU_INT；IMU_INT 经 Q7 2N7002KT 也汇入同一网络，形成 RTC/IMU 联合唤醒请求。图区标注 IIC Address 0x32。
+U20 RX8130CE 的 VDD 和 VIO 接 3V3_L1。VBAT 第 10 脚仅接 C61（10 µF）到地，图中没有独立后备电池，不能据此推算断电保持时间。U20 接系统 I2C，nIRQ 输出 PMG0_RTC&IMU_INT。IMU_INT 经 Q7 2N7002KT 也汇入同一网络，形成 RTC/IMU 联合唤醒请求。图区标注 IIC Address 0x32。
 
-- 参数与网络：`address_7bit=0x32`；`supply=3V3_L1`；`wake_net=PMG0_RTC&IMU_INT`
-- 证据：图 635ac5af0356 / 第 1 页 / 页 5 RTC 区 A3，U20/Q7/IMU_INT/PMG0_RTC&IMU_INT
+- 参数与网络：`address_7bit=0x32`；`supply=3V3_L1`；`vbat=pin 10 / C61 10uF to GND`；`wake_net=PMG0_RTC&IMU_INT`
+- 证据：图 635ac5af0356 / 第 1 页 / 页 5 RTC 区 A3，U20 VDD/VIO/VBAT、C61、Q7/IMU_INT/PMG0_RTC&IMU_INT
 
 ## 复位
 
@@ -278,6 +292,8 @@ Q1A/Q1B CJ3439KDW 在 PM_ADC_EN 控制下把 VBAT_L0 分压送到 PM_ADC；5V_IN
 | 电源 | 3V3_L0/L1/L2/L3B 与 AU_L3B | `always_on=3V3_L0`；`standby=3V3_L1`；`core=3V3_L2`；`display=3V3_L3B`；`audio=AU_L3B` |
 | 电源 | Grove 5V 双向供电 | `control=PM_EXT_5V_EN`；`port_power=GROVE_5V`；`system_input=Internal_5V` |
 | GPIO 与控制信号 | M5PM1 电源与唤醒映射 | `scl=G48_SYS_SCL`；`sda=G47_SYS_SDA`；`esp_irq=G12_PY_IRQ` |
+| GPIO 与控制信号 | J5 输入供电与 PMG4_PORT_INT 检测 | `input=J5.7 Int_5V`；`path=U27 CH213K -> Internal_5V`；`gate=Q2 2N7002KT / R18 100K to GND`；`drain=PMG4_PORT_INT / R11 100K to 3V3_L0`；`source=GND` |
+| GPIO 与控制信号 | M5PM1 绿色状态灯 LED1 | `signal=LED_EN_PP / PM_STATUS_LED`；`driver=M5PM1 pin 5`；`series=R19 2.2K`；`led=LED1 GREEN`；`active=high` |
 | GPIO 与控制信号 | M5IOE1 外设控制映射 | `address_7bit=0x4F`；`scl=G48_SYS_SCL`；`sda=G47_SYS_SDA` |
 | 总线 | G47_SYS_SDA/G48_SYS_SCL 系统 I2C | `sda_gpio=47`；`scl_gpio=48`；`pullup_ohm=2200` |
 | 存储 | W25Q128JVPIQ 外部 NOR Flash | `part_number=W25Q128JVPIQ`；`supply=VDD_NOR` |
@@ -291,14 +307,14 @@ Q1A/Q1B CJ3439KDW 在 PM_ADC_EN 控制下把 VBAT_L0 分压送到 PM_ADC；5V_IN
 | 核心器件 | AMOLED CO5300 控制器 | `documented_controller=CO5300`；`documented_interface=QSPI` |
 | 传感器 | BMI270 六轴 IMU | `address_7bit=0x68`；`supply=3V3_L1`；`interrupt=IMU_INT` |
 | 传感器 | BMM150 预留未实装 | `part_number=BMM150`；`fitted=false` |
-| 时钟 | RX8130CE RTC 与联合唤醒 | `address_7bit=0x32`；`supply=3V3_L1`；`wake_net=PMG0_RTC&IMU_INT` |
+| 时钟 | RX8130CE RTC 与联合唤醒 | `address_7bit=0x32`；`supply=3V3_L1`；`vbat=pin 10 / C61 10uF to GND`；`wake_net=PMG0_RTC&IMU_INT` |
 | 音频 | ES8311 音频编解码器 | `address_7bit=0x18`；`power=AU_L3B`；`mclk_gpio=18`；`bclk_gpio=17`；`lrck_gpio=15`；`data_gpio=21` |
 | 音频 | 模拟 MEMS 麦克风 | `supply=AU_L3B`；`positive=MIC1_P`；`negative=MIC1_N` |
 | 音频 | AW8737A 与 8Ω 1W 扬声器 | `amplifier=AW8737A`；`impedance_ohm=8`；`rated_power_w=1`；`enable=PYB_SPK_EN` |
 | 接口 | PWM 震动电机 | `control=PYB_MT_PWM`；`supply=VBUS_L0` |
 | GPIO 与控制信号 | KEY1 与 KEY2 | `key1_gpio=2`；`key2_gpio=1`；`active_low=true` |
 | GPIO 与控制信号 | PWR_BTN 电源按键 | `signal=PWR_BTN`；`controller_pin=M5PM1 BTN_PU`；`active_low=true` |
-| 接口 | USB/UART 扩展口复用 | `control=PYB_MUX_CTR`；`low_function=UART0`；`high_function=USB`；`suggested_3v3_max_ma=200` |
+| 接口 | USB/UART 扩展口复用 | `j5=EXT_GPIO3..8, Int_5V`；`j6=3V3_L2, MUX_IO_1, MUX_IO_2, EXT_GPIO9, G0_BOOT, GND`；`control=PYB_MUX_CTR`；`low_function=UART0`；`high_function=USB`；`suggested_3v3_max_ma=200` |
 | 接口 | HY2.0-4P Grove 端口 | `pin_count=4`；`power=GROVE_5V`；`signal_a=EXT_GPIO10`；`signal_b=EXT_GPIO11` |
 
 ## 待确认事项
@@ -325,6 +341,6 @@ Q1A/Q1B CJ3439KDW 在 PM_ADC_EN 控制下把 VBAT_L0 分压送到 PM_ADC；5V_IN
 
 源文档：`zh_CN/core/StopWatch.md`
 
-源文档 SHA-256：`421f393254ec795a262b408203b7e98fc11e0973ebb747efb0ef66f5d4962c31`
+源文档 SHA-256：`5c8b13a0d38a4b693d0ebd205f1cabef150afe63263d8769c6308acd1ceb9acc`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*
