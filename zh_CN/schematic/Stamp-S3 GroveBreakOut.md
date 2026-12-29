@@ -160,10 +160,10 @@ P4 Header 17 引出 G1-G11、BAT_ADC/G8、VIN_5V、G13、G15 和 GND；P5 Header
 
 ### J4 Grove I2C 端口
 
-J4 SCL=G15、SDA=G13、5V=Grove_5V、GND=GND。
+J4（Grove 6，I2C）的 SCL 接 G15，SDA 接 G13，电源脚接 Grove_5V 和 GND。R12 连接 G15 与 VCC_3V3，R11 连接 G13 与 VCC_3V3，两处均标 NC。按该图这两个上拉电阻位未装，不能把预留位置当作已接入的上拉电阻。外设或主控上的上拉需分别核对。
 
 - 参数与网络：`connector=J4`；`scl=G15`；`sda=G13`；`power=Grove_5V`；`ground=GND`
-- 证据：图 d83bf4e9759b / 第 1 页 / 网格 2D，J4 GROVE 明确标注 SCL/SDA，左侧 G15/G13
+- 证据：图 d83bf4e9759b / 第 1 页 / 网格 2D，J4 左侧 R11、R12 标 NC，上端接 VCC_3V3，下端分别接 G13、G15
 
 ## GPIO 与控制信号
 
@@ -231,6 +231,6 @@ BAT+ 通过 R9 1MΩ 与 R10 1MΩ 等值分压，中点形成 BAT_ADC 并引到 S
 
 源文档：`zh_CN/accessory/StampS3 GroveBreakOut.md`
 
-源文档 SHA-256：`cf4e94f7bff2dcf40b146f15ad5c4bff69be6fbad3ab83c1f5dd2ba0d91c2938`
+源文档 SHA-256：`b8840861573df7511e77d3ff47070ad4272e479999d1576e0970e1307a44e0b4`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*
