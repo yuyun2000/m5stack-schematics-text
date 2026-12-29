@@ -6,8 +6,8 @@
     "product_name": "AddOn_Display_Out_For_PoE-P4",
     "sku": "U221",
     "source_path": "addon/AddOn_Display_Out_For_PoE-P4.md",
-    "source_sha256": "4693c97ef76bf66b5107c1b3d9043bea8a645bc07abab70440ae88b18daf593f",
-    "input_sha256": "ae6cfb42fa11f3bccf715974880b4a8b616c683e8e9992b13b4adfdaf9226249"
+    "source_sha256": "e0ebd1eca160c16b55e9d69a6a41f368d304538c601385c86ee0f41ba03092f0",
+    "input_sha256": "841fe2a2deab2be7f51b37a6c45b53565650006f9d4a02eeae270494537bff97"
   },
   "schematic_assets": [
     {
@@ -16,9 +16,9 @@
       "pages": [1]
     }
   ],
-  "summary": "AddOn_Display_Out_For_PoE-P4 V0.2 的本地原理图页以 U3 LT8912B 为核心，将 JP1 输入的两通道 MIPI DSI 时钟/数据差分对转换为 J1 HDMI Type-A 的三路 TMDS 数据、时钟、DDC 与热插拔信号。U1 SY8003 从 VCC_5V 产生 VCC_1V8，再经三颗磁珠形成 1V8_VDD、1V8_VCCA 和 1V8_VCCA_HDMIPLL；U2/U4 MT9700-N 分别生成 HDMI_5V 与 USB_5V。板上还包含 JP4 触摸接口、USB1 Type-A、J2 TF 卡、双向 I2C 电平转换、复位/中断电平转换以及 HDMI/USB/SDIO ESD 防护。资源仅包含图框标为 2/2 的一页，且 JP2 与 J2 的 SDIO 网络后缀映射不同，完整跨页连接和器件地址需要第 1 页或网表复核。",
+  "summary": "AddOn_Display_Out_For_PoE-P4 V0.2 的本地原理图页以 U3 LT8912B 为核心，将 JP1 输入的两通道 MIPI DSI 时钟/数据差分对转换为 J1 HDMI Type-A 的三路 TMDS 数据、时钟、DDC 与热插拔信号。U1 SY8003 从 VCC_5V 产生 VCC_1V8，再经三颗磁珠形成 1V8_VDD、1V8_VCCA 和 1V8_VCCA_HDMIPLL；U2/U4 MT9700-N 分别生成 HDMI_5V 与 USB_5V。板上还包含 JP4 触摸接口、USB1 Type-A、J2 TF 卡、双向 I2C 电平转换、复位/中断电平转换以及 HDMI/USB/SDIO ESD 防护。配合 Unit PoE-P4 使用时，Arduino 板包 3.3.10-a 的 SDMMC 引脚配置与 J2 卡座标注一致。V0.2 图纸仅含图框 2/2，JP2 与 J2 的 SDIO 网名有冲突，板上实际连线仍需网表或硬件核对。",
   "keywords": [
-    "AddOn_Display_Out_For_PoE-P4", "U221", "UnitPoEP4_DSI_TO_HDMI", "V0.2", "LT8912B", "SY8003", "MT9700-N", "2N7002DW", "MMBT3904TT1G", "MIPI DSI 2-Lane", "HDMI Type-A", "HDMI-001 19PCBTP", "F-FPCOM24P-C310", "USB-AF-DIP-154-HW-S", "TF_Card", "SYS_SCL", "SYS_SDA", "S_SCL", "S_SDA", "TP_RST", "TP_INT", "RESET_N", "RST_N", "HPD_DET", "HPD_CBUS", "VCC_5V", "VCC_3V3", "VCC_1V8", "1V8_VDD", "1V8_VCCA", "1V8_VCCA_HDMIPLL", "HDMI_5V", "USB_5V", "SDIO_G13_CMD", "SDIO_G12_CK", "MIPI_DSI_CK_P", "MIPI_DSI_D0_P", "TX_SCL", "TX_SDA", "25M-12pF"
+    "AddOn_Display_Out_For_PoE-P4", "U221", "UnitPoEP4_DSI_TO_HDMI", "V0.2", "Unit PoE-P4", "U213", "SD_MMC.setPins", "SDMMC", "microSD", "LT8912B", "SY8003", "MT9700-N", "2N7002DW", "MMBT3904TT1G", "MIPI DSI 2-Lane", "HDMI Type-A", "HDMI-001 19PCBTP", "F-FPCOM24P-C310", "USB-AF-DIP-154-HW-S", "TF_Card", "SYS_SCL", "SYS_SDA", "S_SCL", "S_SDA", "TP_RST", "TP_INT", "RESET_N", "RST_N", "HPD_DET", "HPD_CBUS", "VCC_5V", "VCC_3V3", "VCC_1V8", "1V8_VDD", "1V8_VCCA", "1V8_VCCA_HDMIPLL", "HDMI_5V", "USB_5V", "SDIO_G13_CMD", "SDIO_G12_CK", "MIPI_DSI_CK_P", "MIPI_DSI_D0_P", "TX_SCL", "TX_SDA", "25M-12pF"
   ],
   "components": [
     {
@@ -101,9 +101,9 @@
     },
     {
       "reference": "L1",
-      "part_number": "FTC25012S2R2MBCA",
+      "part_number": "FTC252012S2R2MBCA",
       "role": "SY8003 降压电源输出电感，连接 LX 与 VCC_1V8",
-      "evidence": [{"asset_sha256": "907de836daf1a0850e151f1b08cc83d2de27aba9d54d23d606dbc28749d729c7", "page": 1, "locator": "第 1 页网格 A2，L1 FTC25012S2R2MBCA"}]
+      "evidence": [{"asset_sha256": "907de836daf1a0850e151f1b08cc83d2de27aba9d54d23d606dbc28749d729c7", "page": 1, "locator": "第 1 页网格 A2，L1 FTC252012S2R2MBCA"}]
     },
     {
       "reference": "FB1,FB2,FB3",
@@ -152,7 +152,7 @@
       "subject": "VCC_5V 到 VCC_1V8 降压",
       "statement": "U1 SY8003 的 IN 与 EN 接 VCC_5V，LX 经 L1 输出 VCC_1V8；R4 200KΩ/1% 与 R5 100KΩ/1% 构成 1V8_FB 分压，图中公式标明 Vout=0.6(1+R4/R5)=1.8V。",
       "confidence": "confirmed",
-      "attributes": {"input": "VCC_5V", "converter": "U1 SY8003", "enable": "U1 EN=VCC_5V", "inductor": "L1 FTC25012S2R2MBCA", "feedback": "R4 200K/1%, R5 100K/1%", "output": "VCC_1V8", "voltage": "1.8V"},
+      "attributes": {"input": "VCC_5V", "converter": "U1 SY8003", "enable": "U1 EN=VCC_5V", "inductor": "L1 FTC252012S2R2MBCA", "feedback": "R4 200K/1%, R5 100K/1%", "output": "VCC_1V8", "voltage": "1.8V"},
       "evidence": [{"asset_sha256": "907de836daf1a0850e151f1b08cc83d2de27aba9d54d23d606dbc28749d729c7", "page": 1, "locator": "第 1 页网格 A1-A3，POWER 1V8 完整转换路径与 Vout 公式"}]
     },
     {
@@ -195,9 +195,9 @@
       "id": "interface.jp2-input-pinout",
       "category": "interface",
       "subject": "JP2 SDIO/USB/5V 输入针脚",
-      "statement": "JP2 pin1=SDIO_G13_CMD、pin2=SDIO_G12_CK、pin3=SDIO_G11_D3、pin4=SDIO_G10_D2、pin5=SDIO_G9_D1、pin6=SDIO_G8_D0、pin7=USB1_D_P、pin8=USB1_D_N、pin9=VCC_5V。",
+      "statement": "下列为 V0.2 图纸 JP2 的网络标签，不能直接用作 microSD 的软件引脚配置。JP2 pin1=SDIO_G13_CMD、pin2=SDIO_G12_CK、pin3=SDIO_G11_D3、pin4=SDIO_G10_D2、pin5=SDIO_G9_D1、pin6=SDIO_G8_D0、pin7=USB1_D_P、pin8=USB1_D_N、pin9=VCC_5V。",
       "confidence": "confirmed",
-      "attributes": {"connector": "JP2 9-pin", "pin1": "SDIO_G13_CMD", "pin2": "SDIO_G12_CK", "pin3": "SDIO_G11_D3", "pin4": "SDIO_G10_D2", "pin5": "SDIO_G9_D1", "pin6": "SDIO_G8_D0", "pin7": "USB1_D_P", "pin8": "USB1_D_N", "pin9": "VCC_5V", "usb_impedance_note": "Z=90R"},
+      "attributes": {"reference": "JP2", "connector": "JP2 9-pin", "pin1": "SDIO_G13_CMD", "pin2": "SDIO_G12_CK", "pin3": "SDIO_G11_D3", "pin4": "SDIO_G10_D2", "pin5": "SDIO_G9_D1", "pin6": "SDIO_G8_D0", "pin7": "USB1_D_P", "pin8": "USB1_D_N", "pin9": "VCC_5V", "usb_impedance_note": "Z=90R"},
       "evidence": [{"asset_sha256": "907de836daf1a0850e151f1b08cc83d2de27aba9d54d23d606dbc28749d729c7", "page": 1, "locator": "第 1 页网格 A6-A7，INPUT 区 JP2 pins1-9"}]
     },
     {
@@ -258,9 +258,9 @@
       "id": "storage.tf-card-pinout",
       "category": "storage",
       "subject": "J2 TF 卡针脚与检测",
-      "statement": "J2 pin1 DATA2=SDIO_G8_D2、pin2 CD/DATA3=SDIO_G9_D3、pin3 CMD=SDIO_G10_CMD、pin4 VDD=VCC_3V3、pin5 CLK=SDIO_G11_CK、pin6 VSS=GND、pin7 DATA0=SDIO_G12_D0、pin8 DATA1=SDIO_G13_D1、pin9 K=TF_DET、pin10=GND；TF_DET 由 R20 100KΩ 上拉并由 C17 2nF/50V 滤波。",
+      "statement": "J2 pin1 DATA2=SDIO_G8_D2、pin2 CD/DATA3=SDIO_G9_D3、pin3 CMD=SDIO_G10_CMD、pin4 VDD=VCC_3V3、pin5 CLK=SDIO_G11_CK、pin6 VSS=GND、pin7 DATA0=SDIO_G12_D0、pin8 DATA1=SDIO_G13_D1、pin9 K=TF_DET、pin10=GND；TF_DET 由 R20 100KΩ 上拉并由 C17 2nF/50V 滤波。配合 Unit PoE-P4（U213）时，M5Stack Arduino 板包 3.3.10-a 的 variants/m5stack_unit_poe_p4/pins_arduino.h 中 SDMMC_* 对应 CLK=G11、CMD=G10、D0=G12、D1=G13、D2=G8、D3=G9，与 J2 信号名一致。按 libraries/SD_MMC/src/SD_MMC.cpp 的参数顺序，四线模式在 begin 前调用 SD_MMC.setPins(11, 10, 12, 13, 8, 9)。JP2 上的同名信号使用不同 GPIO 后缀，实际连通性有待硬件或网表核实。",
       "confidence": "confirmed",
-      "attributes": {"connector": "J2 TF_Card", "pin1": "SDIO_G8_D2", "pin2": "SDIO_G9_D3", "pin3": "SDIO_G10_CMD", "pin4": "VCC_3V3", "pin5": "SDIO_G11_CK", "pin6": "GND", "pin7": "SDIO_G12_D0", "pin8": "SDIO_G13_D1", "pin9": "TF_DET", "pin10": "GND", "detect_pullup": "R20 100K", "detect_filter": "C17 2nF/50V"},
+      "attributes": {"reference": "J2", "connector": "J2 TF_Card", "pin1": "SDIO_G8_D2", "pin2": "SDIO_G9_D3", "pin3": "SDIO_G10_CMD", "pin4": "VCC_3V3", "pin5": "SDIO_G11_CK", "pin6": "GND", "pin7": "SDIO_G12_D0", "pin8": "SDIO_G13_D1", "pin9": "TF_DET", "pin10": "GND", "detect_pullup": "R20 100K", "detect_filter": "C17 2nF/50V"},
       "evidence": [{"asset_sha256": "907de836daf1a0850e151f1b08cc83d2de27aba9d54d23d606dbc28749d729c7", "page": 1, "locator": "第 1 页网格 C1-C3，J2 pins1-10、R20、C17、TF_DET"}]
     },
     {
@@ -276,9 +276,9 @@
       "id": "interface.usb-type-a",
       "category": "interface",
       "subject": "USB Type-A 信号与方向",
-      "statement": "JP2 pins7/8 的 USB1_D_P/USB1_D_N 分别连接 USB1 pin3 D+ 与 pin2 D-，USB1 pin1 由 USB_5V 供电、pin4 接 GND；差分对标注 Z=90R，DR1/DR2 ESD351 分别从 D-/D+ 接 GND。",
+      "statement": "USB1 的 pin1 接 USB_5V，pin2 D- 经 USB1_D_N 接 JP2 pin8，pin3 D+ 经 USB1_D_P 接 JP2 pin7，pin4 接 GND。差分对标注 Z=90R，DR1/DR2 ESD351 分别从 D-/D+ 接 GND。",
       "confidence": "confirmed",
-      "attributes": {"upstream": "JP2 pin7 USB1_D_P, pin8 USB1_D_N", "connector": "USB1 USB-AF-DIP-154-HW-S", "pin1": "USB_5V VCC", "pin2": "USB1_D_N D-", "pin3": "USB1_D_P D+", "pin4": "GND", "direction": "bidirectional USB data; power output at USB1 VCC", "impedance_note": "Z=90R", "protection": "DR1/DR2 ESD351"},
+      "attributes": {"reference": "USB1", "upstream": "JP2 pin7 USB1_D_P, pin8 USB1_D_N", "connector": "USB1 USB-AF-DIP-154-HW-S", "pin1": "USB_5V VCC", "pin2": "USB1_D_N D-", "pin3": "USB1_D_P D+", "pin4": "GND", "direction": "bidirectional USB data; power output at USB1 VCC", "impedance_note": "Z=90R", "protection": "DR1/DR2 ESD351"},
       "evidence": [{"asset_sha256": "907de836daf1a0850e151f1b08cc83d2de27aba9d54d23d606dbc28749d729c7", "page": 1, "locator": "第 1 页网格 A6-A7 与 B1-B3，JP2 USB1_D_P/N 到 USB1、U4、DR1/DR2"}]
     },
     {
@@ -357,7 +357,7 @@
       "id": "bus.sdio-cross-page-mapping",
       "category": "bus",
       "subject": "JP2 与 J2 的 SDIO 网络映射",
-      "statement": "本页 JP2 使用 SDIO_G13_CMD/G12_CK/G11_D3/G10_D2/G9_D1/G8_D0，而 J2 TF 卡使用 SDIO_G10_CMD/G11_CK/G9_D3/G8_D2/G13_D1/G12_D0；两组网络名不逐项相同，本页未显示它们之间的直接连接或重映射器件。",
+      "statement": "按 CLK、CMD、D0、D1、D2、D3 的顺序，V0.2 图纸中 JP2 标注 G12、G13、G8、G9、G10、G11，J2 TF 卡标注 G11、G10、G12、G13、G8、G9。板包 SDMMC_* 软件配置与 J2 一致。图纸未显示重映射路径，实际连通性有待硬件或网表核实。",
       "confidence": "uncertain",
       "attributes": {"jp2": "G13_CMD,G12_CK,G11_D3,G10_D2,G9_D1,G8_D0", "j2": "G10_CMD,G11_CK,G9_D3,G8_D2,G13_D1,G12_D0", "direct_name_match": false, "cross_page_mapping": null, "controller": null},
       "evidence": [{"asset_sha256": "907de836daf1a0850e151f1b08cc83d2de27aba9d54d23d606dbc28749d729c7", "page": 1, "locator": "第 1 页网格 A6-A7 的 JP2 SDIO 标签与网格 C1-C3 的 J2 TF 卡 SDIO 标签对照"}]
