@@ -110,7 +110,7 @@ Stamp-S3 J3 引出 DISP_RST=GPIO33、DISP_RS=GPIO34、DISP_MOSI=GPIO35、DISP_SC
 
 主板 J2（HY2.0-4P Grove）pin1 为 IIC_SCL，网络 GI（字母 I）接 M1 的 G1（GPIO1），pin2 为 IIC_SDA，网络 GO（字母 O）接 M1 的 G2（GPIO2）。pin3 为 VCC，pin4 为 GND。SW2 可在 +5VOUT 与 +5VIN 之间选择 VCC。
 
-- 参数与网络：`reference=J2`；`pin1=GI / IIC_SCL / GPIO1`；`pin2=GO / IIC_SDA / GPIO2`；`pin3=VCC selected by SW2`；`pin4=GND`；`power_options=+5VOUT or +5VIN`；`protection=D6/D7/D8 PESDNC2FD3V3B`
+- 参数与网络：`reference=J2`；`pin1=GI / IIC_SCL / GPIO1`；`pin2=GO / IIC_SDA / GPIO2`；`pin3=VCC selected by SW2`；`pin4=GND`；`power_options=+5VOUT or +5VIN`；`protection=D6/D7 PESDNC2FD3V3B, D8 PESDNC2FD5VB`
 - 证据：图 357b7181a648 / 第 1 页 / 主板第 1 页网格 C4：J2/SW2/C14/D6-D8，沿 GI、GO 至 M1 第 1、2 脚 G1、G2
 
 ## 总线
@@ -151,9 +151,9 @@ X1 40MHz 连接 U1 XTAL_P/XTAL_N，XTAL_P 支路串 L3 10nH，C9 10pF 与 C14 12
 
 ### 外部接口保护
 
-microSD 信号使用 D9-D13 PESDNC2FD3V3B；Grove 使用 D6-D8；Stamp-S3 USB D+/D- 使用 D3/D4，VBUS 使用 D14，并由 F1 6V/1A/PPTC 过流保护。
+microSD 四根 SPI 信号使用 D9-D12 PESDNC2FD3V3B，+3.3V 供电端使用 D13 PESDNC2FD5VB。Grove 的 GI、GO 使用 D6、D7 PESDNC2FD3V3B，VCC 使用 D8 PESDNC2FD5VB。Stamp-S3 USB D+/D- 使用 D3/D4，VBUS 使用 D14，并由 F1 6V/1A/PPTC 过流保护。
 
-- 参数与网络：`microsd=D9-D13 PESDNC2FD3V3B`；`grove=D6-D8 PESDNC2FD3V3B`；`usb_data=D3/D4 PESDNC2FD3V3B`；`usb_vbus=D14 PESDNC2FD5VB`；`usb_fuse=F1 6V/1A/PPTC`
+- 参数与网络：`microsd=D9-D12 PESDNC2FD3V3B, D13 PESDNC2FD5VB`；`grove=D6/D7 PESDNC2FD3V3B, D8 PESDNC2FD5VB`；`usb_data=D3/D4 PESDNC2FD3V3B`；`usb_vbus=D14 PESDNC2FD5VB`；`usb_fuse=F1 6V/1A/PPTC`
 - 证据：图 357b7181a648 / 第 1 页 / 主板第 1 页 J3/J2 周围 ESD 阵列; 图 aaa7dbf40110 / 第 1 页 / Stamp-S3 页 Type-C USB 区 D3/D4/D14/F1
 
 ## 存储
@@ -236,7 +236,7 @@ VBAT_IN 经 R8 100KΩ 与 R12 100KΩ 分压，中心点形成 G10，并由 C10 1
 | GPIO 与控制信号 | 56 键矩阵扫描 | `decoder=U7 74HC138`；`address=A0=G8; A1=G9; A2=G11`；`scan=Y0-Y7 via R34-R27 22Ω`；`sense=G7,G6,G5,G4,G3,G15,G13`；`keys=56`；`matrix=8x7` |
 | 接口 | LCD SPI 与背光 | `reset=GPIO33`；`dc=GPIO34`；`mosi=GPIO35`；`sck=GPIO36`；`cs=GPIO37`；`backlight_enable=GPIO38 / DISP_BL`；`connector=J3 HDGC/0.5K-HX-8PWB/NC` |
 | 核心器件 | LCD 型号与分辨率 | `documented_driver=ST7789V2`；`documented_size=1.14 inch`；`documented_resolution=240x135`；`schematic_panel_model_shown=false` |
-| 接口 | J2 HY2.0-4P Grove | `reference=J2`；`pin1=GI / IIC_SCL / GPIO1`；`pin2=GO / IIC_SDA / GPIO2`；`pin3=VCC selected by SW2`；`pin4=GND`；`power_options=+5VOUT or +5VIN`；`protection=D6/D7/D8 PESDNC2FD3V3B` |
+| 接口 | J2 HY2.0-4P Grove | `reference=J2`；`pin1=GI / IIC_SCL / GPIO1`；`pin2=GO / IIC_SDA / GPIO2`；`pin3=VCC selected by SW2`；`pin4=GND`；`power_options=+5VOUT or +5VIN`；`protection=D6/D7 PESDNC2FD3V3B, D8 PESDNC2FD5VB` |
 | GPIO 与控制信号 | IR、RGB 与按键 | `ir=G44 -> IR1 -> R14 22Ω -> GND`；`rgb=GPIO21 -> SK_DIN -> U3 WS2812`；`stamp_button=S1 GPIO0 low`；`main_reset=BTN1 EN low`；`main_boot=BTN2 G0 low` |
 | 总线 | Stamp-S3 原生 USB | `dp=J2 DP1/DP2 -> USB_D_P -> GPIO20`；`dm=J2 DN1/DN2 -> USB_D_N -> GPIO19`；`cc=R1/R2 5.1KΩ to GND`；`controller=ESP32-S3FN8 native USB` |
 | 时钟 | Stamp-S3 40MHz 时钟 | `crystal=X1 40MHz`；`series=L3 10nH`；`loads=C9 10pF; C14 12pF`；`pins=U1 XTAL_P pin54; XTAL_N pin53` |
@@ -244,7 +244,7 @@ VBAT_IN 经 R8 100KΩ 与 R12 100KΩ 分压，中心点形成 G10，并由 C10 1
 | 内存与 Flash | ESP32-S3FN8 存储可见性 | `soc=ESP32-S3FN8`；`flash_supply=FLASH_VCC`；`external_flash_shown=false`；`psram_shown=false`；`unused_pins=30-35` |
 | 内存与 Flash | 8MB Flash 容量 | `documented_capacity=8MB`；`soc=ESP32-S3FN8`；`capacity_text_shown=false` |
 | 调试与烧录 | Stamp-S3 UART0 | `tx=U0TXD pin49 -> R5 510Ω -> TX -> M1 pin26`；`rx=U0RXD pin50 -> RX -> M1 pin24`；`interface=UART0` |
-| 保护电路 | 外部接口保护 | `microsd=D9-D13 PESDNC2FD3V3B`；`grove=D6-D8 PESDNC2FD3V3B`；`usb_data=D3/D4 PESDNC2FD3V3B`；`usb_vbus=D14 PESDNC2FD5VB`；`usb_fuse=F1 6V/1A/PPTC` |
+| 保护电路 | 外部接口保护 | `microsd=D9-D12 PESDNC2FD3V3B, D13 PESDNC2FD5VB`；`grove=D6/D7 PESDNC2FD3V3B, D8 PESDNC2FD5VB`；`usb_data=D3/D4 PESDNC2FD3V3B`；`usb_vbus=D14 PESDNC2FD5VB`；`usb_fuse=F1 6V/1A/PPTC` |
 
 ## 待确认事项
 

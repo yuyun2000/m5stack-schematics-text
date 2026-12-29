@@ -15,7 +15,7 @@ Cardputer-Adv 以 M1 STAMP-S3-DIP-1.27/ESP32-S3FN8 为主控，板上集成 TCA8
 
 ## 检索关键词
 
-`Cardputer-Adv`、`K132-Adv`、`STAMP-S3-DIP-1.27`、`ESP32-S3FN8`、`TCA8418RTWR`、`TCA8418 0x34`、`BMI270`、`BMI270 0x69`、`ES8311`、`NS4150B`、`MSM381A3729H9PBC`、`TP4057`、`SY7088`、`SY8089`、`CN809J`、`LP3218DT1G`、`microSD`、`TF-015`、`G8 SDA`、`G9 SCL`、`G11 keyboard INT`、`G41 SCLK`、`G46 ASDOUT`、`G43 LRCK`、`G42 DSDIN`、`G12 SD_CS`、`G14 SD_MOSI`、`G40 SD_CLK`、`G39 SD_MISO`、`G44 IR`、`G10 battery ADC`、`PJ-342`、`HP_DET`、`EXT 14P`、`HY2.0_IIC`、`56-key matrix`、`+5VOUT`、`+3.3V`、`VBAT_IN`、`USB Type-C`
+`Cardputer-Adv`、`K132-Adv`、`STAMP-S3-DIP-1.27`、`ESP32-S3FN8`、`TCA8418RTWR`、`TCA8418 0x34`、`BMI270`、`BMI270 0x69`、`ES8311`、`NS4150B`、`MSM381A3729H9BPC`、`TP4057`、`SY7088`、`SY8089`、`CN809J`、`LP3218DT1G`、`microSD`、`TF-015`、`G8 SDA`、`G9 SCL`、`G11 keyboard INT`、`G41 SCLK`、`G46 ASDOUT`、`G43 LRCK`、`G42 DSDIN`、`G12 SD_CS`、`G14 SD_MOSI`、`G40 SD_CLK`、`G39 SD_MISO`、`G44 IR`、`G10 battery ADC`、`PJ-342`、`HP_DET`、`EXT 14P`、`HY2.0_IIC`、`56-key matrix`、`+5VOUT`、`+3.3V`、`VBAT_IN`、`USB Type-C`
 
 ## 主要器件
 
@@ -31,7 +31,7 @@ Cardputer-Adv 以 M1 STAMP-S3-DIP-1.27/ESP32-S3FN8 为主控，板上集成 TCA8
 | S1-S56 | SW-PB | 由 ROW0-ROW6 与 COL0-COL7 组成的 7×8、56 键矩阵 | 图 cf469cc225c4 / 第 1 页 / 主板第2页 B2-D4 S1-S56 全部按键矩阵 |
 | U7 | BMI270 | 连接 G8/G9 I2C 的六轴惯性传感器 | 图 3162cda432ca / 第 1 页 / 主板第3页 A1-B1 U7 BMI270，SDX/SCX、SDO、地址 69H |
 | U6 | ES8311 | I2C 控制、全双工 I2S 音频编解码器 | 图 3162cda432ca / 第 1 页 / 主板第3页 C2 U6 ES8311，CCLK/C_DATA/SCLK/ASDOUT/LRCK/DSDIN/MIC/OUT |
-| U8 | MSM381A3729H9PBC | 连接 ES8311 MIC_P/MIC_N 的 MEMS 麦克风 | 图 3162cda432ca / 第 1 页 / 主板第3页 D1 U8 MSM381A3729H9PBC，MIC_P/MIC_N/VDD/GND |
+| U8 | MSM381A3729H9BPC | 连接 ES8311 MIC_P/MIC_N 的 MEMS 麦克风 | 图 3162cda432ca / 第 1 页 / 主板第3页 D1 U8 MSM381A3729H9BPC，MIC_P/MIC_N/VDD/GND |
 | U5 | NS4150B | 由 ES8311 DAC 输出驱动扬声器的 D 类功放 | 图 3162cda432ca / 第 1 页 / 主板第3页 B2-B3 U5 NS4150B，INP/INN/CTRL/VoP/VoN 与 J4 |
 | J4 | Header 2 | NS4150B 差分扬声器输出接口 | 图 3162cda432ca / 第 1 页 / 主板第3页 B3 J4 Header 2，连接 U5 VoP/VoN 经 FB1/FB2 |
 | J7 | PJ-342 | 3.5mm 音频输出和耳机插入检测接口 | 图 3162cda432ca / 第 1 页 / 主板第3页 C3-D3 J7 PJ-342，DAC_P、HP_DET 与插拔触点 |
@@ -201,9 +201,9 @@ Stamp原理图使用ESP32-S3FN8，VDD_SPI接FLASH_VCC，SPI Flash外部引脚标
 
 ### MEMS麦克风输入
 
-U8 MSM381A3729H9PBC OUT/GND形成MIC_P/MIC_N差分网络，经C22/C23各1uF连接ES8311 MIC1P/MIC1N。
+U8 MSM381A3729H9BPC OUT/GND形成MIC_P/MIC_N差分网络，经C22/C23各1uF连接ES8311 MIC1P/MIC1N。
 
-- 参数与网络：`microphone=U8 MSM381A3729H9PBC`；`positive=MIC_P via C22 1uF`；`negative=MIC_N via C23 1uF`；`codec=U6 ES8311`
+- 参数与网络：`microphone=U8 MSM381A3729H9BPC`；`positive=MIC_P via C22 1uF`；`negative=MIC_N via C23 1uF`；`codec=U6 ES8311`
 - 证据：图 3162cda432ca / 第 1 页 / 主板第3页 D1 U8与C22/C23/U6 MIC1P/MIC1N
 
 ### NS4150B扬声器输出
@@ -255,7 +255,7 @@ VBAT_IN经R8/R12各100KΩ分压至G10，C10 100nF从G10接GND。
 | 总线 | BMI270 I2C | `device=U7 BMI270`；`sda=G8`；`scl=G9`；`sdo_pullup=R43 3.3KΩ`；`interrupts_connected=false` |
 | 总线地址 | BMI270 I2C地址 | `device=U7 BMI270`；`address=0x69`；`format=7-bit` |
 | 总线 | ES8311控制与I2S映射 | `codec=U6 ES8311`；`sda=G8`；`scl=G9`；`sclk=G41`；`asdout=G46`；`lrck=G43`；`dsdin=G42` |
-| 音频 | MEMS麦克风输入 | `microphone=U8 MSM381A3729H9PBC`；`positive=MIC_P via C22 1uF`；`negative=MIC_N via C23 1uF`；`codec=U6 ES8311` |
+| 音频 | MEMS麦克风输入 | `microphone=U8 MSM381A3729H9BPC`；`positive=MIC_P via C22 1uF`；`negative=MIC_N via C23 1uF`；`codec=U6 ES8311` |
 | 音频 | NS4150B扬声器输出 | `amplifier=U5 NS4150B`；`input=DAC_P via R16/R17 and C13/C15`；`enable=AMP_EN`；`output=VoP/VoN -> FB1/FB2 -> J4` |
 | 音频 | 3.5mm耳机输出与功放关闭 | `codec_output=OUTP -> C30 22uF -> DAC_P`；`jack=J7 PJ-342`；`detect=HP_DET`；`amplifier_control=AMP_EN` |
 | 音频 | 音频额定参数 | `documented_mic_snr=65dB`；`documented_speaker=8Ω 1W`；`schematic_ratings_shown=false` |

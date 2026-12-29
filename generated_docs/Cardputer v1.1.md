@@ -134,9 +134,9 @@ U2 AW35122FDR 从 VDD_3V3 生成 BL_3V3，EN 由 DISP_BL/GPIO38 控制；BL_3V3 
 
 ### M1 Stamp-S3A 主板针脚映射
 
-P1 pins1-17 依次为 G1,G0,G3,G4,G5,G6,G7,G8,G9,G10,GND,G11,+5VIN,G12,G13,G14,G15；P2 pins1-11 依次为 +3.3V,G46,G43,G42,G44/Rx,G41/MTDI,EN,G40/MTDO,G0/Boot,G39/MTCK,GND。
+P1 pins1-17 依次为 GI（GPIO1）,GO（GPIO2）,G3,G4,G5,G6,G7,G8,G9,G10,GND,G11,+5VIN,G12,G13,G14,G15；P2 pins1-11 依次为 +3.3V,G46,G43,G42,G44/Rx,G41/MTDI,EN,G40/MTDO,G0/Boot,G39/MTCK,GND。
 
-- 参数与网络：`P1=1 G1,2 G0,3 G3,4 G4,5 G5,6 G6,7 G7,8 G8,9 G9,10 G10,11 GND,12 G11,13 +5VIN,14 G12,15 G13,16 G14,17 G15`；`P2=1 +3.3V,2 G46,3 G43,4 G42,5 G44/Rx,6 G41/MTDI,7 EN,8 G40/MTDO,9 G0/Boot,10 G39/MTCK,11 GND`；`module=M1 STAMP-S3-DIP-1.27`
+- 参数与网络：`P1=1 GI (GPIO1),2 GO (GPIO2),3 G3,4 G4,5 G5,6 G6,7 G7,8 G8,9 G9,10 G10,11 GND,12 G11,13 +5VIN,14 G12,15 G13,16 G14,17 G15`；`P2=1 +3.3V,2 G46,3 G43,4 G42,5 G44/Rx,6 G41/MTDI,7 EN,8 G40/MTDO,9 G0/Boot,10 G39/MTCK,11 GND`；`module=M1 STAMP-S3-DIP-1.27`
 - 证据：图 357b7181a648 / 第 1 页 / 主板第 1 页网格 D2-D3，P1/M1/P2 pins1-28
 
 ## 总线
@@ -250,7 +250,7 @@ ANT1 经 L6 0Ω、L1 2.7nH 与 ESP_LNA 连接 U1 LNA_IN；C19 标注 4.3nH、C20
 | GPIO 与控制信号 | 红外发射 GPIO | `gpio=G44`；`emitter=IR1`；`series_resistor=R14 22Ω`；`return=GND`；`direction=output` |
 | 复位 | EN 与 G0 按键 | `reset=BTN1 -> EN low,R15 10KΩ,D4`；`boot=BTN2 -> G0 low,R18 10KΩ,D5`；`module_button=Stamp S1 -> GPIO0 low,R4 10KΩ,D1`；`supply=+3.3V` |
 | 总线 | 56 键键盘矩阵 | `decoder=U7 74HC138`；`address=A0 G8,A1 G9,A2 G11`；`outputs=Y0-Y7 via R34-R27 22Ω`；`scan_lines=G13,G15,G3,G4,G5,G6,G7`；`switches=S1-S56`；`layout=4x14`；`key_count=56` |
-| 接口 | M1 Stamp-S3A 主板针脚映射 | `P1=1 G1,2 G0,3 G3,4 G4,5 G5,6 G6,7 G7,8 G8,9 G9,10 G10,11 GND,12 G11,13 +5VIN,14 G12,15 G13,16 G14,17 G15`；`P2=1 +3.3V,2 G46,3 G43,4 G42,5 G44/Rx,6 G41/MTDI,7 EN,8 G40/MTDO,9 G0/Boot,10 G39/MTCK,11 GND`；`module=M1 STAMP-S3-DIP-1.27` |
+| 接口 | M1 Stamp-S3A 主板针脚映射 | `P1=1 GI (GPIO1),2 GO (GPIO2),3 G3,4 G4,5 G5,6 G6,7 G7,8 G8,9 G9,10 G10,11 GND,12 G11,13 +5VIN,14 G12,15 G13,16 G14,17 G15`；`P2=1 +3.3V,2 G46,3 G43,4 G42,5 G44/Rx,6 G41/MTDI,7 EN,8 G40/MTDO,9 G0/Boot,10 G39/MTCK,11 GND`；`module=M1 STAMP-S3-DIP-1.27` |
 | 系统结构 | Stamp-S3A 内部架构 | `soc=U1 ESP32-S3FN8`；`clock=X1 40MHz`；`rf=ANT1`；`usb=J2 USB-TYPEC`；`dcdc=U4 JW5712`；`display=J3 + U2 AW35122FDR`；`rgb=U3 WS2812`；`module_headers=M1/J1` |
 | 总线 | Stamp-S3A 显示 SPI 与控制 | `reset=GPIO33 DISP_RST`；`dc=GPIO34 DISP_RS`；`mosi=GPIO35 DISP_MOSI`；`sck=GPIO36 DISP_SCK`；`cs=GPIO37 DISP_CS`；`backlight_enable=GPIO38 DISP_BL`；`connector=J3 HDGC/0.5K-HX-8PWB`；`supply=VDD_3V3 and BL_3V3` |
 | 电源 | 显示背光与 RGB 共用 BL_3V3 | `load_switch=U2 AW35122FDR`；`input=VDD_3V3`；`enable=DISP_BL GPIO38`；`output=BL_3V3`；`consumers=J3 pin8 display backlight,U3 WS2812 VDD`；`decoupling=C3 100nF,C17 10uF` |
