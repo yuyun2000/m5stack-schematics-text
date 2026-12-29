@@ -8,13 +8,13 @@
       "draft_action": "unchanged",
       "dry_run": false,
       "errors": [],
-      "needs_review": 2,
+      "needs_review": 1,
       "product_id": "atoms3u-52428c0e2839",
       "product_name": "AtomS3U",
       "publish_action": "unchanged",
-      "sha256": "68ed357d9a7b6229f780a12f3371a0b45eb04ff0f75f12a6fe7668743543b11d",
+      "sha256": "38798d98ad276664ecdb3c2753e351c712c8691e797ebad81d0e958a4351d4b7",
       "status": "valid",
-      "uncertain_facts": 2
+      "uncertain_facts": 1
     }
   ],
   "schema_version": 1

@@ -175,6 +175,13 @@ U1 型号标为 ESP32-S3FN8，VDD_SPI pin29 由 FLASH_VCC 供电并由 C4 1uF/C2
 - 参数与网络：`device=U2 SPM1423HM4H-B`；`data=DAT pin5 -> GPIO38`；`clock=CLK pin4 -> GPIO39`；`select=pin2 GND`；`supply=pin6 VDD_3V3`；`ground=pins1/3 GND`；`decoupling=C3 10uF/10V; C15 100nF/25V`；`interface=PDM`
 - 证据：图 70e612bfcb0f / 第 1 页 / 第 1 页网格 B4：MIC 区 U2/C3/C15 与 U1 GPIO38/GPIO39
 
+### AtomS3U v1.0 的 PDM 数据与时钟
+
+K125 v1.0 的 U2 SPM1423 使用 GPIO38 作为 MIC_DATA（DAT pin5），GPIO39 作为 MIC_CLK（CLK pin4）。M5Unified 的 board_M5AtomS3U 分支设置 pin_data_in=38、pin_ws=39，与现行三语产品页一致。归档产品页的旧表不适用于该版本。
+
+- 参数与网络：`MIC_DATA=GPIO38`；`MIC_CLK=GPIO39`；`schematic_version=v1.0`；`pin_table=https://docs.m5stack.com/zh_CN/core/AtomS3U`；`software=https://github.com/m5stack/M5Unified/blob/9aac9ffe76ad186583d9a155dc45bb98e551976c/src/M5Unified.inl#L2325-L2331`
+- 证据：图 70e612bfcb0f / 第 1 页 / 第 1 页 U1 GPIO38/GPIO39 与 MIC 区 U2 DAT/CLK 网络
+
 ## 射频
 
 ### 板载与 IPEX 射频路径
@@ -207,7 +214,7 @@ U1 U0TXD pin49 经 R5 510R/1% 形成 TX 并引到 JP5，U0RXD pin50 形成 RX �
 | 总线 | ESP32-S3 原生 USB | `controller=U1 ESP32-S3FN8`；`dm=USB1 pin2 -> USB_D_N -> GPIO19 pin25`；`dp=USB1 pin3 -> USB_D_P -> GPIO20 pin26`；`bridge_shown=false`；`direction=bidirectional USB` |
 | 保护电路 | USB 数据与电源保护 | `dm_esd=D2 ESD5Z3V3`；`dp_esd=D4 ESD5Z3V3`；`vbus_esd=D14 PESDNC2FD5VB`；`overcurrent=F1 6V/1A/PPTC` |
 | 音频 | SPM1423 PDM 连接 | `device=U2 SPM1423HM4H-B`；`data=DAT pin5 -> GPIO38`；`clock=CLK pin4 -> GPIO39`；`select=pin2 GND`；`supply=pin6 VDD_3V3`；`ground=pins1/3 GND`；`decoupling=C3 10uF/10V; C15 100nF/25V`；`interface=PDM` |
-| 音频 | PDM GPIO 文档映射冲突 | `schematic=GPIO38 DAT; GPIO39 CLK`；`document=GPIO38 MIC_CLK; GPIO39 MIC_DATA`；`schematic_version=v1.0` |
+| 音频 | AtomS3U v1.0 的 PDM 数据与时钟 | `MIC_DATA=GPIO38`；`MIC_CLK=GPIO39`；`schematic_version=v1.0`；`pin_table=https://docs.m5stack.com/zh_CN/core/AtomS3U`；`software=https://github.com/m5stack/M5Unified/blob/9aac9ffe76ad186583d9a155dc45bb98e551976c/src/M5Unified.inl#L2325-L2331` |
 | GPIO 与控制信号 | RGB 与红外输出 | `rgb=GPIO35 -> SK_DIN -> U3 DI`；`rgb_out=U3 DO -> SK_DOUT`；`rgb_supply=VDD_3V3`；`ir=GPIO12 -> R16 22R/1% -> IR -> GND`；`direction=output` |
 | GPIO 与控制信号 | USER_BUT 用户按键 | `soc_pin=U1 MTDI pin47`；`net=USER_BUT`；`pullup=R4 10K/1%`；`switch=S1 SMT_SW_PTS_820 to GND`；`active=low`；`protection=D1 ESD5Z3V3` |
 | 复位 | ESP_EN 复位按键 | `soc_pin=U1 CHIP_PU pin4`；`net=ESP_EN`；`switch=S2 SMT_SW_TS_015 to GND`；`active=low`；`protection=D3 ESD5Z3V3`；`boot_network=R7/C23/D6/R10` |
@@ -221,9 +228,7 @@ U1 U0TXD pin49 经 R5 510R/1% 形成 TX 并引到 JP5，U0RXD pin50 形成 RX �
 ## 待确认事项
 
 - `memory.flash-capacity`：原理图器件字段为 ESP32-S3FN8，但页面未单独打印 Flash 容量数值或存储器 BOM；量产容量需由对应器件资料确认。（证据：图 70e612bfcb0f / 第 1 页 / 第 1 页 U1 ESP32-S3FN8 与 FLASH_VCC 区，未见独立容量字段）
-- `audio.pdm-document-conflict`：产品正文表格写 G38=MIC_CLK、G39=MIC_DATA，而 v1.0 原理图明确连接 GPIO38=DAT、GPIO39=CLK；应以当前硬件版本核对软件映射。（证据：图 70e612bfcb0f / 第 1 页 / 第 1 页 U1 GPIO38/GPIO39 与 MIC 区 U2 DAT/CLK 网络）
 - `review.flash-capacity`：K125 当前 ESP32-S3FN8 量产器件的集成 Flash 容量是否固定为 8MB？；原因：原理图仅打印器件型号和 FLASH_VCC，未单独打印容量数值或存储器 BOM。
-- `review.pdm-gpio-map`：K125 v1.0 硬件的软件 PDM 映射应采用 GPIO39=CLK、GPIO38=DATA，还是正文表格中的相反映射？；原因：v1.0 原理图和产品正文的 GPIO38/GPIO39 CLK/DATA 定义互相相反。
 
 ## 原理图来源
 
@@ -235,6 +240,6 @@ U1 U0TXD pin49 经 R5 510R/1% 形成 TX 并引到 JP5，U0RXD pin50 形成 RX �
 
 源文档：`zh_CN/core/AtomS3U.md`
 
-源文档 SHA-256：`013db2b1fc59a6570a57c5cf805e16806ea6fb0b2c8245ffa51ebe11a1e2b073`
+源文档 SHA-256：`b3a99fb2971f1c1f4a00786699b8680b7fcda46cafc50f73cd96f86a169574d5`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*
