@@ -8,13 +8,13 @@
       "draft_action": "unchanged",
       "dry_run": false,
       "errors": [],
-      "needs_review": 4,
+      "needs_review": 3,
       "product_id": "nanoh2-6dd9fc2743d5",
       "product_name": "NanoH2",
       "publish_action": "unchanged",
-      "sha256": "c76d0fb956ebaff90113869d76b78f4a842b02d7855769fe4f686dd5d281b040",
+      "sha256": "ca2ddc87f2d980629f24bce901b5c35a70ee281e976404568faec160121cd061",
       "status": "valid",
-      "uncertain_facts": 4
+      "uncertain_facts": 3
     }
   ],
   "schema_version": 1

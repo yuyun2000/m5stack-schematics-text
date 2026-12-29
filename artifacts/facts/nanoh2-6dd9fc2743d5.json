@@ -6,8 +6,8 @@
     "product_name": "NanoH2",
     "sku": "C149",
     "source_path": "core/NanoH2.md",
-    "source_sha256": "130aceaba5160349ea0cc9e1b5085d9afa50a7bfa325ceedadf7968407ad471c",
-    "input_sha256": "af3aec58b6abb8cc8f8d0f183bf4482a4a70210192f7ae619c1e1c319952fda6"
+    "source_sha256": "a9aa2c8afcd8a234a85c6283acf577a9bf851eac5a8b77b1c7c439038372ba7e",
+    "input_sha256": "728ac54f99d4b55bb965bae21c15e852f8cf0ea55b5dde12192f2483abf188cd"
   },
   "schematic_assets": [
     {
@@ -23,7 +23,6 @@
     "v0.0.3",
     "ESP32-H2FH4S",
     "ESP32-H2",
-    "ESP32-C6FH4",
     "USB Type-C",
     "TYPEC-304S-ACP16",
     "AW32901FCR",
@@ -473,15 +472,15 @@
       ]
     },
     {
-      "id": "component.soc-document-conflict",
+      "id": "component.soc-pinmap",
       "category": "component",
-      "subject": "源文档 SoC 型号冲突",
-      "statement": "正式原理图 U3 与源文档描述/规格均指向 ESP32-H2FH4S，但源文档管脚映射表表头写 ESP32-C6FH4；该表头是否为复制错误需确认。",
-      "confidence": "uncertain",
+      "subject": "NanoH2 主控与管脚映射表",
+      "statement": "NanoH2（C149）v0.0.3 的 U3 为 ESP32-H2FH4S。现行中、英、日文产品页的管脚映射表均使用 ESP32-H2FH4S，与图纸 SoC 标题和 U3 标注一致。请以现行产品页为准，归档版表头已过时。",
+      "confidence": "confirmed",
       "attributes": {
         "schematic": "ESP32-H2FH4S",
-        "source_description": "ESP32-H2FH4S",
-        "source_pinmap_header": "ESP32-C6FH4"
+        "pinmap_header": "ESP32-H2FH4S",
+        "product_page": "https://docs.m5stack.com/zh_CN/core/NanoH2"
       },
       "evidence": [
         {
@@ -550,19 +549,6 @@
     }
   ],
   "needs_review": [
-    {
-      "id": "review.soc-document-conflict",
-      "fact_id": "component.soc-document-conflict",
-      "question": "NanoH2 源文档管脚映射表中的 ESP32-C6FH4 是否应更正为 ESP32-H2FH4S？",
-      "reason": "正式原理图和源文档主体均为 ESP32-H2FH4S，只有管脚表表头出现 ESP32-C6FH4。",
-      "evidence": [
-        {
-          "asset_sha256": "b893c5d803b36526297c161bbabdba4507277a2c86da4d7355e672c0c699b5f8",
-          "page": 1,
-          "locator": "B1-C2 原理图 SoC 标题和 U3 均为 ESP32-H2FH4S"
-        }
-      ]
-    },
     {
       "id": "review.integrated-flash",
       "fact_id": "storage.integrated-flash",
