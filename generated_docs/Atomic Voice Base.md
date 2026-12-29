@@ -11,7 +11,7 @@
 
 ## 概述
 
-Atomic Voice Base 是无主控的 3.3V 音频底座，U2 ES8311 负责 I2S 音频编解码，U1 MSM381A3729H9BPC MEMS 麦克风经 MIC_P/MIC_N 接入其 ADC 输入，DAC 差分输出 OUTP/OUTN 则驱动 U3 NS4150B 功放和 SPK+/SPK-。J1 引出 MCLK/SCLK/LRCK/DSDIN/ASDOUT，J2 引出 SCL/SDA/5V/GND；U4 PI4IOE5V6408ZTAEX 通过同一 I2C 总线以 P0/CTRL 控制功放。ES8311 CE 接低，原理图注记对应 I2C 地址 0x18；板上未显示电源转换、存储、射频或独立时钟源。
+Atomic Voice Base 是无主控的 3.3V 音频底座，U2 ES8311 负责 I2S 音频编解码，U1 MSM381A3729H9BPC MEMS 麦克风经 MIC_P/MIC_N 接入其 ADC 输入，DAC 差分输出 OUTP/OUTN 则驱动 U3 NS4150B 功放和 SPK+/SPK-。J1 引出 SCLK/LRCK/DSDIN/ASDOUT，未引出独立 MCLK，J2 引出 SCL/SDA/5V/GND；U4 PI4IOE5V6408ZTAEX 通过同一 I2C 总线以 P0/CTRL 控制功放。ES8311 CE 接低，原理图注记对应 I2C 地址 0x18；板上未显示电源转换、存储、射频或独立时钟源。
 
 ## 检索关键词
 
@@ -132,9 +132,9 @@ U4 P0 pin12 输出 CTRL 到 U3 pin1；CTRL 由 R10 4.7K 上拉至 3.3V。U4 P1-P
 
 ### 音频时钟网络
 
-ES8311 接收 MCLK pin2、SCLK pin6 与 LRCK pin8；本页没有晶振或振荡器，时钟均由外部主机网络提供，其中 SCLK/LRCK 由 J1 引出，MCLK 的连接器引脚未显示。
+J1 pin5 SCLK 接 U2 ES8311 pin6，J1 pin3 LRCK 接 U2 pin8。图中 U2 pin2 标为 MCLK，未接到 J1 或 J2，也未画出与 SCLK 的短接。M5Atomic-EchoBase 驱动设置 mclk_from_mclk_pin = false，将 ES8311 寄存器 0x01 的第 7 位置 1，内部主时钟选用 SCLK（BCLK），主机无需另配 MCLK 引脚。
 
-- 参数与网络：`master_clock=MCLK -> U2 pin2`；`bit_clock=J1 pin5 SCLK -> U2 pin6`；`word_clock=J1 pin3 LRCK -> U2 pin8`；`oscillator=null`；`mclk_connector=null`
+- 参数与网络：`master_clock=MCLK -> U2 pin2`；`bit_clock=J1 pin5 SCLK -> U2 pin6`；`word_clock=J1 pin3 LRCK -> U2 pin8`；`oscillator=null`；`mclk_connector=null`；`driver=https://github.com/m5stack/M5Atomic-EchoBase/blob/0d4e074127903d5d2b2a466c7d766584c32f7da8/src/es8311.cpp#L247-L277`；`clock_source=SCLK via ES8311 REG01 bit7`；`config=https://github.com/m5stack/M5Atomic-EchoBase/blob/0d4e074127903d5d2b2a466c7d766584c32f7da8/src/M5EchoBase.cpp#L71-L79`
 - 证据：图 cf413df4fc1a / 第 1 页 / 网格 B1-B2/D4，U2 MCLK/SCLK/LRCK 与 J1；整页无 X/Y 器件
 
 ## 复位
@@ -272,7 +272,7 @@ U2 VMID pin16、ADCVREF pin15、DACVREF pin14 分别以 C6/C7/C10 1.0uF 对地�
 | 电源 | MEMS 麦克风滤波电源 | `input=3.3V`；`filter=L1 HZ1005U102TFB01`；`target=U1 pin1 VDD`；`decoupling=C3 100nF,C4 10uF`；`ground_link=R4 0Ω AGND-GND` |
 | 电源 | 外部电源轨与板上转换 | `active_rail=3.3V from J1 pin1`；`5v_pin=J2 pin3`；`5v_load=null`；`converter=null`；`ldo=null`；`load_switch=null`；`battery=null`；`charger=null` |
 | 关键网络 | 录音与播放关键路径 | `capture=U1 -> MIC_P/MIC_N -> U2 ADC -> ASDOUT -> J1`；`playback=J1 DSDIN -> U2 DAC -> OUTP/OUTN -> U3 -> SPK+/SPK-`；`clocks=MCLK,SCLK,LRCK`；`amplifier_enable=U4 P0/CTRL` |
-| 时钟 | 音频时钟网络 | `master_clock=MCLK -> U2 pin2`；`bit_clock=J1 pin5 SCLK -> U2 pin6`；`word_clock=J1 pin3 LRCK -> U2 pin8`；`oscillator=null`；`mclk_connector=null` |
+| 时钟 | 音频时钟网络 | `master_clock=MCLK -> U2 pin2`；`bit_clock=J1 pin5 SCLK -> U2 pin6`；`word_clock=J1 pin3 LRCK -> U2 pin8`；`oscillator=null`；`mclk_connector=null`；`driver=https://github.com/m5stack/M5Atomic-EchoBase/blob/0d4e074127903d5d2b2a466c7d766584c32f7da8/src/es8311.cpp#L247-L277`；`clock_source=SCLK via ES8311 REG01 bit7`；`config=https://github.com/m5stack/M5Atomic-EchoBase/blob/0d4e074127903d5d2b2a466c7d766584c32f7da8/src/M5EchoBase.cpp#L71-L79` |
 | 保护电路 | 外部接口保护 | `j1_esd=null`；`j2_esd=null`；`speaker_esd=null`；`series_links=R3,R5,R6,R9,R11 0Ω`；`filtering=local capacitors and L1` |
 | 存储 | 板级存储 | `flash=null`；`eeprom=null`；`emmc=null`；`storage_card=null` |
 | 内存与 Flash | 外部内存 | `ram=null`；`psram=null`；`ddr=null`；`soc=null` |
@@ -301,6 +301,6 @@ U2 VMID pin16、ADCVREF pin15、DACVREF pin14 分别以 C6/C7/C10 1.0uF 对地�
 
 源文档：`zh_CN/atom/Atomic Echo Base.md`
 
-源文档 SHA-256：`6af8c74d2c811bcc060d00ddb28cb10378b766816c5b82e853351b1a6966b9a4`
+源文档 SHA-256：`bad9946b994dedac8081e81fe898405d36620228207e496f9cd08c994a6f09ee`
 
 *该文档由专用原理图子智能体基于原理图证据自动生成；无法确认的内容集中列在“待确认事项”章节。*
