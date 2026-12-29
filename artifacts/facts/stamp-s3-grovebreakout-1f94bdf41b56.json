@@ -6,8 +6,8 @@
     "product_name": "Stamp-S3 GroveBreakOut",
     "sku": "A144",
     "source_path": "accessory/StampS3 GroveBreakOut.md",
-    "source_sha256": "cf4e94f7bff2dcf40b146f15ad5c4bff69be6fbad3ab83c1f5dd2ba0d91c2938",
-    "input_sha256": "ea31d1c019888d523adbde605a107b512c55e3c7552f7247c3624c633e699352"
+    "source_sha256": "b8840861573df7511e77d3ff47070ad4272e479999d1576e0970e1307a44e0b4",
+    "input_sha256": "6bc3e7a90b90af603b8ce08503fe0926fed07978b34d9893cda560fce46d30fb"
   },
   "schematic_assets": [
     {
@@ -545,7 +545,7 @@
       "id": "bus.grove-i2c-j4",
       "category": "bus",
       "subject": "J4 Grove I2C 端口",
-      "statement": "J4 SCL=G15、SDA=G13、5V=Grove_5V、GND=GND。",
+      "statement": "J4（Grove 6，I2C）的 SCL 接 G15，SDA 接 G13，电源脚接 Grove_5V 和 GND。R12 连接 G15 与 VCC_3V3，R11 连接 G13 与 VCC_3V3，两处均标 NC。按该图这两个上拉电阻位未装，不能把预留位置当作已接入的上拉电阻。外设或主控上的上拉需分别核对。",
       "confidence": "confirmed",
       "attributes": {
         "connector": "J4",
@@ -558,7 +558,7 @@
         {
           "asset_sha256": "d83bf4e9759b68d490a26eca8ac44a3ead532462533e172737176f4d189ef92f",
           "page": 1,
-          "locator": "网格 2D，J4 GROVE 明确标注 SCL/SDA，左侧 G15/G13"
+          "locator": "网格 2D，J4 左侧 R11、R12 标 NC，上端接 VCC_3V3，下端分别接 G13、G15"
         }
       ]
     },
